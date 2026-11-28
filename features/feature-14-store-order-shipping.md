@@ -130,12 +130,12 @@
 
 ## Screen Requirements
 
-The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
+The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-14.1 | Ship – Check and Package | Desktop | Check the picked order, enter packages, route, driver, and date, then ship. | <a href="../docs/ui/images/e9-packing-station.png"><img src="../docs/ui/images/e9-packing-station.png" width="200" alt="E9 Packing station"></a><br>E9 Packing station<br><a href="../docs/ui/images/e10-packing-complete.png"><img src="../docs/ui/images/e10-packing-complete.png" width="200" alt="E10 Packing complete"></a><br>E10 Packing complete<br><a href="../docs/ui/images/h1-shipments.png"><img src="../docs/ui/images/h1-shipments.png" width="200" alt="H1 Shipments"></a><br>H1 Shipments | US-14.1 |
-| SCR-14.2 | Bill of Lading | Printout | The paper that goes on the truck. | <a href="../docs/ui/images/h2-shipment-shp-20931.png"><img src="../docs/ui/images/h2-shipment-shp-20931.png" width="200" alt="H2 Shipment SHP-20931"></a><br>H2 Shipment SHP-20931<br><a href="../docs/ui/images/h3-dispatch-confirmed.png"><img src="../docs/ui/images/h3-dispatch-confirmed.png" width="200" alt="H3 Dispatch confirmed"></a><br>H3 Dispatch confirmed | US-14.1 |
+| SCR-14.1 | Ship – Check and Package | Desktop | Check the picked order, enter packages, route, driver, and date, then ship. | [E9 Packing station](../docs/ui/images/e9-packing-station.png)<br>[E10 Packing complete](../docs/ui/images/e10-packing-complete.png)<br>[H1 Shipments](../docs/ui/images/h1-shipments.png) | US-14.1 |
+| SCR-14.2 | Bill of Lading | Printout | The paper that goes on the truck. | [H2 Shipment SHP-20931](../docs/ui/images/h2-shipment-shp-20931.png)<br>[H3 Dispatch confirmed](../docs/ui/images/h3-dispatch-confirmed.png) | US-14.1 |
 
 ### SCR-14.1 — Ship – Check and Package
 
@@ -146,6 +146,18 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Error: not enough on hand, naming the item.
 - Buttons: Ship.
 
+#### E9 — Packing station
+
+![E9 Packing station](../docs/ui/images/e9-packing-station.png)
+
+#### E10 — Packing complete
+
+![E10 Packing complete](../docs/ui/images/e10-packing-complete.png)
+
+#### H1 — Shipments
+
+![H1 Shipments](../docs/ui/images/h1-shipments.png)
+
 ### SCR-14.2 — Bill of Lading
 
 **Device:** Printout. **Purpose:** The paper that goes on the truck.
@@ -153,3 +165,11 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - BOL #, company and warehouse, store name and address, delivery instructions, order #, ship and delivery dates, route, driver, packages.
 - Lines: Ordered, Shipped, Short.
 - Signature lines for the driver and the store.
+
+#### H2 — Shipment SHP-20931
+
+![H2 Shipment SHP-20931](../docs/ui/images/h2-shipment-shp-20931.png)
+
+#### H3 — Dispatch confirmed
+
+![H3 Dispatch confirmed](../docs/ui/images/h3-dispatch-confirmed.png)

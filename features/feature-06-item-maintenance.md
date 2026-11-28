@@ -278,13 +278,13 @@
 
 ## Screen Requirements
 
-The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
+The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-6.1 | Items | Desktop | Find items by SKU, UPC, or description. | <a href="../docs/ui/images/d1-products.png"><img src="../docs/ui/images/d1-products.png" width="200" alt="D1 Products"></a><br>D1 Products | US-6.3 |
-| SCR-6.2 | Add or Edit Item | Desktop | Enter or change an item, its UPCs, prices, and suppliers. | <a href="../docs/ui/images/d2-product-ewh-001.png"><img src="../docs/ui/images/d2-product-ewh-001.png" width="200" alt="D2 Product EWH-001"></a><br>D2 Product EWH-001 | US-6.1, US-6.2 |
-| SCR-6.3 | Find Item | Desktop | Scan or type a UPC or SKU and show the item. | <a href="../docs/ui/images/d1-products.png"><img src="../docs/ui/images/d1-products.png" width="200" alt="D1 Products"></a><br>D1 Products | US-6.3 |
+| SCR-6.1 | Items | Desktop | Find items by SKU, UPC, or description. | [D1 Products](../docs/ui/images/d1-products.png) | US-6.3 |
+| SCR-6.2 | Add or Edit Item | Desktop | Enter or change an item, its UPCs, prices, and suppliers. | [D2 Product EWH-001](../docs/ui/images/d2-product-ewh-001.png) | US-6.1, US-6.2 |
+| SCR-6.3 | Find Item | Desktop | Scan or type a UPC or SKU and show the item. | [D1 Products](../docs/ui/images/d1-products.png) | US-6.3 |
 
 ### SCR-6.1 — Items
 
@@ -293,6 +293,10 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Search box: SKU, UPC, or description; 50 items per page.
 - Table columns: SKU, Description, Units per case, Unit price, Case price, Primary supplier.
 - Buttons: Add item, Edit.
+
+#### D1 — Products
+
+![D1 Products](../docs/ui/images/d1-products.png)
 
 ### SCR-6.2 — Add or Edit Item
 
@@ -305,6 +309,10 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Errors: "UPC is not valid", fewer than two UPCs, units per case locked while on an open order.
 - Buttons: Save, Cancel.
 
+#### D2 — Product EWH-001
+
+![D2 Product EWH-001](../docs/ui/images/d2-product-ewh-001.png)
+
 ### SCR-6.3 — Find Item
 
 **Device:** Desktop. **Purpose:** Scan or type a UPC or SKU and show the item.
@@ -312,3 +320,7 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Scan field: any UPC or SKU.
 - Result: SKU, Description, UPCs.
 - Not found state.
+
+#### D1 — Products
+
+![D1 Products](../docs/ui/images/d1-products.png)

@@ -237,13 +237,13 @@
 
 ## Screen Requirements
 
-The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
+The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-3.1 | Warehouses | Desktop | List warehouses sorted by number. | <a href="../docs/ui/images/s1-settings.png"><img src="../docs/ui/images/s1-settings.png" width="200" alt="S1 Settings"></a><br>S1 Settings | US-3.3 |
-| SCR-3.2 | Add or Edit Warehouse | Desktop | Enter or change a warehouse and its settings. | <a href="../docs/ui/images/s1-settings.png"><img src="../docs/ui/images/s1-settings.png" width="200" alt="S1 Settings"></a><br>S1 Settings | US-3.1, US-3.2 |
-| SCR-3.3 | Warehouse Locations | Desktop | Add and list the storage locations of a warehouse. | <a href="../docs/ui/images/f3-locations.png"><img src="../docs/ui/images/f3-locations.png" width="200" alt="F3 Locations"></a><br>F3 Locations | US-3.4 |
+| SCR-3.1 | Warehouses | Desktop | List warehouses sorted by number. | [S1 Settings](../docs/ui/images/s1-settings.png) | US-3.3 |
+| SCR-3.2 | Add or Edit Warehouse | Desktop | Enter or change a warehouse and its settings. | [S1 Settings](../docs/ui/images/s1-settings.png) | US-3.1, US-3.2 |
+| SCR-3.3 | Warehouse Locations | Desktop | Add and list the storage locations of a warehouse. | [F3 Locations](../docs/ui/images/f3-locations.png) | US-3.4 |
 
 ### SCR-3.1 — Warehouses
 
@@ -251,6 +251,10 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 
 - Table columns: Number, Name, City, Phone.
 - Buttons: Add warehouse, Edit.
+
+#### S1 — Settings
+
+![S1 Settings](../docs/ui/images/s1-settings.png)
 
 ### SCR-3.2 — Add or Edit Warehouse
 
@@ -261,6 +265,10 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Errors: "Max days must be more than min days", duplicate number.
 - Buttons: Save, Cancel.
 
+#### S1 — Settings
+
+![S1 Settings](../docs/ui/images/s1-settings.png)
+
 ### SCR-3.3 — Warehouse Locations
 
 **Device:** Desktop. **Purpose:** Add and list the storage locations of a warehouse.
@@ -268,3 +276,7 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Table columns: Aisle, Slot, Bin, Type.
 - Fields to add: Aisle, Slot, Bin, Type.
 - Error: duplicate location.
+
+#### F3 — Locations
+
+![F3 Locations](../docs/ui/images/f3-locations.png)

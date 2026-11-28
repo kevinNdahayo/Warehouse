@@ -159,11 +159,11 @@
 
 ## Screen Requirements
 
-The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
+The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-2.1 | Company Profile | Desktop | View and edit the one company profile. | <a href="../docs/ui/images/s2-company-profile.png"><img src="../docs/ui/images/s2-company-profile.png" width="200" alt="S2 Company profile"></a><br>S2 Company profile<br><a href="../docs/ui/images/s2b-company-profile-editing.png"><img src="../docs/ui/images/s2b-company-profile-editing.png" width="200" alt="S2b Company profile editing"></a><br>S2b Company profile editing<br><a href="../docs/ui/images/s2c-company-profile-errors.png"><img src="../docs/ui/images/s2c-company-profile-errors.png" width="200" alt="S2c Company profile errors"></a><br>S2c Company profile errors<br><a href="../docs/ui/images/s2d-company-profile-saved.png"><img src="../docs/ui/images/s2d-company-profile-saved.png" width="200" alt="S2d Company profile saved"></a><br>S2d Company profile saved | US-2.1, US-2.2 |
+| SCR-2.1 | Company Profile | Desktop | View and edit the one company profile. | [S2 Company profile](../docs/ui/images/s2-company-profile.png)<br>[S2b Company profile editing](../docs/ui/images/s2b-company-profile-editing.png)<br>[S2c Company profile errors](../docs/ui/images/s2c-company-profile-errors.png)<br>[S2d Company profile saved](../docs/ui/images/s2d-company-profile-saved.png) | US-2.1, US-2.2 |
 
 ### SCR-2.1 — Company Profile
 
@@ -173,3 +173,19 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Errors: "Name is required", invalid email, invalid phone.
 - No add or delete. Other roles see the company name only.
 - Buttons: Save.
+
+#### S2 — Company profile
+
+![S2 Company profile](../docs/ui/images/s2-company-profile.png)
+
+#### S2b — Company profile editing
+
+![S2b Company profile editing](../docs/ui/images/s2b-company-profile-editing.png)
+
+#### S2c — Company profile errors
+
+![S2c Company profile errors](../docs/ui/images/s2c-company-profile-errors.png)
+
+#### S2d — Company profile saved
+
+![S2d Company profile saved](../docs/ui/images/s2d-company-profile-saved.png)

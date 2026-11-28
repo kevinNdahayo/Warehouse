@@ -224,14 +224,14 @@
 
 ## Screen Requirements
 
-The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
+The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-16.1 | Stock | Desktop | List stock with the numbers and a below-min filter. | <a href="../docs/ui/images/f1-inventory.png"><img src="../docs/ui/images/f1-inventory.png" width="200" alt="F1 Inventory"></a><br>F1 Inventory | US-16.3 |
-| SCR-16.2 | Stock Item – History | Desktop | Show one item's numbers, locations, and history. | <a href="../docs/ui/images/f2-stock-movements.png"><img src="../docs/ui/images/f2-stock-movements.png" width="200" alt="F2 Stock movements"></a><br>F2 Stock movements | US-16.3 |
-| SCR-16.3 | Adjust Stock | Desktop | Add or take away units at a location with a reason. | <a href="../docs/ui/images/f4-transfers-and-cycle-counts.png"><img src="../docs/ui/images/f4-transfers-and-cycle-counts.png" width="200" alt="F4 Transfers and cycle counts"></a><br>F4 Transfers and cycle counts | US-16.1 |
-| SCR-16.4 | Count Item | Desktop | Enter the counted quantity for a location. | <a href="../docs/ui/images/f4-transfers-and-cycle-counts.png"><img src="../docs/ui/images/f4-transfers-and-cycle-counts.png" width="200" alt="F4 Transfers and cycle counts"></a><br>F4 Transfers and cycle counts | US-16.2 |
+| SCR-16.1 | Stock | Desktop | List stock with the numbers and a below-min filter. | [F1 Inventory](../docs/ui/images/f1-inventory.png) | US-16.3 |
+| SCR-16.2 | Stock Item – History | Desktop | Show one item's numbers, locations, and history. | [F2 Stock movements](../docs/ui/images/f2-stock-movements.png) | US-16.3 |
+| SCR-16.3 | Adjust Stock | Desktop | Add or take away units at a location with a reason. | [F4 Transfers and cycle counts](../docs/ui/images/f4-transfers-and-cycle-counts.png) | US-16.1 |
+| SCR-16.4 | Count Item | Desktop | Enter the counted quantity for a location. | [F4 Transfers and cycle counts](../docs/ui/images/f4-transfers-and-cycle-counts.png) | US-16.2 |
 
 ### SCR-16.1 — Stock
 
@@ -239,6 +239,10 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 
 - Table columns: Item, On hand, On order, Committed, Available, Min, Max, Below min.
 - Filter: Below min only.
+
+#### F1 — Inventory
+
+![F1 Inventory](../docs/ui/images/f1-inventory.png)
 
 ### SCR-16.2 — Stock Item – History
 
@@ -248,6 +252,10 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - History: Type, Location, Quantity, New quantity, Date and time, Employee, Reason or note, Order #.
 - Buttons (Manager, Warehouse Staff): Adjust, Count.
 
+#### F2 — Stock movements
+
+![F2 Stock movements](../docs/ui/images/f2-stock-movements.png)
+
 ### SCR-16.3 — Adjust Stock
 
 **Device:** Desktop. **Purpose:** Add or take away units at a location with a reason.
@@ -255,9 +263,17 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Fields: Location, Quantity (+/-), Reason (Count Fix, Damaged, Lost, Found, Other), Note (required for Other).
 - Buttons: Save, Back.
 
+#### F4 — Transfers and cycle counts
+
+![F4 Transfers and cycle counts](../docs/ui/images/f4-transfers-and-cycle-counts.png)
+
 ### SCR-16.4 — Count Item
 
 **Device:** Desktop. **Purpose:** Enter the counted quantity for a location.
 
 - Fields: Location, Counted quantity; the system shows the difference.
 - Buttons: Save, Back.
+
+#### F4 — Transfers and cycle counts
+
+![F4 Transfers and cycle counts](../docs/ui/images/f4-transfers-and-cycle-counts.png)

@@ -210,12 +210,12 @@
 
 ## Screen Requirements
 
-The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
+The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
 | SCR-15.1 | My Route | Phone | Show the driver's orders for the day in stop order. | No screen yet | US-15.1 |
-| SCR-15.2 | Load Truck | Phone | Check off each order as it is loaded. | <a href="../docs/ui/images/h2-shipment-shp-20931.png"><img src="../docs/ui/images/h2-shipment-shp-20931.png" width="200" alt="H2 Shipment SHP-20931"></a><br>H2 Shipment SHP-20931 | US-15.2 |
+| SCR-15.2 | Load Truck | Phone | Check off each order as it is loaded. | [H2 Shipment SHP-20931](../docs/ui/images/h2-shipment-shp-20931.png) | US-15.2 |
 | SCR-15.3 | Confirm Delivery | Phone | Enter what the store got and who signed. | No screen yet | US-15.3 |
 
 ### SCR-15.1 — My Route
@@ -231,6 +231,10 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 
 - Load toggle per order.
 - Warning on "Ready to leave" listing orders not loaded.
+
+#### H2 — Shipment SHP-20931
+
+![H2 Shipment SHP-20931](../docs/ui/images/h2-shipment-shp-20931.png)
 
 ### SCR-15.3 — Confirm Delivery
 

@@ -271,14 +271,14 @@
 
 ## Screen Requirements
 
-The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
+The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-10.1 | Supplier Orders | Desktop | See supplier orders and their status. | <a href="../docs/ui/images/b1-purchase-orders.png"><img src="../docs/ui/images/b1-purchase-orders.png" width="200" alt="B1 Purchase orders"></a><br>B1 Purchase orders<br><a href="../docs/ui/images/g1-replenishment.png"><img src="../docs/ui/images/g1-replenishment.png" width="200" alt="G1 Replenishment"></a><br>G1 Replenishment<br><a href="../docs/ui/images/g5-inbound-next-week.png"><img src="../docs/ui/images/g5-inbound-next-week.png" width="200" alt="G5 Inbound next week"></a><br>G5 Inbound next week | US-10.2, US-10.3, US-10.4 |
-| SCR-10.2 | Supplier Order – Draft | Desktop | Add, change, or remove lines while the order is Draft. | <a href="../docs/ui/images/b2-create-purchase-order.png"><img src="../docs/ui/images/b2-create-purchase-order.png" width="200" alt="B2 Create purchase order"></a><br>B2 Create purchase order<br><a href="../docs/ui/images/b2b-purchase-order-po-2026-0418.png"><img src="../docs/ui/images/b2b-purchase-order-po-2026-0418.png" width="200" alt="B2b Purchase order PO-2026-0418"></a><br>B2b Purchase order PO-2026-0418<br><a href="../docs/ui/images/g3-po-approval.png"><img src="../docs/ui/images/g3-po-approval.png" width="200" alt="G3 PO approval"></a><br>G3 PO approval<br><a href="../docs/ui/images/g4-check-after-dispatch.png"><img src="../docs/ui/images/g4-check-after-dispatch.png" width="200" alt="G4 Check after dispatch"></a><br>G4 Check after dispatch | US-10.1, US-10.2 |
-| SCR-10.3 | Cancel Supplier Order | Desktop | Cancel an order with a reason. | <a href="../docs/ui/images/b2b-purchase-order-po-2026-0418.png"><img src="../docs/ui/images/b2b-purchase-order-po-2026-0418.png" width="200" alt="B2b Purchase order PO-2026-0418"></a><br>B2b Purchase order PO-2026-0418 | US-10.4 |
-| SCR-10.4 | Supplier Order Form | Printout and email | The copy of the order sent to the supplier. | <a href="../docs/ui/images/b2b-purchase-order-po-2026-0418.png"><img src="../docs/ui/images/b2b-purchase-order-po-2026-0418.png" width="200" alt="B2b Purchase order PO-2026-0418"></a><br>B2b Purchase order PO-2026-0418 | US-10.3 |
+| SCR-10.1 | Supplier Orders | Desktop | See supplier orders and their status. | [B1 Purchase orders](../docs/ui/images/b1-purchase-orders.png)<br>[G1 Replenishment](../docs/ui/images/g1-replenishment.png)<br>[G5 Inbound next week](../docs/ui/images/g5-inbound-next-week.png) | US-10.2, US-10.3, US-10.4 |
+| SCR-10.2 | Supplier Order – Draft | Desktop | Add, change, or remove lines while the order is Draft. | [B2 Create purchase order](../docs/ui/images/b2-create-purchase-order.png)<br>[B2b Purchase order PO-2026-0418](../docs/ui/images/b2b-purchase-order-po-2026-0418.png)<br>[G3 PO approval](../docs/ui/images/g3-po-approval.png)<br>[G4 Check after dispatch](../docs/ui/images/g4-check-after-dispatch.png) | US-10.1, US-10.2 |
+| SCR-10.3 | Cancel Supplier Order | Desktop | Cancel an order with a reason. | [B2b Purchase order PO-2026-0418](../docs/ui/images/b2b-purchase-order-po-2026-0418.png) | US-10.4 |
+| SCR-10.4 | Supplier Order Form | Printout and email | The copy of the order sent to the supplier. | [B2b Purchase order PO-2026-0418](../docs/ui/images/b2b-purchase-order-po-2026-0418.png) | US-10.3 |
 
 ### SCR-10.1 — Supplier Orders
 
@@ -286,6 +286,18 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 
 - Table columns: PO #, Supplier, Status (Draft, Sent, Received, Send Failed, Cancelled), Date, Created by (employee or System).
 - Warehouse Staff see the list without actions.
+
+#### B1 — Purchase orders
+
+![B1 Purchase orders](../docs/ui/images/b1-purchase-orders.png)
+
+#### G1 — Replenishment
+
+![G1 Replenishment](../docs/ui/images/g1-replenishment.png)
+
+#### G5 — Inbound next week
+
+![G5 Inbound next week](../docs/ui/images/g5-inbound-next-week.png)
 
 ### SCR-10.2 — Supplier Order – Draft
 
@@ -295,6 +307,22 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Only items with a supplier item for this supplier can be added.
 - Buttons: Save, Cancel order.
 
+#### B2 — Create purchase order
+
+![B2 Create purchase order](../docs/ui/images/b2-create-purchase-order.png)
+
+#### B2b — Purchase order PO-2026-0418
+
+![B2b Purchase order PO-2026-0418](../docs/ui/images/b2b-purchase-order-po-2026-0418.png)
+
+#### G3 — PO approval
+
+![G3 PO approval](../docs/ui/images/g3-po-approval.png)
+
+#### G4 — Check after dispatch
+
+![G4 Check after dispatch](../docs/ui/images/g4-check-after-dispatch.png)
+
 ### SCR-10.3 — Cancel Supplier Order
 
 **Device:** Desktop. **Purpose:** Cancel an order with a reason.
@@ -303,9 +331,17 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Not offered for Received orders.
 - Buttons: Cancel order, Back.
 
+#### B2b — Purchase order PO-2026-0418
+
+![B2b Purchase order PO-2026-0418](../docs/ui/images/b2b-purchase-order-po-2026-0418.png)
+
 ### SCR-10.4 — Supplier Order Form
 
 **Device:** Printout and email. **Purpose:** The copy of the order sent to the supplier.
 
 - Company name and address, PO # and date, ship-to warehouse, supplier.
 - Lines: Supplier item #, SKU, Description, Cases, Case cost, Line cost; Total.
+
+#### B2b — Purchase order PO-2026-0418
+
+![B2b Purchase order PO-2026-0418](../docs/ui/images/b2b-purchase-order-po-2026-0418.png)

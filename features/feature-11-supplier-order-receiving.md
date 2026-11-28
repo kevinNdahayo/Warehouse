@@ -148,13 +148,13 @@
 
 ## Screen Requirements
 
-The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
+The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-11.1 | Receive – Enter PO Number | Desktop | Find the Sent order from the delivery paperwork. | <a href="../docs/ui/images/b3-expected-deliveries.png"><img src="../docs/ui/images/b3-expected-deliveries.png" width="200" alt="B3 Expected deliveries"></a><br>B3 Expected deliveries<br><a href="../docs/ui/images/b4-truck-check-in.png"><img src="../docs/ui/images/b4-truck-check-in.png" width="200" alt="B4 Truck check-in"></a><br>B4 Truck check-in<br><a href="../docs/ui/images/b5-bill-of-lading.png"><img src="../docs/ui/images/b5-bill-of-lading.png" width="200" alt="B5 Bill of lading"></a><br>B5 Bill of lading<br><a href="../docs/ui/images/b5b-po-matching.png"><img src="../docs/ui/images/b5b-po-matching.png" width="200" alt="B5b PO matching"></a><br>B5b PO matching | US-11.1 |
-| SCR-11.2 | Receive – Scan Items | Desktop | Scan each item and enter cases. | <a href="../docs/ui/images/b6-receiving-scanner.png"><img src="../docs/ui/images/b6-receiving-scanner.png" width="200" alt="B6 Receiving scanner"></a><br>B6 Receiving scanner<br><a href="../docs/ui/images/b6b-receiving-scanner-complete.png"><img src="../docs/ui/images/b6b-receiving-scanner-complete.png" width="200" alt="B6b Receiving scanner complete"></a><br>B6b Receiving scanner complete<br><a href="../docs/ui/images/c4-putaway-scanner.png"><img src="../docs/ui/images/c4-putaway-scanner.png" width="200" alt="C4 Putaway scanner"></a><br>C4 Putaway scanner | US-11.1 |
-| SCR-11.3 | Receive – Review Differences | Desktop | Check ordered against received, choose locations, and finish. | <a href="../docs/ui/images/b7-receiving-summary.png"><img src="../docs/ui/images/b7-receiving-summary.png" width="200" alt="B7 Receiving summary"></a><br>B7 Receiving summary<br><a href="../docs/ui/images/b8-goods-receipt-posted.png"><img src="../docs/ui/images/b8-goods-receipt-posted.png" width="200" alt="B8 Goods receipt posted"></a><br>B8 Goods receipt posted<br><a href="../docs/ui/images/c1-inspection-and-discrepancies.png"><img src="../docs/ui/images/c1-inspection-and-discrepancies.png" width="200" alt="C1 Inspection and discrepancies"></a><br>C1 Inspection and discrepancies<br><a href="../docs/ui/images/c2-discrepancy-detail.png"><img src="../docs/ui/images/c2-discrepancy-detail.png" width="200" alt="C2 Discrepancy detail"></a><br>C2 Discrepancy detail<br><a href="../docs/ui/images/c3-putaway-queue.png"><img src="../docs/ui/images/c3-putaway-queue.png" width="200" alt="C3 Putaway queue"></a><br>C3 Putaway queue<br><a href="../docs/ui/images/c5-putaway-complete.png"><img src="../docs/ui/images/c5-putaway-complete.png" width="200" alt="C5 Putaway complete"></a><br>C5 Putaway complete | US-11.1 |
+| SCR-11.1 | Receive – Enter PO Number | Desktop | Find the Sent order from the delivery paperwork. | [B3 Expected deliveries](../docs/ui/images/b3-expected-deliveries.png)<br>[B4 Truck check-in](../docs/ui/images/b4-truck-check-in.png)<br>[B5 Bill of lading](../docs/ui/images/b5-bill-of-lading.png)<br>[B5b PO matching](../docs/ui/images/b5b-po-matching.png) | US-11.1 |
+| SCR-11.2 | Receive – Scan Items | Desktop | Scan each item and enter cases. | [B6 Receiving scanner](../docs/ui/images/b6-receiving-scanner.png)<br>[B6b Receiving scanner complete](../docs/ui/images/b6b-receiving-scanner-complete.png)<br>[C4 Putaway scanner](../docs/ui/images/c4-putaway-scanner.png) | US-11.1 |
+| SCR-11.3 | Receive – Review Differences | Desktop | Check ordered against received, choose locations, and finish. | [B7 Receiving summary](../docs/ui/images/b7-receiving-summary.png)<br>[B8 Goods receipt posted](../docs/ui/images/b8-goods-receipt-posted.png)<br>[C1 Inspection and discrepancies](../docs/ui/images/c1-inspection-and-discrepancies.png)<br>[C2 Discrepancy detail](../docs/ui/images/c2-discrepancy-detail.png)<br>[C3 Putaway queue](../docs/ui/images/c3-putaway-queue.png)<br>[C5 Putaway complete](../docs/ui/images/c5-putaway-complete.png) | US-11.1 |
 
 ### SCR-11.1 — Receive – Enter PO Number
 
@@ -162,6 +162,22 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 
 - Field: PO number.
 - Only Sent orders for the worker's warehouse.
+
+#### B3 — Expected deliveries
+
+![B3 Expected deliveries](../docs/ui/images/b3-expected-deliveries.png)
+
+#### B4 — Truck check-in
+
+![B4 Truck check-in](../docs/ui/images/b4-truck-check-in.png)
+
+#### B5 — Bill of lading
+
+![B5 Bill of lading](../docs/ui/images/b5-bill-of-lading.png)
+
+#### B5b — PO matching
+
+![B5b PO matching](../docs/ui/images/b5b-po-matching.png)
 
 ### SCR-11.2 — Receive – Scan Items
 
@@ -171,6 +187,18 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Message: "Not on this order".
 - Buttons: Done.
 
+#### B6 — Receiving scanner
+
+![B6 Receiving scanner](../docs/ui/images/b6-receiving-scanner.png)
+
+#### B6b — Receiving scanner complete
+
+![B6b Receiving scanner complete](../docs/ui/images/b6b-receiving-scanner-complete.png)
+
+#### C4 — Putaway scanner
+
+![C4 Putaway scanner](../docs/ui/images/c4-putaway-scanner.png)
+
 ### SCR-11.3 — Receive – Review Differences
 
 **Device:** Desktop. **Purpose:** Check ordered against received, choose locations, and finish.
@@ -178,3 +206,27 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Lines: Ordered, Received, Difference, Location.
 - Fix a count before finishing.
 - Buttons: Finish, Back.
+
+#### B7 — Receiving summary
+
+![B7 Receiving summary](../docs/ui/images/b7-receiving-summary.png)
+
+#### B8 — Goods receipt posted
+
+![B8 Goods receipt posted](../docs/ui/images/b8-goods-receipt-posted.png)
+
+#### C1 — Inspection and discrepancies
+
+![C1 Inspection and discrepancies](../docs/ui/images/c1-inspection-and-discrepancies.png)
+
+#### C2 — Discrepancy detail
+
+![C2 Discrepancy detail](../docs/ui/images/c2-discrepancy-detail.png)
+
+#### C3 — Putaway queue
+
+![C3 Putaway queue](../docs/ui/images/c3-putaway-queue.png)
+
+#### C5 — Putaway complete
+
+![C5 Putaway complete](../docs/ui/images/c5-putaway-complete.png)
