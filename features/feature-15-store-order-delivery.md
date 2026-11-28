@@ -100,16 +100,23 @@
 | `confirmedAt` | DATE | Required to confirm; saved by the system with the time |
 | `confirmedBy` | INTEGER FK | Required to confirm, references `users.id` |
 
-### `delivery_lines` table
+### `customer_order_lines` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Existing line from Feature 12 |
+| `deliveredQuantity` | INTEGER | Required to confirm; 0 up to the shipped quantity; starts at the shipped quantity |
+| `shortReason` | STRING(10) | Required when delivered is less than shipped; one of `Damaged`, `Refused`, `Missing`, `Other` |
+| `shortNote` | STRING | Required when `shortReason` is `Other` |
+
+### `route_assignments` table
 
 | Field | Type | Rules |
 |---|---|---|
 | `id` | INTEGER PK | Auto-increment |
-| `deliveryId` | INTEGER FK | Required, references `deliveries.id` |
-| `customerOrderLineId` | INTEGER FK | Required, references `customer_order_lines.id` |
-| `deliveredQuantity` | INTEGER | Required; 0 up to the shipped quantity; starts at the shipped quantity |
-| `reason` | STRING(10) | Required when delivered is less than shipped; one of `Damaged`, `Refused`, `Missing`, `Other` |
-| `note` | STRING | Required when `reason` is `Other` |
+| `routeId` | INTEGER FK | Required, references `routes.id` |
+| `driverId` | INTEGER FK | Required, references `users.id`; a driver from the route's warehouse; defaults to the route's usual driver |
+| `date` | DATE | Required; `routeId` + `date` is unique; office staff may move a day to another driver |
 
 ---
 

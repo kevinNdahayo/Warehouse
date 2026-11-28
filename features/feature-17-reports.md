@@ -85,7 +85,7 @@ This feature stores no data. Reports are read-only and use these tables:
 |---|---|---|
 | `supplier_orders, supplier_order_lines` | Feature 10, Feature 11 | Supplier report |
 | `customer_orders, customer_order_lines` | Feature 12, Feature 13, Feature 14 | Short picks, sales by store, sales by item |
-| `deliveries, delivery_lines` | Feature 15 | Delivery problems |
+| `deliveries, customer_order_lines` | Feature 15 | Delivery problems |
 | `stock_records, items` | Feature 9, Feature 6 | Stock status |
 
 ---
