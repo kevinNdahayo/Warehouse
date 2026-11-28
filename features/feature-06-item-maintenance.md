@@ -284,7 +284,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 |---|---|---|---|---|---|
 | SCR-6.1 | Items | Desktop | Find items by SKU, UPC, or description. | [D1 Products](../docs/ui/images/d1-products.png) | US-6.3 |
 | SCR-6.2 | Add or Edit Item | Desktop | Enter or change an item, its UPCs, prices, and suppliers. | [D2 Product EWH-001](../docs/ui/images/d2-product-ewh-001.png) | US-6.1, US-6.2 |
-| SCR-6.3 | Find Item | Desktop | Scan or type a UPC or SKU and show the item. | No screen yet | US-6.3 |
+| SCR-6.3 | Find Item | Desktop | Scan or type a UPC or SKU and show the item. | [M11 Handheld look up](../docs/ui/images/m11-handheld-look-up.png)<br>[M12 Handheld unknown barcode](../docs/ui/images/m12-handheld-unknown-barcode.png) | US-6.3 |
 
 ### SCR-6.1 — Items
 
@@ -320,3 +320,11 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Scan field: any UPC or SKU.
 - Result: SKU, Description, UPCs.
 - Not found state.
+
+#### Handheld look up Screen
+
+![Handheld look up Screen](../docs/ui/images/m11-handheld-look-up.png)
+
+#### Handheld unknown barcode Screen
+
+![Handheld unknown barcode Screen](../docs/ui/images/m12-handheld-unknown-barcode.png)
