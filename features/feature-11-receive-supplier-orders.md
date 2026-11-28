@@ -1,0 +1,124 @@
+# Feature: Receive Supplier Orders
+
+**Feature ID:** 11
+**Branch pattern:** `feature/11-receive-supplier-orders`
+**Status:** Draft
+**Created:** 2026-09-28
+**Input:** Check in supplier deliveries when they arrive.
+**Depends on:** [Feature 1 — Authorize Users](feature-01-authorize-users.md); [Feature 10 — Create Supplier Orders](feature-10-create-supplier-orders.md); [Feature 16 — Adjust Inventory](feature-16-adjust-inventory.md)
+
+---
+
+## User Stories
+
+### US-11.1: Receive a supplier delivery
+
+**As a** warehouse staff member
+**I want to** type in the PO number from the delivery paperwork, scan each item and enter how many cases came, see what is different from the order, and then finish receiving
+**So that** stock on hand matches what actually arrived
+**Priority:** P1
+**Independent test:** Receive 4 of 4 cases on one line and 1 of 2 on another; on hand goes up by what came and the order is Received
+**Acceptance Scenarios:** see ### US-11.1 under Gherkin AC
+
+---
+
+## Functional Requirements
+
+- **FR-001:** Only Sent orders for the worker's warehouse can be received. The worker finds the order by typing the PO number from the delivery paperwork.
+- **FR-002:** The worker scans or types each item and enters the number of cases (default 1 each scan; scanning the same item again adds to it).
+- **FR-003:** When the worker selects Done, the system MUST show each line with ordered, received, and difference. The worker checks each difference and can fix a count before finishing. Lines never scanned count as 0 received.
+- **FR-004:** Finishing MUST: add the received units to on hand (Feature 16), take the whole order off "on order", and set status Received. It happens all at once or not at all.
+- **FR-005:** An order is received **one time only**. Mistakes after that are fixed with an inventory adjustment (Feature 16).
+- **FR-006:** Scanning an item that is not on the order MUST show "Not on this order" and not add it.
+- **FR-007:** Manager and Warehouse Staff MAY receive.
+
+---
+
+## Assumptions
+
+- **A-1:** Suppliers deliver each order in one trip.
+- **A-2:** We do not track where received goods are put on the shelves.
+
+---
+
+## Edge Cases
+
+| ID | Situation | Expected behavior | Related |
+|---|---|---|---|
+| EC-1 | Receiving an order that is not Sent. | Wrong status error. | FR-001 |
+| EC-2 | Receiving the same order twice. | Wrong status error. | FR-005 |
+
+---
+
+## Success Criteria
+
+- **SC-1:** Every Gherkin scenario has at least one automated test before merge.
+- **SC-2:** After receiving, on hand went up by exactly what was received.
+
+---
+
+## Key Entities
+
+- **Supplier Order** — An order to one supplier for one warehouse (also called a PO)
+- **Supplier Order Line** — One item and number of cases on a supplier order
+
+---
+
+## Gherkin AC
+
+### US-11.1 — Receive a supplier delivery
+
+
+
+#### Scenario: Worker receives a complete delivery
+
+- **Given** Sent order "PO-000118" has 4 cases of "CH-1001" (24 per case)
+- **And** "CH-1001" in "WH1" has 10 on hand and 96 on order
+- **When** the worker enters "PO-000118", scans "CH-1001" and enters 4 cases, selects Done, and finishes
+- **Then** "CH-1001" has 106 on hand and 0 on order
+- **And** "PO-000118" is Received
+
+
+
+#### Scenario: Worker sees differences before finishing
+
+- **Given** "PO-000122" ordered 4 cases of "CH-1001" and 3 cases of "CH-1003"
+- **When** the worker scans 4 cases of "CH-1001" and 5 cases of "CH-1003" and selects Done
+- **Then** the system shows "CH-1001" difference 0 and "CH-1003" difference +2
+
+
+
+#### Scenario: Short delivery can cause a new reorder
+
+- **Given** Sent order "PO-000121" has 5 cases of "CH-1002" (12 per case)
+- **And** "CH-1002" has min 50, max 100, on hand 0, and nothing committed
+- **When** the worker receives only 2 cases and finishes
+- **Then** "CH-1002" has 24 on hand
+- **And** "CH-1002" is added to a new draft order for its supplier
+
+
+
+#### Scenario: Item not on the order is refused
+
+- **Given** the worker is receiving "PO-000118"
+- **When** the worker scans "AU-3003", which is not on that order
+- **Then** the system shows "Not on this order"
+
+
+
+#### Scenario: An order cannot be received twice
+
+- **Given** "PO-000118" is Received
+- **When** a worker tries to receive it again
+- **Then** the system gives a wrong status error
+
+
+
+---
+
+## Data Ownership
+
+| Data | Owner | This feature | Notes |
+|---|---|---|---|
+| Supplier Order | [Feature 10 — Create Supplier Orders](feature-10-create-supplier-orders.md) | Updates | Sets status Received. Supplier orders belong to one warehouse. Non-managers only see their own warehouse's orders. |
+| Stock History Entry | [Feature 16 — Adjust Inventory](feature-16-adjust-inventory.md) | Creates (via owner) | Received units are added to on hand as a Received history entry. |
