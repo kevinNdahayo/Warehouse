@@ -217,7 +217,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-9.1 | Stock an Item | Desktop | Stock an item in a location with its starting quantity and min/max. | [F1 Inventory](../docs/ui/images/f1-inventory.png)<br>[F3 Locations](../docs/ui/images/f3-locations.png) | US-9.1 |
+| SCR-9.1 | Stock an Item | Desktop | Stock an item in a location with its starting quantity and min/max. | No screen yet | US-9.1 |
 | SCR-9.2 | Change Min/Max | Desktop | Change an item's min and max. | [G6 Replenishment rule EWH-001](../docs/ui/images/g6-replenishment-rule-ewh-001.png) | US-9.2 |
 | SCR-9.3 | Min/Max Suggestions | Desktop | Review suggested min and max and accept them. | [G2 Replenishment EWH-001](../docs/ui/images/g2-replenishment-ewh-001.png) | US-9.3 |
 
@@ -228,14 +228,6 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Fields: Item, Location (aisle, slot, bin), Starting quantity, Min, Max.
 - Errors: min bigger than max, already stocked in that location.
 - Buttons: Save, Cancel.
-
-#### F1 — Inventory
-
-![F1 Inventory](../docs/ui/images/f1-inventory.png)
-
-#### F3 — Locations
-
-![F3 Locations](../docs/ui/images/f3-locations.png)
 
 ### SCR-9.2 — Change Min/Max
 
