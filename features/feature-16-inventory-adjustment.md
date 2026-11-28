@@ -230,7 +230,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 |---|---|---|---|---|---|
 | SCR-16.1 | Stock | Desktop | List stock with the numbers and a below-min filter. | [F1 Inventory](../docs/ui/images/f1-inventory.png) | US-16.3 |
 | SCR-16.2 | Stock Item – History | Desktop | Show one item's numbers, locations, and history. | [F2 Stock movements](../docs/ui/images/f2-stock-movements.png) | US-16.3 |
-| SCR-16.3 | Adjust Stock | Desktop | Add or take away units at a location with a reason. | [F4 Transfers and cycle counts](../docs/ui/images/f4-transfers-and-cycle-counts.png) | US-16.1 |
+| SCR-16.3 | Adjust Stock | Desktop | Add or take away units at a location with a reason. | No screen yet | US-16.1 |
 | SCR-16.4 | Count Item | Desktop | Enter the counted quantity for a location. | [F4 Transfers and cycle counts](../docs/ui/images/f4-transfers-and-cycle-counts.png) | US-16.2 |
 
 ### SCR-16.1 — Stock
@@ -262,10 +262,6 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 - Fields: Location, Quantity (+/-), Reason (Count Fix, Damaged, Lost, Found, Other), Note (required for Other).
 - Buttons: Save, Back.
-
-#### F4 — Transfers and cycle counts
-
-![F4 Transfers and cycle counts](../docs/ui/images/f4-transfers-and-cycle-counts.png)
 
 ### SCR-16.4 — Count Item
 
