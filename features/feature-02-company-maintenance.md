@@ -141,7 +141,7 @@
 
 #### Scenario: Office user cannot edit the company
 
-- **Given** an employee with role "OFFICE" is logged in
+- **Given** an employee with role "OFFICE STAFF" is logged in
 - **When** the employee calls the update company operation
 - **Then** the system returns `NotAuthorizedError`
 
@@ -154,3 +154,22 @@
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Company | This feature (Feature 2) | Owns | The company is global. Only managers can change it. |
+
+---
+
+## Screen Requirements
+
+The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+
+| Screen | Name | Device | Purpose | Figma frames | Stories |
+|---|---|---|---|---|---|
+| SCR-2.1 | Company Profile | Desktop | View and edit the one company profile. | [2.1](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=13-953), [2.2 Name required](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=13-1181) | US-2.1, US-2.2 |
+
+### SCR-2.1 — Company Profile
+
+**Device:** Desktop. **Purpose:** View and edit the one company profile.
+
+- Fields: Name, Street, City, State, Postal code, Phone, Email (required); Fax, Logo (optional).
+- Errors: "Name is required", invalid email, invalid phone.
+- No add or delete. Other roles see the company name only.
+- Buttons: Save.

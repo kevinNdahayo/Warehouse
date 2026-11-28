@@ -5,7 +5,7 @@
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Type in stores' orders, change or cancel them, and release them to the warehouse floor.
-**Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md); [Feature 6 — Item Maintenance](feature-06-item-maintenance.md); [Feature 7 — Store Maintenance](feature-07-store-maintenance.md); [Feature 9 — Stock Record Maintenance](feature-09-stock-record-maintenance.md)
+**Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md); [Feature 6 — Item Maintenance](feature-06-item-maintenance.md); [Feature 7 — Store Maintenance](feature-07-store-maintenance.md); [Feature 9 — Inventory Maintenance](feature-09-inventory-maintenance.md)
 
 ---
 
@@ -220,4 +220,45 @@
 | Customer Order, Customer Order Line | This feature (Feature 12) | Owns | Store orders belong to one warehouse. Non-managers only see their own warehouse. |
 | Customer (Store) | [Feature 7 — Store Maintenance](feature-07-store-maintenance.md) | Reads | The store the order is for. |
 | Item | [Feature 6 — Item Maintenance](feature-06-item-maintenance.md) | Reads | Case price and unit price saved on the line. |
-| Stock Record | [Feature 9 — Stock Record Maintenance](feature-09-stock-record-maintenance.md) | Reads | The item must be stocked in the order's warehouse. |
+| Inventory Record | [Feature 9 — Inventory Maintenance](feature-09-inventory-maintenance.md) | Reads | The item must be stocked in the order's warehouse. |
+
+---
+
+## Screen Requirements
+
+The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+
+| Screen | Name | Device | Purpose | Figma frames | Stories |
+|---|---|---|---|---|---|
+| SCR-12.1 | Store Orders | Desktop | See store orders and their status. | [7.3](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=19-3600) | US-12.1, US-12.2, US-12.3 |
+| SCR-12.2 | Store Order Entry | Desktop | Type in the order sheet with the keyboard and release it. | [7.4](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=19-3876) | US-12.1, US-12.2, US-12.3 |
+| SCR-12.3 | Cancel Store Order | Desktop | Cancel an order with a reason before it ships. | [7.5 Dialog](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=19-4164) | US-12.2 |
+| SCR-12.4 | Customer Order Form | Printout | The printable copy of a store order. | [7.6 SO-000010](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=19-4334) | US-12.1 |
+
+### SCR-12.1 — Store Orders
+
+**Device:** Desktop. **Purpose:** See store orders and their status.
+
+- Table columns: SO #, Store, Order date, Requested delivery, Status (Entered, Released, Picked, Shipped, Delivered, Cancelled), Total.
+- Buttons: New order.
+
+### SCR-12.2 — Store Order Entry
+
+**Device:** Desktop. **Purpose:** Type in the order sheet with the keyboard and release it.
+
+- Fields: Store, Sheet # (optional), Requested delivery date.
+- Lines: SKU or UPC, Case/Each, Quantity, Saved price, Line total; Order total.
+- Buttons: Save, Release, Cancel order.
+
+### SCR-12.3 — Cancel Store Order
+
+**Device:** Desktop. **Purpose:** Cancel an order with a reason before it ships.
+
+- Field: Reason (required).
+- Buttons: Cancel order, Back.
+
+### SCR-12.4 — Customer Order Form
+
+**Device:** Printout. **Purpose:** The printable copy of a store order.
+
+- Company, warehouse, order #, dates, store and delivery address, lines, total.

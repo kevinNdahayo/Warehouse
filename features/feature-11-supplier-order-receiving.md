@@ -26,8 +26,8 @@
 
 - **FR-001:** Only Sent orders for the worker's warehouse can be received. The worker finds the order by typing the PO number from the delivery paperwork.
 - **FR-002:** The worker scans or types each item and enters the number of cases (default 1 each scan; scanning the same item again adds to it).
-- **FR-003:** When the worker selects Done, the system MUST show each line with ordered, received, and difference. The worker checks each difference and can fix a count before finishing. Lines never scanned count as 0 received.
-- **FR-004:** Finishing MUST: add the received units to on hand (Feature 16), take the whole order off "on order", and set status Received. It happens all at once or not at all.
+- **FR-003:** When the worker selects Done, the system MUST show each line with ordered, received, and difference. The worker checks each difference, can fix a count, and chooses the **location** for each line before finishing. Lines never scanned count as 0 received.
+- **FR-004:** Finishing MUST: add the received units to on hand at the chosen location (Feature 16), take the whole order off "on order", and set status Received. It happens all at once or not at all.
 - **FR-005:** An order is received **one time only**. Mistakes after that are fixed with an inventory adjustment (Feature 16).
 - **FR-006:** Scanning an item that is not on the order MUST show "Not on this order" and not add it.
 - **FR-007:** Manager and Warehouse Staff MAY receive.
@@ -37,7 +37,7 @@
 ## Assumptions
 
 - **A-1:** Suppliers deliver each order in one trip.
-- **A-2:** We do not track where received goods are put on the shelves.
+- **A-2:** Received goods are put in a location the worker chooses before finishing.
 
 ---
 
@@ -47,6 +47,7 @@
 |---|---|---|---|
 | EC-1 | Receiving an order that is not Sent. | Wrong status error. | FR-001 |
 | EC-2 | Receiving the same order twice. | Wrong status error. | FR-005 |
+| EC-3 | Finishing with a line that has no location. | Validation error. | FR-003 |
 
 ---
 
@@ -80,6 +81,7 @@
 |---|---|---|
 | `id` | INTEGER PK | Existing line from Feature 10 |
 | `receivedCases` | INTEGER | 0 or more; default 0 for lines never scanned; set when receiving finishes |
+| `locationId` | INTEGER FK | Required to finish, references `locations.id`; where the received units are put |
 
 ---
 
@@ -93,7 +95,7 @@
 
 - **Given** Sent order "PO-000118" has 4 cases of "CH-1001" (24 per case)
 - **And** "CH-1001" in "WH1" has 10 on hand and 96 on order
-- **When** the worker enters "PO-000118", scans "CH-1001" and enters 4 cases, selects Done, and finishes
+- **When** the worker enters "PO-000118", scans "CH-1001" and enters 4 cases, selects Done, chooses location "A1-03-B", and finishes
 - **Then** "CH-1001" has 106 on hand and 0 on order
 - **And** "PO-000118" is Received
 
@@ -141,3 +143,39 @@
 |---|---|---|---|
 | Supplier Order | [Feature 10 — Supplier Order Creation](feature-10-supplier-order-creation.md) | Updates | Sets status Received. Supplier orders belong to one warehouse. Non-managers only see their own warehouse's orders. |
 | Stock History Entry | [Feature 16 — Inventory Adjustment](feature-16-inventory-adjustment.md) | Creates (via owner) | Received units are added to on hand as a Received history entry. |
+
+---
+
+## Screen Requirements
+
+The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+
+| Screen | Name | Device | Purpose | Figma frames | Stories |
+|---|---|---|---|---|---|
+| SCR-11.1 | Receive – Enter PO Number | Desktop | Find the Sent order from the delivery paperwork. | [5.8](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=17-2469) | US-11.1 |
+| SCR-11.2 | Receive – Scan Items | Desktop | Scan each item and enter cases. | [5.9](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=17-2571) | US-11.1 |
+| SCR-11.3 | Receive – Review Differences | Desktop | Check ordered against received, choose locations, and finish. | [5.10](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=17-2732) | US-11.1 |
+
+### SCR-11.1 — Receive – Enter PO Number
+
+**Device:** Desktop. **Purpose:** Find the Sent order from the delivery paperwork.
+
+- Field: PO number.
+- Only Sent orders for the worker's warehouse.
+
+### SCR-11.2 — Receive – Scan Items
+
+**Device:** Desktop. **Purpose:** Scan each item and enter cases.
+
+- Scan field; Cases (default 1, a repeat scan adds).
+- Message: "Not on this order".
+- Buttons: Done.
+
+### SCR-11.3 — Receive – Review Differences
+
+**Device:** Desktop. **Purpose:** Check ordered against received, choose locations, and finish.
+
+- Lines: Ordered, Received, Difference, Location.
+- Fix a count before finishing.
+- Figma frame has no Location column yet.
+- Buttons: Finish, Back.

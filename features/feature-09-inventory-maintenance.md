@@ -1,10 +1,10 @@
-# Feature: Stock Record Maintenance
+# Feature: Inventory Maintenance
 
 **Feature ID:** 9
-**Branch pattern:** `feature/09-stock-record-maintenance`
+**Branch pattern:** `feature/09-inventory-maintenance`
 **Status:** Draft
 **Created:** 2026-09-28
-**Input:** Stock each item in each warehouse and keep its min and max right (with suggestions based on how fast it sells).
+**Input:** Stock each item in warehouse locations and keep its min and max right (with suggestions based on how fast it sells).
 **Depends on:** [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md); [Feature 6 — Item Maintenance](feature-06-item-maintenance.md)
 
 ---
@@ -14,16 +14,16 @@
 ### US-9.1: Stock an item in a warehouse
 
 **As a** manager
-**I want to** add an item to a warehouse with its starting quantity, min, and max
+**I want to** stock an item in a warehouse location with its starting quantity, and set the item's min and max
 **So that** the system tracks it there and reorders it when it gets low
 **Priority:** P1
-**Independent test:** Stock "CH-1001" in "WH1" with 40 on hand, min 15, max 50; it shows 40 on hand
+**Independent test:** Stock "CH-1001" in location "A1-03-B" of "WH1" with 40 on hand, min 15, max 50; it shows 40 on hand
 **Acceptance Scenarios:** see ### US-9.1 under Gherkin AC
 
 ### US-9.2: Change min and max inventory
 
 **As a** manager
-**I want to** change an item's min and max in a warehouse
+**I want to** change an item's min and max
 **So that** reorder levels match how fast it sells
 **Priority:** P1
 **Independent test:** Change min and max; the new values are shown and the reorder check runs
@@ -42,8 +42,8 @@
 
 ## Functional Requirements
 
-- **FR-001:** There MUST be one stock record per item per warehouse, with **on hand**, **min**, and **max**, all counted in single units.
-- **FR-002:** Stocking the same item twice in one warehouse MUST give a duplicate error.
+- **FR-001:** There MUST be one inventory record per item per location, with the **quantity** at that location. An item's **on hand** in a warehouse = the total of its inventory records in that warehouse's locations. **Min** and **max** are stored on the item (Feature 6). All are counted in single units.
+- **FR-002:** Stocking the same item twice in one location MUST give a duplicate error. The same item MAY be stocked in more than one location.
 - **FR-003:** Min and max MUST be whole numbers where 0 ≤ min ≤ max and max is at least 1.
 - **FR-004:** Stocking an item MUST save the starting quantity (0 or more) as the first history entry.
 - **FR-005:** Any change to min or max MUST trigger the reorder check in Feature 10.
@@ -57,8 +57,9 @@
 
 ## Assumptions
 
-- **A-1:** The 60-day window matches "we keep about 2 months of inventory".
-- **A-2:** Removing an item from a warehouse is not in this version.
+- **A-1:** Min and max are set on the item, so the same min and max apply in every warehouse that stocks it. Suggestions use the demand and settings of the warehouse being viewed.
+- **A-2:** The 60-day window matches "we keep about 2 months of inventory".
+- **A-3:** Removing an item from a warehouse is not in this version.
 
 ---
 
@@ -67,6 +68,7 @@
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
 | EC-1 | Min bigger than max. | Validation error. | FR-003 |
+| EC-2 | Stocking an item in a location where it is already stocked. | Duplicate error. | FR-002 |
 
 ---
 
@@ -78,7 +80,7 @@
 
 ## Key Entities
 
-- **Stock Record** — One item in one warehouse, with on hand, min, and max
+- **Inventory Record** — One item in one location, with its quantity
 - **Min/Max Suggestion** — A suggested min and max worked out from recent demand
 
 ---
@@ -87,14 +89,20 @@
 
 Min/max suggestions are calculated when the screen opens and are not stored.
 
-### `stock_records` table
+### `inventory` table
 
 | Field | Type | Rules |
 |---|---|---|
 | `id` | INTEGER PK | Auto-increment |
-| `itemId` | INTEGER FK | Required, references `items.id` |
-| `warehouseId` | INTEGER FK | Required, references `warehouses.id`; `itemId` + `warehouseId` is unique |
-| `onHand` | INTEGER | Required, 0 or more; set from the starting quantity, then changed only through Feature 16 history entries |
+| `locationId` | INTEGER FK | Required, references `locations.id` |
+| `itemId` | INTEGER FK | Required, references `items.id`; `locationId` + `itemId` is unique |
+| `quantity` | INTEGER | Required, 0 or more; set from the starting quantity, then changed only through Feature 16 history entries |
+
+### `items` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Existing item from Feature 6 |
 | `min` | INTEGER | Required, 0 or more, not more than `max` |
 | `max` | INTEGER | Required, at least 1 |
 
@@ -109,7 +117,7 @@ Min/max suggestions are calculated when the screen opens and are not stored.
 #### Scenario: Manager stocks an item with good levels
 
 - **Given** "CH-1001" is not stocked in "WH1"
-- **When** the manager stocks it with starting quantity 40, min 15, and max 50
+- **When** the manager stocks it in location "A1-03-B" with starting quantity 40, min 15, and max 50
 - **Then** the record is saved with 40 on hand
 - **And** the history shows one Starting entry of 40
 
@@ -125,9 +133,18 @@ Min/max suggestions are calculated when the screen opens and are not stored.
 
 #### Scenario: Stocking the same item twice is rejected
 
-- **Given** "CH-1001" is already stocked in "WH1"
-- **When** the manager stocks "CH-1001" in "WH1" again
+- **Given** "CH-1001" is already stocked in location "A1-03-B" of "WH1"
+- **When** the manager stocks "CH-1001" in location "A1-03-B" again
 - **Then** the system gives a duplicate error
+
+
+
+#### Scenario: Item is stocked in a second location
+
+- **Given** "CH-1001" has 40 in location "A1-03-B" of "WH1"
+- **When** the manager stocks it in location "B2-01-A" with starting quantity 10
+- **Then** "CH-1001" shows 50 on hand in "WH1"
+- **And** both locations are listed with their quantities
 
 
 
@@ -187,5 +204,43 @@ Min/max suggestions are calculated when the screen opens and are not stored.
 
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
-| Stock Record | This feature (Feature 9) | Owns | Stock records belong to one warehouse. Non-managers only see their own warehouse. On hand changes after stocking are made in Feature 16. |
-| Customer Order | [Feature 12 — Store Order Entry](feature-12-store-order-entry.md) | Reads | Demand for suggestions comes from store orders (FR-006). |
+| Inventory Record | This feature (Feature 9) | Owns | Inventory belongs to one warehouse through its location. Non-managers only see their own warehouse. Quantities change after stocking only in Feature 16. |
+| Item (min, max) | [Feature 6 — Item Maintenance](feature-06-item-maintenance.md) | Updates (via owner) | Min and max are stored on the item. |
+| Location | [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md) | Reads | The location an item is stocked in. |
+| Customer Order | [Feature 12 — Store Order Entry](feature-12-store-order-entry.md) | Reads | Demand for suggestions comes from store orders. |
+
+---
+
+## Screen Requirements
+
+The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+
+| Screen | Name | Device | Purpose | Figma frames | Stories |
+|---|---|---|---|---|---|
+| SCR-9.1 | Stock an Item | Desktop | Stock an item in a location with its starting quantity and min/max. | [9.3](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=22-5566) | US-9.1 |
+| SCR-9.2 | Change Min/Max | Desktop | Change an item's min and max. | [9.4](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=22-5888) | US-9.2 |
+| SCR-9.3 | Min/Max Suggestions | Desktop | Review suggested min and max and accept them. | [9.7](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=22-6606) | US-9.3 |
+
+### SCR-9.1 — Stock an Item
+
+**Device:** Desktop. **Purpose:** Stock an item in a location with its starting quantity and min/max.
+
+- Fields: Item, Location (aisle, slot, bin), Starting quantity, Min, Max.
+- Errors: min bigger than max, already stocked in that location.
+- Figma frame has no Location field yet.
+- Buttons: Save, Cancel.
+
+### SCR-9.2 — Change Min/Max
+
+**Device:** Desktop. **Purpose:** Change an item's min and max.
+
+- Fields: Min, Max.
+- Buttons: Save, Cancel.
+
+### SCR-9.3 — Min/Max Suggestions
+
+**Device:** Desktop. **Purpose:** Review suggested min and max and accept them.
+
+- Table columns: Item, Per day, Current min/max, Suggested min/max.
+- "No recent demand" for items with no demand.
+- Buttons: Accept, Accept checked.
