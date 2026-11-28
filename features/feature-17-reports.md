@@ -169,4 +169,4 @@ This feature stores no data. Reports are read-only and use these tables:
 | Supplier Order, Supplier Order Line | [Feature 10 — Supplier Order Creation](feature-10-supplier-order-creation.md) | Reads | Received lines for the supplier report. |
 | Customer Order, Customer Order Line | [Feature 12 — Store Order Entry](feature-12-store-order-entry.md) | Reads | Short picks, sales by store, and sales by item. |
 | Delivery | [Feature 15 — Store Order Delivery](feature-15-store-order-delivery.md) | Reads | Delivery problems report. |
-| Stock Record | [Feature 9 — Stock Record Maintenance](feature-9-stock-record-maintenance.md) | Reads | Stock status report. |
+| Stock Record | [Feature 9 — Stock Record Maintenance](feature-09-stock-record-maintenance.md) | Reads | Stock status report. |

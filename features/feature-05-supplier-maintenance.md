@@ -1,11 +1,11 @@
 # Feature: Supplier Maintenance
 
 **Feature ID:** 5
-**Branch pattern:** `feature/5-supplier-maintenance`
+**Branch pattern:** `feature/05-supplier-maintenance`
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Keep a list of the suppliers Eagle Wholesale buys from.
-**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md)
+**Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md)
 
 ---
 

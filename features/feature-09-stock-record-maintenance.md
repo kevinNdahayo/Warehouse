@@ -1,11 +1,11 @@
 # Feature: Stock Record Maintenance
 
 **Feature ID:** 9
-**Branch pattern:** `feature/9-stock-record-maintenance`
+**Branch pattern:** `feature/09-stock-record-maintenance`
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Stock each item in each warehouse and keep its min and max right (with suggestions based on how fast it sells).
-**Depends on:** [Feature 3 — Warehouse Maintenance](feature-3-warehouse-maintenance.md); [Feature 6 — Item Maintenance](feature-6-item-maintenance.md)
+**Depends on:** [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md); [Feature 6 — Item Maintenance](feature-06-item-maintenance.md)
 
 ---
 

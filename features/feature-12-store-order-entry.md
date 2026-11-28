@@ -5,7 +5,7 @@
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Type in stores' orders, change or cancel them, and release them to the warehouse floor.
-**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md); [Feature 3 — Warehouse Maintenance](feature-3-warehouse-maintenance.md); [Feature 6 — Item Maintenance](feature-6-item-maintenance.md); [Feature 7 — Store Maintenance](feature-7-store-maintenance.md); [Feature 9 — Stock Record Maintenance](feature-9-stock-record-maintenance.md)
+**Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md); [Feature 6 — Item Maintenance](feature-06-item-maintenance.md); [Feature 7 — Store Maintenance](feature-07-store-maintenance.md); [Feature 9 — Stock Record Maintenance](feature-09-stock-record-maintenance.md)
 
 ---
 
@@ -218,6 +218,6 @@
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Customer Order, Customer Order Line | This feature (Feature 12) | Owns | Store orders belong to one warehouse. Non-managers only see their own warehouse. |
-| Customer (Store) | [Feature 7 — Store Maintenance](feature-7-store-maintenance.md) | Reads | The store the order is for. |
-| Item | [Feature 6 — Item Maintenance](feature-6-item-maintenance.md) | Reads | Case price and unit price saved on the line. |
-| Stock Record | [Feature 9 — Stock Record Maintenance](feature-9-stock-record-maintenance.md) | Reads | The item must be stocked in the order's warehouse. |
+| Customer (Store) | [Feature 7 — Store Maintenance](feature-07-store-maintenance.md) | Reads | The store the order is for. |
+| Item | [Feature 6 — Item Maintenance](feature-06-item-maintenance.md) | Reads | Case price and unit price saved on the line. |
+| Stock Record | [Feature 9 — Stock Record Maintenance](feature-09-stock-record-maintenance.md) | Reads | The item must be stocked in the order's warehouse. |

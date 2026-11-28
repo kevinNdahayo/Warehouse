@@ -1,7 +1,7 @@
 # Feature: User Authorization
 
 **Feature ID:** 1
-**Branch pattern:** `feature/1-user-authorization`
+**Branch pattern:** `feature/01-user-authorization`
 **Status:** Draft
 **Created:** 2026-09-24
 **Input:** Control who can use the warehouse system based on who they are and what role they have. Support log in and log out.
@@ -250,5 +250,5 @@
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Session | This feature (Feature 1) | Owns | A session belongs to one employee. It never acts as someone else. |
-| Employee | [Feature 4 — Employee Maintenance](feature-4-employee-maintenance.md) | Reads | Role and home warehouse are read from the employee record at log in and checked again on each protected action. |
+| Employee | [Feature 4 — Employee Maintenance](feature-04-employee-maintenance.md) | Reads | Role and home warehouse are read from the employee record at log in and checked again on each protected action. |
 | All warehouse records | Owning features | Reads (scope check) | Managers can see all warehouses. Everyone else only sees their home warehouse. |

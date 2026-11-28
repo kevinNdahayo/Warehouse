@@ -5,7 +5,7 @@
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Check, package, and ship picked store orders with a bill of lading.
-**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md); [Feature 8 — Route Maintenance](feature-8-route-maintenance.md); [Feature 13 — Store Order Picking](feature-13-store-order-picking.md); [Feature 16 — Inventory Adjustment](feature-16-inventory-adjustment.md)
+**Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 8 — Route Maintenance](feature-08-route-maintenance.md); [Feature 13 — Store Order Picking](feature-13-store-order-picking.md); [Feature 16 — Inventory Adjustment](feature-16-inventory-adjustment.md)
 
 ---
 
@@ -123,5 +123,5 @@
 |---|---|---|---|
 | Bill of Lading | This feature (Feature 14) | Owns | Created when the order ships. |
 | Customer Order | [Feature 12 — Store Order Entry](feature-12-store-order-entry.md) | Updates | Sets status Shipped and removes the order from committed. |
-| Route | [Feature 8 — Route Maintenance](feature-8-route-maintenance.md) | Reads | The store's route and that route's driver are filled in. |
+| Route | [Feature 8 — Route Maintenance](feature-08-route-maintenance.md) | Reads | The store's route and that route's driver are filled in. |
 | Stock History Entry | [Feature 16 — Inventory Adjustment](feature-16-inventory-adjustment.md) | Creates (via owner) | Shipped units are taken off on hand as a Shipped history entry. |

@@ -5,7 +5,7 @@
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Let drivers see their route for the day, load the truck, and confirm each delivery at the store.
-**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md); [Feature 8 — Route Maintenance](feature-8-route-maintenance.md); [Feature 14 — Store Order Shipping](feature-14-store-order-shipping.md)
+**Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 8 — Route Maintenance](feature-08-route-maintenance.md); [Feature 14 — Store Order Shipping](feature-14-store-order-shipping.md)
 
 ---
 
@@ -197,4 +197,4 @@
 |---|---|---|---|
 | Delivery | This feature (Feature 15) | Owns | Drivers only see their own orders. |
 | Customer Order | [Feature 12 — Store Order Entry](feature-12-store-order-entry.md) | Updates | Sets status Delivered. |
-| Route, Route Stop | [Feature 8 — Route Maintenance](feature-8-route-maintenance.md) | Reads | Stop order for My Route. |
+| Route, Route Stop | [Feature 8 — Route Maintenance](feature-08-route-maintenance.md) | Reads | Stop order for My Route. |
