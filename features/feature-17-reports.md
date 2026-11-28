@@ -193,9 +193,9 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Filters: Warehouse, Date range.
 - Short lines and a summary per supplier: Orders, Lines short, Units ordered, Units received, % filled.
 
-#### K1 — Reports
+#### Reports Screen
 
-![K1 Reports](../docs/ui/images/k1-reports.png)
+![Reports Screen](../docs/ui/images/k1-reports.png)
 
 ### SCR-17.2 — Report – Short Picks
 

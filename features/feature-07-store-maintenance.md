@@ -165,6 +165,6 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Errors: missing address, duplicate customer number, warehouse change not allowed.
 - Buttons: Save, Cancel.
 
-#### E5 — Customer Harbor Point
+#### Customer Harbor Point Screen
 
-![E5 Customer Harbor Point](../docs/ui/images/e5-customer-harbor-point.png)
+![Customer Harbor Point Screen](../docs/ui/images/e5-customer-harbor-point.png)

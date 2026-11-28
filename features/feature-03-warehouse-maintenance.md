@@ -269,6 +269,6 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Fields to add: Aisle, Slot, Bin, Type.
 - Error: duplicate location.
 
-#### F3 — Locations
+#### Locations Screen
 
-![F3 Locations](../docs/ui/images/f3-locations.png)
+![Locations Screen](../docs/ui/images/f3-locations.png)

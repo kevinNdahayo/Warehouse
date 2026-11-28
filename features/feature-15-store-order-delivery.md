@@ -232,9 +232,9 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Load toggle per order.
 - Warning on "Ready to leave" listing orders not loaded.
 
-#### H2 — Shipment SHP-20931
+#### Shipment SHP-20931 Screen
 
-![H2 Shipment SHP-20931](../docs/ui/images/h2-shipment-shp-20931.png)
+![Shipment SHP-20931 Screen](../docs/ui/images/h2-shipment-shp-20931.png)
 
 ### SCR-15.3 — Confirm Delivery
 

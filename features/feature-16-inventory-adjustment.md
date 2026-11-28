@@ -240,9 +240,9 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Table columns: Item, On hand, On order, Committed, Available, Min, Max, Below min.
 - Filter: Below min only.
 
-#### F1 — Inventory
+#### Inventory Screen
 
-![F1 Inventory](../docs/ui/images/f1-inventory.png)
+![Inventory Screen](../docs/ui/images/f1-inventory.png)
 
 ### SCR-16.2 — Stock Item – History
 
@@ -252,9 +252,9 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - History: Type, Location, Quantity, New quantity, Date and time, Employee, Reason or note, Order #.
 - Buttons (Manager, Warehouse Staff): Adjust, Count.
 
-#### F2 — Stock movements
+#### Stock movements Screen
 
-![F2 Stock movements](../docs/ui/images/f2-stock-movements.png)
+![Stock movements Screen](../docs/ui/images/f2-stock-movements.png)
 
 ### SCR-16.3 — Adjust Stock
 
@@ -270,6 +270,6 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Fields: Location, Counted quantity; the system shows the difference.
 - Buttons: Save, Back.
 
-#### F4 — Transfers and cycle counts
+#### Transfers and cycle counts Screen
 
-![F4 Transfers and cycle counts](../docs/ui/images/f4-transfers-and-cycle-counts.png)
+![Transfers and cycle counts Screen](../docs/ui/images/f4-transfers-and-cycle-counts.png)

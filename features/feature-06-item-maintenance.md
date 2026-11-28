@@ -294,9 +294,9 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Table columns: SKU, Description, Units per case, Unit price, Case price, Primary supplier.
 - Buttons: Add item, Edit.
 
-#### D1 — Products
+#### Products Screen
 
-![D1 Products](../docs/ui/images/d1-products.png)
+![Products Screen](../docs/ui/images/d1-products.png)
 
 ### SCR-6.2 — Add or Edit Item
 
@@ -309,9 +309,9 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Errors: "UPC is not valid", fewer than two UPCs, units per case locked while on an open order.
 - Buttons: Save, Cancel.
 
-#### D2 — Product EWH-001
+#### Product EWH-001 Screen
 
-![D2 Product EWH-001](../docs/ui/images/d2-product-ewh-001.png)
+![Product EWH-001 Screen](../docs/ui/images/d2-product-ewh-001.png)
 
 ### SCR-6.3 — Find Item
 

@@ -242,9 +242,9 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Table columns: SO #, Store, Order date, Requested delivery, Status (Entered, Released, Picked, Shipped, Delivered, Cancelled), Total.
 - Buttons: New order.
 
-#### E1 — Orders
+#### Orders Screen
 
-![E1 Orders](../docs/ui/images/e1-orders.png)
+![Orders Screen](../docs/ui/images/e1-orders.png)
 
 ### SCR-12.2 — Store Order Entry
 
@@ -254,13 +254,13 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Lines: SKU or UPC, Case/Each, Quantity, Saved price, Line total; Order total.
 - Buttons: Save, Release, Cancel order.
 
-#### E2 — Create order
+#### Create order Screen
 
-![E2 Create order](../docs/ui/images/e2-create-order.png)
+![Create order Screen](../docs/ui/images/e2-create-order.png)
 
-#### E3 — Allocation review
+#### Allocation review Screen
 
-![E3 Allocation review](../docs/ui/images/e3-allocation-review.png)
+![Allocation review Screen](../docs/ui/images/e3-allocation-review.png)
 
 ### SCR-12.3 — Cancel Store Order
 
@@ -269,9 +269,9 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Field: Reason (required).
 - Buttons: Cancel order, Back.
 
-#### E4 — Order SO-10582
+#### Order SO-10582 Screen
 
-![E4 Order SO-10582](../docs/ui/images/e4-order-so-10582.png)
+![Order SO-10582 Screen](../docs/ui/images/e4-order-so-10582.png)
 
 ### SCR-12.4 — Customer Order Form
 
