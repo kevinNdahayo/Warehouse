@@ -272,9 +272,9 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Error (same for every failure): "Invalid username or password".
 - Buttons: Log in.
 
-#### A1 — Sign in
+#### Sign in Screen
 
-![A1 Sign in](../docs/ui/images/a1-sign-in.png)
+![Sign in Screen](../docs/ui/images/a1-sign-in.png)
 
 ### SCR-1.2 — Home by role
 
@@ -284,14 +284,14 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Header shows the role and home warehouse.
 - Buttons: Log out.
 
-#### A2 — Overview
+#### Overview Screen
 
-![A2 Overview](../docs/ui/images/a2-overview.png)
+![Overview Screen](../docs/ui/images/a2-overview.png)
 
-#### A3 — My tasks
+#### My tasks Screen
 
-![A3 My tasks](../docs/ui/images/a3-my-tasks.png)
+![My tasks Screen](../docs/ui/images/a3-my-tasks.png)
 
-#### S1 — Settings
+#### Settings Screen
 
-![S1 Settings](../docs/ui/images/s1-settings.png)
+![Settings Screen](../docs/ui/images/s1-settings.png)

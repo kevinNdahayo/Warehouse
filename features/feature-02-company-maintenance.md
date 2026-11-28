@@ -174,18 +174,18 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - No add or delete. Other roles see the company name only.
 - Buttons: Save.
 
-#### S2 — Company profile
+#### Company profile Screen
 
-![S2 Company profile](../docs/ui/images/s2-company-profile.png)
+![Company profile Screen](../docs/ui/images/s2-company-profile.png)
 
-#### S2b — Company profile editing
+#### Company profile editing Screen
 
-![S2b Company profile editing](../docs/ui/images/s2b-company-profile-editing.png)
+![Company profile editing Screen](../docs/ui/images/s2b-company-profile-editing.png)
 
-#### S2c — Company profile errors
+#### Company profile errors Screen
 
-![S2c Company profile errors](../docs/ui/images/s2c-company-profile-errors.png)
+![Company profile errors Screen](../docs/ui/images/s2c-company-profile-errors.png)
 
-#### S2d — Company profile saved
+#### Company profile saved Screen
 
-![S2d Company profile saved](../docs/ui/images/s2d-company-profile-saved.png)
+![Company profile saved Screen](../docs/ui/images/s2d-company-profile-saved.png)

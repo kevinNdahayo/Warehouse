@@ -147,9 +147,9 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Released orders for the warehouse, oldest requested date first.
 - Shows "being picked by" for orders in progress.
 
-#### E6 — Fulfillment
+#### Fulfillment Screen
 
-![E6 Fulfillment](../docs/ui/images/e6-fulfillment.png)
+![Fulfillment Screen](../docs/ui/images/e6-fulfillment.png)
 
 ### SCR-13.2 — Pick Order
 
@@ -158,10 +158,10 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Lines sorted by location (aisle, slot, bin): Location, SKU, Description, Ordered, Picked (0..ordered), Short.
 - Buttons: Finish.
 
-#### E7 — Picking scanner
+#### Picking scanner Screen
 
-![E7 Picking scanner](../docs/ui/images/e7-picking-scanner.png)
+![Picking scanner Screen](../docs/ui/images/e7-picking-scanner.png)
 
-#### E8 — Picking complete
+#### Picking complete Screen
 
-![E8 Picking complete](../docs/ui/images/e8-picking-complete.png)
+![Picking complete Screen](../docs/ui/images/e8-picking-complete.png)

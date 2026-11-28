@@ -163,21 +163,21 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Field: PO number.
 - Only Sent orders for the worker's warehouse.
 
-#### B3 — Expected deliveries
+#### Expected deliveries Screen
 
-![B3 Expected deliveries](../docs/ui/images/b3-expected-deliveries.png)
+![Expected deliveries Screen](../docs/ui/images/b3-expected-deliveries.png)
 
-#### B4 — Truck check-in
+#### Truck check-in Screen
 
-![B4 Truck check-in](../docs/ui/images/b4-truck-check-in.png)
+![Truck check-in Screen](../docs/ui/images/b4-truck-check-in.png)
 
-#### B5 — Bill of lading
+#### Bill of lading Screen
 
-![B5 Bill of lading](../docs/ui/images/b5-bill-of-lading.png)
+![Bill of lading Screen](../docs/ui/images/b5-bill-of-lading.png)
 
-#### B5b — PO matching
+#### PO matching Screen
 
-![B5b PO matching](../docs/ui/images/b5b-po-matching.png)
+![PO matching Screen](../docs/ui/images/b5b-po-matching.png)
 
 ### SCR-11.2 — Receive – Scan Items
 
@@ -187,17 +187,17 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Message: "Not on this order".
 - Buttons: Done.
 
-#### B6 — Receiving scanner
+#### Receiving scanner Screen
 
-![B6 Receiving scanner](../docs/ui/images/b6-receiving-scanner.png)
+![Receiving scanner Screen](../docs/ui/images/b6-receiving-scanner.png)
 
-#### B6b — Receiving scanner complete
+#### Receiving scanner complete Screen
 
-![B6b Receiving scanner complete](../docs/ui/images/b6b-receiving-scanner-complete.png)
+![Receiving scanner complete Screen](../docs/ui/images/b6b-receiving-scanner-complete.png)
 
-#### C4 — Putaway scanner
+#### Putaway scanner Screen
 
-![C4 Putaway scanner](../docs/ui/images/c4-putaway-scanner.png)
+![Putaway scanner Screen](../docs/ui/images/c4-putaway-scanner.png)
 
 ### SCR-11.3 — Receive – Review Differences
 
@@ -207,26 +207,26 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Fix a count before finishing.
 - Buttons: Finish, Back.
 
-#### B7 — Receiving summary
+#### Receiving summary Screen
 
-![B7 Receiving summary](../docs/ui/images/b7-receiving-summary.png)
+![Receiving summary Screen](../docs/ui/images/b7-receiving-summary.png)
 
-#### B8 — Goods receipt posted
+#### Goods receipt posted Screen
 
-![B8 Goods receipt posted](../docs/ui/images/b8-goods-receipt-posted.png)
+![Goods receipt posted Screen](../docs/ui/images/b8-goods-receipt-posted.png)
 
-#### C1 — Inspection and discrepancies
+#### Inspection and discrepancies Screen
 
-![C1 Inspection and discrepancies](../docs/ui/images/c1-inspection-and-discrepancies.png)
+![Inspection and discrepancies Screen](../docs/ui/images/c1-inspection-and-discrepancies.png)
 
-#### C2 — Discrepancy detail
+#### Discrepancy detail Screen
 
-![C2 Discrepancy detail](../docs/ui/images/c2-discrepancy-detail.png)
+![Discrepancy detail Screen](../docs/ui/images/c2-discrepancy-detail.png)
 
-#### C3 — Putaway queue
+#### Putaway queue Screen
 
-![C3 Putaway queue](../docs/ui/images/c3-putaway-queue.png)
+![Putaway queue Screen](../docs/ui/images/c3-putaway-queue.png)
 
-#### C5 — Putaway complete
+#### Putaway complete Screen
 
-![C5 Putaway complete](../docs/ui/images/c5-putaway-complete.png)
+![Putaway complete Screen](../docs/ui/images/c5-putaway-complete.png)

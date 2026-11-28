@@ -236,9 +236,9 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Fields: Min, Max.
 - Buttons: Save, Cancel.
 
-#### G6 — Replenishment rule EWH-001
+#### Replenishment rule EWH-001 Screen
 
-![G6 Replenishment rule EWH-001](../docs/ui/images/g6-replenishment-rule-ewh-001.png)
+![Replenishment rule EWH-001 Screen](../docs/ui/images/g6-replenishment-rule-ewh-001.png)
 
 ### SCR-9.3 — Min/Max Suggestions
 
@@ -248,6 +248,6 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - "No recent demand" for items with no demand.
 - Buttons: Accept, Accept checked.
 
-#### G2 — Replenishment EWH-001
+#### Replenishment EWH-001 Screen
 
-![G2 Replenishment EWH-001](../docs/ui/images/g2-replenishment-ewh-001.png)
+![Replenishment EWH-001 Screen](../docs/ui/images/g2-replenishment-ewh-001.png)

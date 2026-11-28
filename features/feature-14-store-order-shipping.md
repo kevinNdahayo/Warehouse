@@ -146,17 +146,17 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Error: not enough on hand, naming the item.
 - Buttons: Ship.
 
-#### E9 — Packing station
+#### Packing station Screen
 
-![E9 Packing station](../docs/ui/images/e9-packing-station.png)
+![Packing station Screen](../docs/ui/images/e9-packing-station.png)
 
-#### E10 — Packing complete
+#### Packing complete Screen
 
-![E10 Packing complete](../docs/ui/images/e10-packing-complete.png)
+![Packing complete Screen](../docs/ui/images/e10-packing-complete.png)
 
-#### H1 — Shipments
+#### Shipments Screen
 
-![H1 Shipments](../docs/ui/images/h1-shipments.png)
+![Shipments Screen](../docs/ui/images/h1-shipments.png)
 
 ### SCR-14.2 — Bill of Lading
 
@@ -166,6 +166,6 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Lines: Ordered, Shipped, Short.
 - Signature lines for the driver and the store.
 
-#### H3 — Dispatch confirmed
+#### Dispatch confirmed Screen
 
-![H3 Dispatch confirmed](../docs/ui/images/h3-dispatch-confirmed.png)
+![Dispatch confirmed Screen](../docs/ui/images/h3-dispatch-confirmed.png)

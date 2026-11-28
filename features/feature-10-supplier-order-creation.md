@@ -287,17 +287,17 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Table columns: PO #, Supplier, Status (Draft, Sent, Received, Send Failed, Cancelled), Date, Created by (employee or System).
 - Warehouse Staff see the list without actions.
 
-#### B1 — Purchase orders
+#### Purchase orders Screen
 
-![B1 Purchase orders](../docs/ui/images/b1-purchase-orders.png)
+![Purchase orders Screen](../docs/ui/images/b1-purchase-orders.png)
 
-#### G1 — Replenishment
+#### Replenishment Screen
 
-![G1 Replenishment](../docs/ui/images/g1-replenishment.png)
+![Replenishment Screen](../docs/ui/images/g1-replenishment.png)
 
-#### G5 — Inbound next week
+#### Inbound next week Screen
 
-![G5 Inbound next week](../docs/ui/images/g5-inbound-next-week.png)
+![Inbound next week Screen](../docs/ui/images/g5-inbound-next-week.png)
 
 ### SCR-10.2 — Supplier Order – Draft
 
@@ -307,21 +307,21 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Only items with a supplier item for this supplier can be added.
 - Buttons: Save, Cancel order.
 
-#### B2 — Create purchase order
+#### Create purchase order Screen
 
-![B2 Create purchase order](../docs/ui/images/b2-create-purchase-order.png)
+![Create purchase order Screen](../docs/ui/images/b2-create-purchase-order.png)
 
-#### B2b — Purchase order PO-2026-0418
+#### Purchase order PO-2026-0418 Screen
 
-![B2b Purchase order PO-2026-0418](../docs/ui/images/b2b-purchase-order-po-2026-0418.png)
+![Purchase order PO-2026-0418 Screen](../docs/ui/images/b2b-purchase-order-po-2026-0418.png)
 
-#### G3 — PO approval
+#### PO approval Screen
 
-![G3 PO approval](../docs/ui/images/g3-po-approval.png)
+![PO approval Screen](../docs/ui/images/g3-po-approval.png)
 
-#### G4 — Check after dispatch
+#### Check after dispatch Screen
 
-![G4 Check after dispatch](../docs/ui/images/g4-check-after-dispatch.png)
+![Check after dispatch Screen](../docs/ui/images/g4-check-after-dispatch.png)
 
 ### SCR-10.3 — Cancel Supplier Order
 

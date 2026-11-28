@@ -191,9 +191,9 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Table columns: Supply #, Name, Phone, Email.
 - Buttons: Add supplier, Edit.
 
-#### D3 — Suppliers
+#### Suppliers Screen
 
-![D3 Suppliers](../docs/ui/images/d3-suppliers.png)
+![Suppliers Screen](../docs/ui/images/d3-suppliers.png)
 
 ### SCR-5.2 — Add or Edit Supplier
 
@@ -203,6 +203,6 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Error: "Email is required", duplicate supply number.
 - Buttons: Save, Cancel.
 
-#### D4 — Supplier Northline
+#### Supplier Northline Screen
 
-![D4 Supplier Northline](../docs/ui/images/d4-supplier-northline.png)
+![Supplier Northline Screen](../docs/ui/images/d4-supplier-northline.png)
