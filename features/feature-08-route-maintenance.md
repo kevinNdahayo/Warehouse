@@ -200,12 +200,12 @@
 
 ## Screen Requirements
 
-The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
 
-| Screen | Name | Device | Purpose | Figma frames | Stories |
+| Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-8.1 | Routes | Desktop | List the routes of the warehouse. | [8.1](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=20-4581) | US-8.1 |
-| SCR-8.2 | Add or Edit Route and Stops | Desktop | Enter a route and set its stops in driving order. | [8.2](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=20-4730) | US-8.1, US-8.2, US-8.3 |
+| SCR-8.1 | Routes | Desktop | List the routes of the warehouse. | No screen yet | US-8.1 |
+| SCR-8.2 | Add or Edit Route and Stops | Desktop | Enter a route and set its stops in driving order. | No screen yet | US-8.1, US-8.2, US-8.3 |
 
 ### SCR-8.1 — Routes
 

@@ -224,14 +224,14 @@
 
 ## Screen Requirements
 
-The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
 
-| Screen | Name | Device | Purpose | Figma frames | Stories |
+| Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-16.1 | Stock | Desktop | List stock with the numbers and a below-min filter. | [9.1 Manager](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=22-5100), [9.1o Office Staff](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=38-6943), [9.1w Warehouse Staff](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=38-7194) | US-16.3 |
-| SCR-16.2 | Stock Item – History | Desktop | Show one item's numbers, locations, and history. | [9.2 Warehouse Staff](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=22-5380), [9.2m Manager](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=38-7826), [9.2o Office Staff](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=38-7584) | US-16.3 |
-| SCR-16.3 | Adjust Stock | Desktop | Add or take away units at a location with a reason. | [9.5](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=22-6139), [9.5m Reason menu](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=38-8297) | US-16.1 |
-| SCR-16.4 | Count Item | Desktop | Enter the counted quantity for a location. | [9.6](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=22-6388) | US-16.2 |
+| SCR-16.1 | Stock | Desktop | List stock with the numbers and a below-min filter. | [F1 Inventory](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=120-4810) | US-16.3 |
+| SCR-16.2 | Stock Item – History | Desktop | Show one item's numbers, locations, and history. | [F2 Stock movements](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=120-5290) | US-16.3 |
+| SCR-16.3 | Adjust Stock | Desktop | Add or take away units at a location with a reason. | [F4 Transfers and cycle counts](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=120-6272) | US-16.1 |
+| SCR-16.4 | Count Item | Desktop | Enter the counted quantity for a location. | [F4 Transfers and cycle counts](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=120-6272) | US-16.2 |
 
 ### SCR-16.1 — Stock
 
@@ -253,7 +253,6 @@ The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/
 **Device:** Desktop. **Purpose:** Add or take away units at a location with a reason.
 
 - Fields: Location, Quantity (+/-), Reason (Count Fix, Damaged, Lost, Found, Other), Note (required for Other).
-- Figma frame has no Location field yet.
 - Buttons: Save, Back.
 
 ### SCR-16.4 — Count Item

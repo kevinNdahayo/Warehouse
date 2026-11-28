@@ -237,13 +237,13 @@
 
 ## Screen Requirements
 
-The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
 
-| Screen | Name | Device | Purpose | Figma frames | Stories |
+| Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-3.1 | Warehouses | Desktop | List warehouses sorted by number. | [3.1](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=13-1409) | US-3.3 |
-| SCR-3.2 | Add or Edit Warehouse | Desktop | Enter or change a warehouse and its settings. | [3.2 Validation error](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=13-1594), [3.3 Edit](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=13-1816) | US-3.1, US-3.2 |
-| SCR-3.3 | Warehouse Locations | Desktop | Add and list the storage locations of a warehouse. | Not in Figma yet | US-3.4 |
+| SCR-3.1 | Warehouses | Desktop | List warehouses sorted by number. | [S1 Settings](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=126-10741) | US-3.3 |
+| SCR-3.2 | Add or Edit Warehouse | Desktop | Enter or change a warehouse and its settings. | [S1 Settings](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=126-10741) | US-3.1, US-3.2 |
+| SCR-3.3 | Warehouse Locations | Desktop | Add and list the storage locations of a warehouse. | [F3 Locations](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=120-5807) | US-3.4 |
 
 ### SCR-3.1 — Warehouses
 
@@ -268,4 +268,3 @@ The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/
 - Table columns: Aisle, Slot, Bin, Type.
 - Fields to add: Aisle, Slot, Bin, Type.
 - Error: duplicate location.
-- Not in Figma yet: needs a new frame.

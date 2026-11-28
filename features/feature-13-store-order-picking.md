@@ -133,12 +133,12 @@
 
 ## Screen Requirements
 
-The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
 
-| Screen | Name | Device | Purpose | Figma frames | Stories |
+| Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-13.1 | Pick List | Desktop | Choose the next Released order to pick. | [7.7](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=19-4399) | US-13.1 |
-| SCR-13.2 | Pick Order | Desktop | Walk the aisles in location order and record what was picked. | [7.8](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=19-4550) | US-13.1 |
+| SCR-13.1 | Pick List | Desktop | Choose the next Released order to pick. | [E6 Fulfillment](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=123-6876) | US-13.1 |
+| SCR-13.2 | Pick Order | Desktop | Walk the aisles in location order and record what was picked. | [E7 Picking scanner](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=123-7242)<br>[E8 Picking complete](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=123-7532) | US-13.1 |
 
 ### SCR-13.1 — Pick List
 
@@ -152,5 +152,4 @@ The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/
 **Device:** Desktop. **Purpose:** Walk the aisles in location order and record what was picked.
 
 - Lines sorted by location (aisle, slot, bin): Location, SKU, Description, Ordered, Picked (0..ordered), Short.
-- Figma frame sorts by SKU and has no Location column yet.
 - Buttons: Finish.

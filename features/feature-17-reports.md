@@ -175,16 +175,16 @@ This feature stores no data. Reports are read-only and use these tables:
 
 ## Screen Requirements
 
-The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
 
-| Screen | Name | Device | Purpose | Figma frames | Stories |
+| Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-17.1 | Report – Supplier Fill | Desktop | Ordered against received for each supplier. | [5.11](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=17-2881), [5.11m Warehouse menu](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=38-8475), [5.11o Office Staff](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=40-7999) | US-17.1 |
-| SCR-17.2 | Report – Short Picks | Desktop | Every line picked short, with a summary per item. | [7.11](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=23-6151), [7.11o Office Staff](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=40-8255) | US-17.2 |
-| SCR-17.3 | Report – Sales by Store | Desktop | Shipped orders, units, and sales for each store. | [7.12](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=23-6408), [7.12o Office Staff](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=40-8521) | US-17.2 |
-| SCR-17.4 | Report – Delivery Problems | Desktop | Lines delivered short, grouped by driver. | [8.7](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=20-5284), [8.7o Office Staff](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=40-8985) | US-17.3 |
-| SCR-17.5 | Report – Stock Status | Desktop | Stock against min/max, with value. | [9.9](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=23-6794), [9.9o Office Staff](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=40-9257) | US-17.4 |
-| SCR-17.6 | Report – Sales by Item | Desktop | Units shipped and sales for each item. | [9.8](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=23-6601), [9.8o Office Staff](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=40-8753) | US-17.4 |
+| SCR-17.1 | Report – Supplier Fill | Desktop | Ordered against received for each supplier. | [K1 Reports](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=126-10396) | US-17.1 |
+| SCR-17.2 | Report – Short Picks | Desktop | Every line picked short, with a summary per item. | [K1 Reports](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=126-10396) | US-17.2 |
+| SCR-17.3 | Report – Sales by Store | Desktop | Shipped orders, units, and sales for each store. | [K1 Reports](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=126-10396) | US-17.2 |
+| SCR-17.4 | Report – Delivery Problems | Desktop | Lines delivered short, grouped by driver. | [K1 Reports](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=126-10396) | US-17.3 |
+| SCR-17.5 | Report – Stock Status | Desktop | Stock against min/max, with value. | [K1 Reports](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=126-10396) | US-17.4 |
+| SCR-17.6 | Report – Sales by Item | Desktop | Units shipped and sales for each item. | [K1 Reports](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=126-10396) | US-17.4 |
 
 ### SCR-17.1 — Report – Supplier Fill
 

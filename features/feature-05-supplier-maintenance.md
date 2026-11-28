@@ -176,12 +176,12 @@
 
 ## Screen Requirements
 
-The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
 
-| Screen | Name | Device | Purpose | Figma frames | Stories |
+| Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-5.1 | Suppliers | Desktop | Search suppliers by number or name. | [5.1](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=15-1903) | US-5.3 |
-| SCR-5.2 | Add or Edit Supplier | Desktop | Enter or change supplier information. | [5.2 Email required](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=15-2045), [5.3 Edit](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=15-2248) | US-5.1, US-5.2 |
+| SCR-5.1 | Suppliers | Desktop | Search suppliers by number or name. | [D3 Suppliers](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=119-4870) | US-5.3 |
+| SCR-5.2 | Add or Edit Supplier | Desktop | Enter or change supplier information. | [D4 Supplier Northline](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=119-5220) | US-5.1, US-5.2 |
 
 ### SCR-5.1 — Suppliers
 

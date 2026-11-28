@@ -204,12 +204,12 @@
 
 ## Screen Requirements
 
-The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
 
-| Screen | Name | Device | Purpose | Figma frames | Stories |
+| Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-4.1 | Employees | Desktop | Find employees, filtered by role and warehouse. | [4.1](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=13-2034), [4.1m Role menu](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=38-8100) | US-4.3 |
-| SCR-4.2 | Add or Edit Employee | Desktop | Enter or change an employee and their log-in. | [4.2 Driver license missing](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=13-2262), [4.3 Edit](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=13-2514) | US-4.1, US-4.2 |
+| SCR-4.1 | Employees | Desktop | Find employees, filtered by role and warehouse. | [S1 Settings](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=126-10741) | US-4.3 |
+| SCR-4.2 | Add or Edit Employee | Desktop | Enter or change an employee and their log-in. | [S1 Settings](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=126-10741) | US-4.1, US-4.2 |
 
 ### SCR-4.1 — Employees
 

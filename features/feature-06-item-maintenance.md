@@ -278,13 +278,13 @@
 
 ## Screen Requirements
 
-The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
 
-| Screen | Name | Device | Purpose | Figma frames | Stories |
+| Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-6.1 | Items | Desktop | Find items by SKU, UPC, or description. | [6.1](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=18-2876) | US-6.3 |
-| SCR-6.2 | Add or Edit Item | Desktop | Enter or change an item, its UPCs, prices, and suppliers. | [6.2 UPC not valid](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=18-3043), [6.3 Units per case locked](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=18-3255) | US-6.1, US-6.2 |
-| SCR-6.3 | Find Item | Desktop | Scan or type a UPC or SKU and show the item. | [6.4 Scan result](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=18-3465) | US-6.3 |
+| SCR-6.1 | Items | Desktop | Find items by SKU, UPC, or description. | [D1 Products](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=119-3908) | US-6.3 |
+| SCR-6.2 | Add or Edit Item | Desktop | Enter or change an item, its UPCs, prices, and suppliers. | [D2 Product EWH-001](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=119-4362) | US-6.1, US-6.2 |
+| SCR-6.3 | Find Item | Desktop | Scan or type a UPC or SKU and show the item. | [D1 Products](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=119-3908) | US-6.3 |
 
 ### SCR-6.1 — Items
 
@@ -303,7 +303,6 @@ The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/
 - Prices: Unit price, Case price, with price history and effective dates.
 - Supplier items list: Supplier, Supplier item #, Case cost, Primary.
 - Errors: "UPC is not valid", fewer than two UPCs, units per case locked while on an open order.
-- Figma frames still show one UPC and one supplier and need updating.
 - Buttons: Save, Cancel.
 
 ### SCR-6.3 — Find Item
