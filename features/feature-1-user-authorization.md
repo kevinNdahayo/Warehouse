@@ -1,7 +1,7 @@
-# Feature: Authorize Users
+# Feature: User Authorization
 
 **Feature ID:** 1
-**Branch pattern:** `feature/1-authorize-users`
+**Branch pattern:** `feature/1-user-authorization`
 **Status:** Draft
 **Created:** 2026-09-24
 **Input:** Control who can use the warehouse system based on who they are and what role they have. Support log in and log out.
@@ -98,6 +98,34 @@
 
 - **Employee** — A person who uses the system. Has a username, password, role, and home warehouse
 - **Session** — The logged-in employee’s identity for one client (employeeId, username, role, home warehouseId, login time)
+
+---
+
+## Data Model Requirements
+
+### `users` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment |
+| `fName` | STRING | Required |
+| `lName` | STRING | Required |
+| `email` | STRING | Required, unique |
+| `username` | STRING(100) | Required, unique; stored lowercase |
+| `password` | STRING(255) | Required; bcrypt hash only |
+| `role` | STRING(20) | Required, default `manager`; one of `manager`, `office_staff`, `warehouse_staff`, `driver` |
+| `homeWarehouseId` | INTEGER FK | References `warehouses.id`; required unless `role` is `manager` |
+| `isActive` | BOOLEAN | Required, default true; inactive users cannot log in |
+
+### `sessions` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment |
+| `token` | STRING | Required |
+| `email` | STRING | Required |
+| `expirationDate` | DATE | Required |
+| `userId` | INTEGER FK | Required, references `users.id` |
 
 ---
 
@@ -222,5 +250,5 @@
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Session | This feature (Feature 1) | Owns | A session belongs to one employee. It never acts as someone else. |
-| Employee | [Feature 4 — Maintain Employees](feature-04-maintain-employees.md) | Reads | Role and home warehouse are read from the employee record at log in and checked again on each protected action. |
+| Employee | [Feature 4 — Employee Maintenance](feature-4-employee-maintenance.md) | Reads | Role and home warehouse are read from the employee record at log in and checked again on each protected action. |
 | All warehouse records | Owning features | Reads (scope check) | Managers can see all warehouses. Everyone else only sees their home warehouse. |

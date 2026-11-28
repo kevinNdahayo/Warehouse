@@ -1,11 +1,11 @@
-# Feature: View Reports
+# Feature: Reports
 
 **Feature ID:** 17
-**Branch pattern:** `feature/17-view-reports`
+**Branch pattern:** `feature/17-reports`
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Show the management reports: supplier fill rate, short picks, sales by store, delivery problems, stock status, and sales by item.
-**Depends on:** [Feature 10 — Create Supplier Orders](feature-10-create-supplier-orders.md); [Feature 11 — Receive Supplier Orders](feature-11-receive-supplier-orders.md); [Feature 12 — Enter Store Orders](feature-12-enter-store-orders.md); [Feature 13 — Pick Store Orders](feature-13-pick-store-orders.md); [Feature 14 — Ship Store Orders](feature-14-ship-store-orders.md); [Feature 15 — Deliver Store Orders](feature-15-deliver-store-orders.md); [Feature 16 — Adjust Inventory](feature-16-adjust-inventory.md)
+**Depends on:** [Feature 10 — Supplier Order Creation](feature-10-supplier-order-creation.md); [Feature 11 — Supplier Order Receiving](feature-11-supplier-order-receiving.md); [Feature 12 — Store Order Entry](feature-12-store-order-entry.md); [Feature 13 — Store Order Picking](feature-13-store-order-picking.md); [Feature 14 — Store Order Shipping](feature-14-store-order-shipping.md); [Feature 15 — Store Order Delivery](feature-15-store-order-delivery.md); [Feature 16 — Inventory Adjustment](feature-16-inventory-adjustment.md)
 
 ---
 
@@ -74,6 +74,19 @@
 - **Customer Order** — Source of short picks and shipped sales
 - **Delivery** — Source of lines delivered short
 - **Stock Record** — Source of on hand, min, max, and value
+
+---
+
+## Data Model Requirements
+
+This feature stores no data. Reports are read-only and use these tables:
+
+| Table | Owner | Used for |
+|---|---|---|
+| `supplier_orders, supplier_order_lines` | Feature 10, Feature 11 | Supplier report |
+| `customer_orders, customer_order_lines` | Feature 12, Feature 13, Feature 14 | Short picks, sales by store, sales by item |
+| `deliveries, delivery_lines` | Feature 15 | Delivery problems |
+| `stock_records, items` | Feature 9, Feature 6 | Stock status |
 
 ---
 
@@ -153,7 +166,7 @@
 
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
-| Supplier Order, Supplier Order Line | [Feature 10 — Create Supplier Orders](feature-10-create-supplier-orders.md) | Reads | Received lines for the supplier report. |
-| Customer Order, Customer Order Line | [Feature 12 — Enter Store Orders](feature-12-enter-store-orders.md) | Reads | Short picks, sales by store, and sales by item. |
-| Delivery | [Feature 15 — Deliver Store Orders](feature-15-deliver-store-orders.md) | Reads | Delivery problems report. |
-| Stock Record | [Feature 9 — Maintain Stock Records](feature-09-maintain-stock-records.md) | Reads | Stock status report. |
+| Supplier Order, Supplier Order Line | [Feature 10 — Supplier Order Creation](feature-10-supplier-order-creation.md) | Reads | Received lines for the supplier report. |
+| Customer Order, Customer Order Line | [Feature 12 — Store Order Entry](feature-12-store-order-entry.md) | Reads | Short picks, sales by store, and sales by item. |
+| Delivery | [Feature 15 — Store Order Delivery](feature-15-store-order-delivery.md) | Reads | Delivery problems report. |
+| Stock Record | [Feature 9 — Stock Record Maintenance](feature-9-stock-record-maintenance.md) | Reads | Stock status report. |

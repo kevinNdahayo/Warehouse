@@ -1,11 +1,11 @@
-# Feature: Enter Store Orders
+# Feature: Store Order Entry
 
 **Feature ID:** 12
-**Branch pattern:** `feature/12-enter-store-orders`
+**Branch pattern:** `feature/12-store-order-entry`
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Type in stores' orders, change or cancel them, and release them to the warehouse floor.
-**Depends on:** [Feature 1 — Authorize Users](feature-01-authorize-users.md); [Feature 3 — Maintain Warehouses](feature-03-maintain-warehouses.md); [Feature 6 — Maintain Items](feature-06-maintain-items.md); [Feature 7 — Maintain Stores](feature-07-maintain-stores.md); [Feature 9 — Maintain Stock Records](feature-09-maintain-stock-records.md)
+**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md); [Feature 3 — Warehouse Maintenance](feature-3-warehouse-maintenance.md); [Feature 6 — Item Maintenance](feature-6-item-maintenance.md); [Feature 7 — Store Maintenance](feature-7-store-maintenance.md); [Feature 9 — Stock Record Maintenance](feature-9-stock-record-maintenance.md)
 
 ---
 
@@ -86,6 +86,36 @@
 
 - **Customer Order** — One store's order. Moves Entered → Released → Picked → Shipped → Delivered.
 - **Customer Order Line** — An item, Case or Each, quantity, and saved price
+
+---
+
+## Data Model Requirements
+
+### `customer_orders` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment |
+| `orderNumber` | STRING | Required, unique; system generated (`SO-000001`) |
+| `customerId` | INTEGER FK | Required, references `customers.id` |
+| `warehouseId` | INTEGER FK | Required, references `warehouses.id`; the store's warehouse |
+| `orderDate` | DATE | Required |
+| `enteredBy` | INTEGER FK | Required, references `users.id` |
+| `storeSheetNumber` | STRING | Optional |
+| `requestedDeliveryDate` | DATE | Optional; today or later |
+| `status` | STRING(20) | Required, default `Entered`; one of `Entered`, `Released`, `Picked`, `Shipped`, `Delivered`, `Cancelled` |
+| `cancelReason` | STRING | Required when `status` is `Cancelled` |
+
+### `customer_order_lines` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment |
+| `customerOrderId` | INTEGER FK | Required, references `customer_orders.id` |
+| `itemId` | INTEGER FK | Required, references `items.id`; must be stocked in the order's warehouse |
+| `unitType` | STRING(4) | Required; `Case` or `Each` |
+| `quantity` | INTEGER | Required, whole number, 1 or more; changeable only while the order is `Entered` |
+| `price` | DECIMAL(10,2) | Required; case price or unit price when the line was typed in; never changes |
 
 ---
 
@@ -188,6 +218,6 @@
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Customer Order, Customer Order Line | This feature (Feature 12) | Owns | Store orders belong to one warehouse. Non-managers only see their own warehouse. |
-| Customer (Store) | [Feature 7 — Maintain Stores](feature-07-maintain-stores.md) | Reads | The store the order is for. |
-| Item | [Feature 6 — Maintain Items](feature-06-maintain-items.md) | Reads | Case price and unit price saved on the line. |
-| Stock Record | [Feature 9 — Maintain Stock Records](feature-09-maintain-stock-records.md) | Reads | The item must be stocked in the order's warehouse. |
+| Customer (Store) | [Feature 7 — Store Maintenance](feature-7-store-maintenance.md) | Reads | The store the order is for. |
+| Item | [Feature 6 — Item Maintenance](feature-6-item-maintenance.md) | Reads | Case price and unit price saved on the line. |
+| Stock Record | [Feature 9 — Stock Record Maintenance](feature-9-stock-record-maintenance.md) | Reads | The item must be stocked in the order's warehouse. |

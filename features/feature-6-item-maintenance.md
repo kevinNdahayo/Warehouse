@@ -1,11 +1,11 @@
-# Feature: Maintain Items
+# Feature: Item Maintenance
 
 **Feature ID:** 6
-**Branch pattern:** `feature/6-maintain-items`
+**Branch pattern:** `feature/6-item-maintenance`
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Add and edit the Eagle Wholesale Items
-**Depends on:** [Feature 1 — Authorize Users](feature-01-authorize-users.md); [Feature 5 — Maintain Suppliers](feature-05-maintain-suppliers.md)
+**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md); [Feature 5 — Supplier Maintenance](feature-5-supplier-maintenance.md)
 
 ---
 
@@ -88,6 +88,26 @@
 ## Key Entities
 
 - **Item** — A product we buy by the case and sell by the case or unit. Comes from one supplier.
+
+---
+
+## Data Model Requirements
+
+### `items` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment |
+| `sku` | STRING(20) | Required, unique; letters/numbers only; cannot change after save |
+| `upc` | STRING(13) | Required, unique; digits only, 12 or 13 long, valid check digit |
+| `description` | STRING | Required |
+| `unitPrice` | DECIMAL(10,2) | Required, more than 0 |
+| `casePrice` | DECIMAL(10,2) | Required, more than 0 |
+| `unitsPerCase` | INTEGER | Required, 1 or more; cannot change while on an open supplier order or unshipped store order |
+| `supplierId` | INTEGER FK | Required, references `suppliers.id` |
+| `supplierItemNumber` | STRING | Required |
+| `caseCost` | DECIMAL(10,2) | Required, more than 0 |
+| `category` | STRING(20) | Optional; one of `Grocery`, `Candy`, `Snacks`, `Beauty`, `Auto`, `Other` |
 
 ---
 
@@ -195,4 +215,4 @@
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Item | This feature (Feature 6) | Owns | Items belong to the company. Every warehouse uses the same item list. |
-| Supplier | [Feature 5 — Maintain Suppliers](feature-05-maintain-suppliers.md) | Reads | Each item has exactly one supplier, and it must be a saved supplier (FR-006). |
+| Supplier | [Feature 5 — Supplier Maintenance](feature-5-supplier-maintenance.md) | Reads | Each item has exactly one supplier, and it must be a saved supplier (FR-006). |

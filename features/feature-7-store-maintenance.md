@@ -1,11 +1,11 @@
-# Feature: Maintain Stores
+# Feature: Store Maintenance
 
 **Feature ID:** 7
-**Branch pattern:** `feature/7-maintain-stores`
+**Branch pattern:** `feature/7-store-maintenance`
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Keep a list of the stores (customers) we sell to.
-**Depends on:** [Feature 1 — Authorize Users](feature-01-authorize-users.md); [Feature 3 — Maintain Warehouses](feature-03-maintain-warehouses.md)
+**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md); [Feature 3 — Warehouse Maintenance](feature-3-warehouse-maintenance.md)
 
 ---
 
@@ -56,6 +56,27 @@
 ## Key Entities
 
 - **Customer (Store)** — A convenience store that buys from us. Served by one warehouse.
+
+---
+
+## Data Model Requirements
+
+### `customers` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment |
+| `customerNumber` | STRING(10) | Required, unique; letters/numbers only; cannot change after save |
+| `storeName` | STRING | Required |
+| `street` | STRING | Required |
+| `city` | STRING | Required |
+| `state` | STRING | Required |
+| `zip` | STRING | Required |
+| `phone` | STRING | Required |
+| `warehouseId` | INTEGER FK | Required, references `warehouses.id`; only a manager may change it |
+| `contactName` | STRING | Optional |
+| `email` | STRING | Optional |
+| `deliveryInstructions` | STRING | Optional |
 
 ---
 

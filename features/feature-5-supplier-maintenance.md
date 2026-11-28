@@ -1,11 +1,11 @@
-# Feature: Maintain Suppliers
+# Feature: Supplier Maintenance
 
 **Feature ID:** 5
-**Branch pattern:** `feature/5-maintain-suppliers`
+**Branch pattern:** `feature/5-supplier-maintenance`
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Keep a list of the suppliers Eagle Wholesale buys from.
-**Depends on:** [Feature 1 — Authorize Users](feature-01-authorize-users.md)
+**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md)
 
 ---
 
@@ -66,6 +66,28 @@
 ## Key Entities
 
 - **Supplier** — A company we buy from
+
+---
+
+## Data Model Requirements
+
+### `suppliers` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment |
+| `supplyNumber` | STRING(10) | Required, unique; letters/numbers only; cannot change after save |
+| `name` | STRING | Required |
+| `street` | STRING | Required |
+| `city` | STRING | Required |
+| `state` | STRING | Required |
+| `zip` | STRING | Required |
+| `phone` | STRING | Required |
+| `email` | STRING | Required; valid email format (orders are emailed) |
+| `contactName` | STRING | Optional |
+| `fax` | STRING | Optional |
+| `supplierWarehouseNumber` | STRING | Optional; free text |
+| `leadTimeDays` | INTEGER | Optional |
 
 ---
 

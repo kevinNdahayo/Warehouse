@@ -1,11 +1,11 @@
-# Feature: Ship Store Orders
+# Feature: Store Order Shipping
 
 **Feature ID:** 14
-**Branch pattern:** `feature/14-ship-store-orders`
+**Branch pattern:** `feature/14-store-order-shipping`
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Check, package, and ship picked store orders with a bill of lading.
-**Depends on:** [Feature 1 — Authorize Users](feature-01-authorize-users.md); [Feature 8 — Maintain Routes](feature-08-maintain-routes.md); [Feature 13 — Pick Store Orders](feature-13-pick-store-orders.md); [Feature 16 — Adjust Inventory](feature-16-adjust-inventory.md)
+**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md); [Feature 8 — Route Maintenance](feature-8-route-maintenance.md); [Feature 13 — Store Order Picking](feature-13-store-order-picking.md); [Feature 16 — Inventory Adjustment](feature-16-inventory-adjustment.md)
 
 ---
 
@@ -53,6 +53,23 @@
 
 - **Customer Order** — One store's order. Moves Entered → Released → Picked → Shipped → Delivered.
 - **Bill of Lading** — The paper that goes with the order on the truck
+
+---
+
+## Data Model Requirements
+
+### `bills_of_lading` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment |
+| `bolNumber` | STRING | Required, unique |
+| `customerOrderId` | INTEGER FK | Required, unique, references `customer_orders.id`; order must be `Picked` |
+| `shipDate` | DATE | Required |
+| `deliveryDate` | DATE | Required; today or later |
+| `routeId` | INTEGER FK | Required, references `routes.id`; defaults to the store's route |
+| `driverId` | INTEGER FK | Required, references `users.id`; a driver from the order's warehouse; defaults to the route's driver |
+| `packages` | INTEGER | Required, 1 or more |
 
 ---
 
@@ -105,6 +122,6 @@
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Bill of Lading | This feature (Feature 14) | Owns | Created when the order ships. |
-| Customer Order | [Feature 12 — Enter Store Orders](feature-12-enter-store-orders.md) | Updates | Sets status Shipped and removes the order from committed. |
-| Route | [Feature 8 — Maintain Routes](feature-08-maintain-routes.md) | Reads | The store's route and that route's driver are filled in. |
-| Stock History Entry | [Feature 16 — Adjust Inventory](feature-16-adjust-inventory.md) | Creates (via owner) | Shipped units are taken off on hand as a Shipped history entry. |
+| Customer Order | [Feature 12 — Store Order Entry](feature-12-store-order-entry.md) | Updates | Sets status Shipped and removes the order from committed. |
+| Route | [Feature 8 — Route Maintenance](feature-8-route-maintenance.md) | Reads | The store's route and that route's driver are filled in. |
+| Stock History Entry | [Feature 16 — Inventory Adjustment](feature-16-inventory-adjustment.md) | Creates (via owner) | Shipped units are taken off on hand as a Shipped history entry. |

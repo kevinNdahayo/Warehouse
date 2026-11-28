@@ -1,11 +1,11 @@
-# Feature: Adjust Inventory
+# Feature: Inventory Adjustment
 
 **Feature ID:** 16
-**Branch pattern:** `feature/16-adjust-inventory`
+**Branch pattern:** `feature/16-inventory-adjustment`
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Track how many units of each item are in each warehouse, fix counts, and keep a history of every change.
-**Depends on:** [Feature 1 — Authorize Users](feature-01-authorize-users.md); [Feature 9 — Maintain Stock Records](feature-09-maintain-stock-records.md)
+**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md); [Feature 9 — Stock Record Maintenance](feature-9-stock-record-maintenance.md)
 
 ---
 
@@ -91,6 +91,25 @@
 
 - **Stock Record** — One item in one warehouse, with on hand, min, and max
 - **Stock History Entry** — One change to on hand (starting, adjustment, received, shipped)
+
+---
+
+## Data Model Requirements
+
+### `stock_history_entries` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment; entries can never be changed or deleted |
+| `stockRecordId` | INTEGER FK | Required, references `stock_records.id` |
+| `type` | STRING(20) | Required; one of `Starting`, `Adjustment`, `Received`, `Shipped` |
+| `quantity` | INTEGER | Required; not 0 for `Adjustment` |
+| `newOnHand` | INTEGER | Required, 0 or more |
+| `createdAt` | DATE | Required; saved with the time |
+| `userId` | INTEGER FK | Required, references `users.id` |
+| `reason` | STRING(20) | Required for `Adjustment`; one of `Count Fix`, `Damaged`, `Lost`, `Found`, `Other` |
+| `note` | STRING | Required when `reason` is `Other` |
+| `orderNumber` | STRING | Optional; set when the change comes from an order |
 
 ---
 
@@ -190,4 +209,4 @@
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Stock History Entry | This feature (Feature 16) | Owns | History belongs to one warehouse, records who made each change, and cannot be edited. |
-| Stock Record | [Feature 9 — Maintain Stock Records](feature-09-maintain-stock-records.md) | Updates | On hand only changes through a history entry. Non-managers only see their own warehouse. |
+| Stock Record | [Feature 9 — Stock Record Maintenance](feature-9-stock-record-maintenance.md) | Updates | On hand only changes through a history entry. Non-managers only see their own warehouse. |
