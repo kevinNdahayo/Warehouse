@@ -1,11 +1,11 @@
-# Feature: Receive Supplier Orders
+# Feature: Supplier Order Receiving
 
 **Feature ID:** 11
-**Branch pattern:** `feature/11-receive-supplier-orders`
+**Branch pattern:** `feature/11-supplier-order-receiving`
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Check in supplier deliveries when they arrive.
-**Depends on:** [Feature 1 — Authorize Users](feature-01-authorize-users.md); [Feature 10 — Create Supplier Orders](feature-10-create-supplier-orders.md); [Feature 16 — Adjust Inventory](feature-16-adjust-inventory.md)
+**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md); [Feature 10 — Supplier Order Creation](feature-10-supplier-order-creation.md); [Feature 16 — Inventory Adjustment](feature-16-inventory-adjustment.md)
 
 ---
 
@@ -61,6 +61,25 @@
 
 - **Supplier Order** — An order to one supplier for one warehouse (also called a PO)
 - **Supplier Order Line** — One item and number of cases on a supplier order
+
+---
+
+## Data Model Requirements
+
+### `supplier_orders` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Existing order from Feature 10 |
+| `poNumber` | STRING | Used to find the order; must be `Sent` and for the worker's warehouse |
+| `status` | STRING(20) | Set to `Received` once, in the same transaction as the on hand update |
+
+### `supplier_order_lines` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Existing line from Feature 10 |
+| `receivedCases` | INTEGER | 0 or more; default 0 for lines never scanned; set when receiving finishes |
 
 ---
 
@@ -120,5 +139,5 @@
 
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
-| Supplier Order | [Feature 10 — Create Supplier Orders](feature-10-create-supplier-orders.md) | Updates | Sets status Received. Supplier orders belong to one warehouse. Non-managers only see their own warehouse's orders. |
-| Stock History Entry | [Feature 16 — Adjust Inventory](feature-16-adjust-inventory.md) | Creates (via owner) | Received units are added to on hand as a Received history entry. |
+| Supplier Order | [Feature 10 — Supplier Order Creation](feature-10-supplier-order-creation.md) | Updates | Sets status Received. Supplier orders belong to one warehouse. Non-managers only see their own warehouse's orders. |
+| Stock History Entry | [Feature 16 — Inventory Adjustment](feature-16-inventory-adjustment.md) | Creates (via owner) | Received units are added to on hand as a Received history entry. |

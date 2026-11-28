@@ -1,11 +1,11 @@
-# Feature: Maintain Warehouses
+# Feature: Warehouse Maintenance
 
 **Feature ID:** 3
-**Branch pattern:** `feature/3-maintain-warehouses`
+**Branch pattern:** `feature/3-warehouse-maintenance`
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Add and edit the company's warehouses, including two settings: what time supplier orders get emailed each day, and how many days of stock the min and max should cover.
-**Depends on:** [Feature 1 — Authorize Users](feature-01-authorize-users.md); [Feature 2 — Maintain Company](feature-02-maintain-company.md)
+**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md); [Feature 2 — Company Maintenance](feature-2-company-maintenance.md)
 
 ---
 
@@ -84,6 +84,26 @@
 
 - **Warehouse** — A building that holds stock. Its stores, routes, stock, and orders belong to it.
 - **Warehouse Settings** — Order send time, min days of stock, max days of stock
+
+---
+
+## Data Model Requirements
+
+### `warehouses` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment |
+| `warehouseNumber` | STRING(10) | Required, unique; letters/numbers only; cannot change after save |
+| `name` | STRING | Required |
+| `street` | STRING | Required |
+| `city` | STRING | Required |
+| `state` | STRING | Required |
+| `zip` | STRING | Required |
+| `phone` | STRING | Required |
+| `orderSendTime` | TIME | Required, default `16:00` |
+| `minDaysOfStock` | INTEGER | Required, at least 1, default 14 |
+| `maxDaysOfStock` | INTEGER | Required, more than `minDaysOfStock`, default 60 |
 
 ---
 

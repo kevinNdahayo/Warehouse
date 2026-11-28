@@ -1,11 +1,11 @@
-# Feature: Pick Store Orders
+# Feature: Store Order Picking
 
 **Feature ID:** 13
-**Branch pattern:** `feature/13-pick-store-orders`
+**Branch pattern:** `feature/13-store-order-picking`
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Pick released store orders on the warehouse floor and record what was actually picked.
-**Depends on:** [Feature 1 — Authorize Users](feature-01-authorize-users.md); [Feature 12 — Enter Store Orders](feature-12-enter-store-orders.md)
+**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md); [Feature 12 — Store Order Entry](feature-12-store-order-entry.md)
 
 ---
 
@@ -60,6 +60,25 @@
 
 ---
 
+## Data Model Requirements
+
+### `customer_orders` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Existing order from Feature 12; must be `Released` |
+| `pickedBy` | INTEGER FK | References `users.id`; set when a pick starts; blocks a second worker |
+| `status` | STRING(20) | Set to `Picked`, or `Cancelled` with reason "Nothing picked" |
+
+### `customer_order_lines` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Existing line from Feature 12 |
+| `pickedQuantity` | INTEGER | Required for every line when finishing; 0 up to `quantity` |
+
+---
+
 ## Gherkin AC
 
 ### US-13.1 — Pick an order
@@ -105,4 +124,4 @@
 
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
-| Customer Order, Customer Order Line | [Feature 12 — Enter Store Orders](feature-12-enter-store-orders.md) | Updates | Saves picked quantities and sets status Picked (or Cancelled with reason "Nothing picked"). |
+| Customer Order, Customer Order Line | [Feature 12 — Store Order Entry](feature-12-store-order-entry.md) | Updates | Saves picked quantities and sets status Picked (or Cancelled with reason "Nothing picked"). |

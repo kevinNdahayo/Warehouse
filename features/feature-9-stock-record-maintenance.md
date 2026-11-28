@@ -1,11 +1,11 @@
-# Feature: Maintain Stock Records
+# Feature: Stock Record Maintenance
 
 **Feature ID:** 9
-**Branch pattern:** `feature/9-maintain-stock-records`
+**Branch pattern:** `feature/9-stock-record-maintenance`
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Stock each item in each warehouse and keep its min and max right (with suggestions based on how fast it sells).
-**Depends on:** [Feature 3 — Maintain Warehouses](feature-03-maintain-warehouses.md); [Feature 6 — Maintain Items](feature-06-maintain-items.md)
+**Depends on:** [Feature 3 — Warehouse Maintenance](feature-3-warehouse-maintenance.md); [Feature 6 — Item Maintenance](feature-6-item-maintenance.md)
 
 ---
 
@@ -80,6 +80,23 @@
 
 - **Stock Record** — One item in one warehouse, with on hand, min, and max
 - **Min/Max Suggestion** — A suggested min and max worked out from recent demand
+
+---
+
+## Data Model Requirements
+
+Min/max suggestions are calculated when the screen opens and are not stored.
+
+### `stock_records` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment |
+| `itemId` | INTEGER FK | Required, references `items.id` |
+| `warehouseId` | INTEGER FK | Required, references `warehouses.id`; `itemId` + `warehouseId` is unique |
+| `onHand` | INTEGER | Required, 0 or more; set from the starting quantity, then changed only through Feature 16 history entries |
+| `min` | INTEGER | Required, 0 or more, not more than `max` |
+| `max` | INTEGER | Required, at least 1 |
 
 ---
 
@@ -171,4 +188,4 @@
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Stock Record | This feature (Feature 9) | Owns | Stock records belong to one warehouse. Non-managers only see their own warehouse. On hand changes after stocking are made in Feature 16. |
-| Customer Order | [Feature 12 — Enter Store Orders](feature-12-enter-store-orders.md) | Reads | Demand for suggestions comes from store orders (FR-006). |
+| Customer Order | [Feature 12 — Store Order Entry](feature-12-store-order-entry.md) | Reads | Demand for suggestions comes from store orders (FR-006). |

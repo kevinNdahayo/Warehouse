@@ -1,11 +1,11 @@
-# Feature: Deliver Store Orders
+# Feature: Store Order Delivery
 
 **Feature ID:** 15
-**Branch pattern:** `feature/15-deliver-store-orders`
+**Branch pattern:** `feature/15-store-order-delivery`
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Let drivers see their route for the day, load the truck, and confirm each delivery at the store.
-**Depends on:** [Feature 1 — Authorize Users](feature-01-authorize-users.md); [Feature 8 — Maintain Routes](feature-08-maintain-routes.md); [Feature 14 — Ship Store Orders](feature-14-ship-store-orders.md)
+**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md); [Feature 8 — Route Maintenance](feature-8-route-maintenance.md); [Feature 14 — Store Order Shipping](feature-14-store-order-shipping.md)
 
 ---
 
@@ -84,6 +84,32 @@
 ## Key Entities
 
 - **Delivery** — What the store got, why anything is missing, and who signed
+
+---
+
+## Data Model Requirements
+
+### `deliveries` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment |
+| `customerOrderId` | INTEGER FK | Required, unique (confirmed once), references `customer_orders.id` |
+| `isLoaded` | BOOLEAN | Required, default false; set when the driver loads the order |
+| `signedBy` | STRING | Required to confirm |
+| `confirmedAt` | DATE | Required to confirm; saved by the system with the time |
+| `confirmedBy` | INTEGER FK | Required to confirm, references `users.id` |
+
+### `delivery_lines` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment |
+| `deliveryId` | INTEGER FK | Required, references `deliveries.id` |
+| `customerOrderLineId` | INTEGER FK | Required, references `customer_order_lines.id` |
+| `deliveredQuantity` | INTEGER | Required; 0 up to the shipped quantity; starts at the shipped quantity |
+| `reason` | STRING(10) | Required when delivered is less than shipped; one of `Damaged`, `Refused`, `Missing`, `Other` |
+| `note` | STRING | Required when `reason` is `Other` |
 
 ---
 
@@ -170,5 +196,5 @@
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Delivery | This feature (Feature 15) | Owns | Drivers only see their own orders. |
-| Customer Order | [Feature 12 — Enter Store Orders](feature-12-enter-store-orders.md) | Updates | Sets status Delivered. |
-| Route, Route Stop | [Feature 8 — Maintain Routes](feature-08-maintain-routes.md) | Reads | Stop order for My Route. |
+| Customer Order | [Feature 12 — Store Order Entry](feature-12-store-order-entry.md) | Updates | Sets status Delivered. |
+| Route, Route Stop | [Feature 8 — Route Maintenance](feature-8-route-maintenance.md) | Reads | Stop order for My Route. |

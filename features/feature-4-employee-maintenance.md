@@ -1,11 +1,11 @@
-# Feature: Maintain Employees
+# Feature: Employee Maintenance
 
 **Feature ID:** 4
-**Branch pattern:** `feature/4-maintain-employees`
+**Branch pattern:** `feature/4-employee-maintenance`
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Add and edit employees: managers, office staff, warehouse staff, and truck driver including their log-in, role, and home warehouse.
-**Depends on:** [Feature 1 — Authorize Users](feature-01-authorize-users.md); [Feature 3 — Maintain Warehouses](feature-03-maintain-warehouses.md)
+**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md); [Feature 3 — Warehouse Maintenance](feature-3-warehouse-maintenance.md)
 
 ---
 
@@ -86,6 +86,27 @@
 ## Key Entities
 
 - **Employee** — A person who works for Eagle Wholesale and uses the system. Has a role and (except managers) a home warehouse.
+
+---
+
+## Data Model Requirements
+
+### `users` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment |
+| `employeeNumber` | STRING | Required, unique; cannot change after save |
+| `fName` | STRING | Required |
+| `lName` | STRING | Required |
+| `phone` | STRING | Required |
+| `email` | STRING | Required, unique; valid email format |
+| `username` | STRING(100) | Required, unique; stored lowercase (case-insensitive match) |
+| `password` | STRING(255) | Required; at least 8 characters before hashing; bcrypt hash only; never shown |
+| `role` | STRING(20) | Required, default `manager`; one of `manager`, `office_staff`, `warehouse_staff`, `driver` |
+| `homeWarehouseId` | INTEGER FK | References `warehouses.id`; required for `office_staff`, `warehouse_staff`, `driver`; optional for `manager` |
+| `driverLicenseNumber` | STRING | Required when `role` is `driver`; otherwise optional |
+| `isActive` | BOOLEAN | Required, default true |
 
 ---
 

@@ -1,11 +1,11 @@
-# Feature: Maintain Company
+# Feature: Company Maintenance
 
 **Feature ID:** 2
-**Branch pattern:** `feature/2-maintain-company`
+**Branch pattern:** `feature/2-company-maintenance`
 **Status:** Ready
 **Created:** 2026-09-28
 **Input:** Keep up the one company profile (Eagle Wholesale). Its name, address, and contact info show up on supplier orders, bills of lading, and reports.
-**Depends on:** [Feature 1 — Authorize Users](feature-01-authorize-users.md)
+**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md)
 
 ---
 
@@ -39,8 +39,8 @@
 - **FR-004:** Managers MUST be able to edit every company field. Other roles MUST only be able to see the company name (for headers).
 - **FR-005:** The system MUST check that the email looks like an email, and that the phone has 10 digits (ignore things like dashes and parentheses).
 - **FR-006:** The system MUST NOT let anyone add a second company or delete the company.
-- **FR-007:** The company email MUST be used as the reply-to address on emailed supplier orders ([Feature 10 — Create Supplier Orders](feature-10-create-supplier-orders.md)).
-- **FR-008:** The company name and address MUST show up on supplier orders ([Feature 10 — Create Supplier Orders](feature-10-create-supplier-orders.md)) and bills of lading ([Feature 14 — Ship Store Orders](feature-14-ship-store-orders.md)).
+- **FR-007:** The company email MUST be used as the reply-to address on emailed supplier orders ([Feature 10 — Supplier Order Creation](feature-10-supplier-order-creation.md)).
+- **FR-008:** The company name and address MUST show up on supplier orders ([Feature 10 — Supplier Order Creation](feature-10-supplier-order-creation.md)) and bills of lading ([Feature 14 — Store Order Shipping](feature-14-store-order-shipping.md)).
 
 ---
 
@@ -72,6 +72,25 @@
 ## Key Entities
 
 - **Company** — The wholesaler itself; it owns all the warehouses
+
+---
+
+## Data Model Requirements
+
+### `companies` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment; exactly one row, created at bootstrap; cannot be deleted |
+| `name` | STRING | Required |
+| `street` | STRING | Required |
+| `city` | STRING | Required |
+| `state` | STRING | Required |
+| `postalCode` | STRING | Required |
+| `phone` | STRING | Required; 10 digits, ignoring dashes and parentheses |
+| `email` | STRING | Required; valid email format |
+| `fax` | STRING | Optional |
+| `logoRef` | STRING | Optional |
 
 ---
 

@@ -1,11 +1,11 @@
-# Feature: Create Supplier Orders
+# Feature: Supplier Order Creation
 
 **Feature ID:** 10
-**Branch pattern:** `feature/10-create-supplier-orders`
+**Branch pattern:** `feature/10-supplier-order-creation`
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Order from suppliers automatically when stock gets low (the min/max rule), change or cancel supplier orders, and email the orders.
-**Depends on:** [Feature 1 — Authorize Users](feature-01-authorize-users.md); [Feature 3 — Maintain Warehouses](feature-03-maintain-warehouses.md); [Feature 5 — Maintain Suppliers](feature-05-maintain-suppliers.md); [Feature 6 — Maintain Items](feature-06-maintain-items.md); [Feature 9 — Maintain Stock Records](feature-09-maintain-stock-records.md)
+**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md); [Feature 3 — Warehouse Maintenance](feature-3-warehouse-maintenance.md); [Feature 5 — Supplier Maintenance](feature-5-supplier-maintenance.md); [Feature 6 — Item Maintenance](feature-6-item-maintenance.md); [Feature 9 — Stock Record Maintenance](feature-9-stock-record-maintenance.md)
 
 ---
 
@@ -103,6 +103,33 @@
 - **Supplier Order** — An order to one supplier for one warehouse (also called a PO)
 - **Supplier Order Line** — One item and number of cases on a supplier order
 - **Supplier Order Form** — The printable/emailed copy of the order
+
+---
+
+## Data Model Requirements
+
+### `supplier_orders` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment |
+| `poNumber` | STRING | Required, unique; system generated (`PO-000123`) |
+| `warehouseId` | INTEGER FK | Required, references `warehouses.id` |
+| `supplierId` | INTEGER FK | Required, references `suppliers.id`; only one `Draft` per supplier per warehouse |
+| `status` | STRING(20) | Required, default `Draft`; one of `Draft`, `Sent`, `Received`, `Send Failed`, `Cancelled` |
+| `createdAt` | DATE | Required |
+| `createdBy` | INTEGER FK | References `users.id`; empty means "System" |
+| `cancelReason` | STRING | Required when `status` is `Cancelled` |
+
+### `supplier_order_lines` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment |
+| `supplierOrderId` | INTEGER FK | Required, references `supplier_orders.id` |
+| `itemId` | INTEGER FK | Required, references `items.id`; the item's supplier must be the order's supplier and it must be stocked in the warehouse |
+| `cases` | INTEGER | Required, whole cases, 1 or more; changeable only while the order is `Draft` |
+| `caseCost` | DECIMAL(10,2) | Required; the case cost when the line was added |
 
 ---
 
@@ -235,6 +262,6 @@
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Supplier Order, Supplier Order Line | This feature (Feature 10) | Owns | Supplier orders belong to one warehouse. Non-managers only see their own warehouse's orders. |
-| Supplier | [Feature 5 — Maintain Suppliers](feature-05-maintain-suppliers.md) | Reads | An order is for one saved supplier. |
-| Stock Record | [Feature 9 — Maintain Stock Records](feature-09-maintain-stock-records.md) | Reads | Min, max, and whether the item is stocked in the warehouse. |
-| Company | [Feature 2 — Maintain Company](feature-02-maintain-company.md) | Reads | Company name, address, and email on the supplier order form. |
+| Supplier | [Feature 5 — Supplier Maintenance](feature-5-supplier-maintenance.md) | Reads | An order is for one saved supplier. |
+| Stock Record | [Feature 9 — Stock Record Maintenance](feature-9-stock-record-maintenance.md) | Reads | Min, max, and whether the item is stocked in the warehouse. |
+| Company | [Feature 2 — Company Maintenance](feature-2-company-maintenance.md) | Reads | Company name, address, and email on the supplier order form. |
