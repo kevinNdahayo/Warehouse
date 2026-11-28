@@ -1,11 +1,11 @@
 # Feature: Item Maintenance
 
 **Feature ID:** 6
-**Branch pattern:** `feature/6-item-maintenance`
+**Branch pattern:** `feature/06-item-maintenance`
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Add and edit the Eagle Wholesale Items
-**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md); [Feature 5 — Supplier Maintenance](feature-5-supplier-maintenance.md)
+**Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 5 — Supplier Maintenance](feature-05-supplier-maintenance.md)
 
 ---
 
@@ -215,4 +215,4 @@
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Item | This feature (Feature 6) | Owns | Items belong to the company. Every warehouse uses the same item list. |
-| Supplier | [Feature 5 — Supplier Maintenance](feature-5-supplier-maintenance.md) | Reads | Each item has exactly one supplier, and it must be a saved supplier (FR-006). |
+| Supplier | [Feature 5 — Supplier Maintenance](feature-05-supplier-maintenance.md) | Reads | Each item has exactly one supplier, and it must be a saved supplier (FR-006). |

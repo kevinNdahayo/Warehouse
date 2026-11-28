@@ -1,11 +1,11 @@
 # Feature: Route Maintenance
 
 **Feature ID:** 8
-**Branch pattern:** `feature/8-route-maintenance`
+**Branch pattern:** `feature/08-route-maintenance`
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Set up delivery routes (a list of stores in driving order with a usual driver).
-**Depends on:** [Feature 3 — Warehouse Maintenance](feature-3-warehouse-maintenance.md); [Feature 4 — Employee Maintenance](feature-4-employee-maintenance.md); [Feature 7 — Store Maintenance](feature-7-store-maintenance.md)
+**Depends on:** [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md); [Feature 4 — Employee Maintenance](feature-04-employee-maintenance.md); [Feature 7 — Store Maintenance](feature-07-store-maintenance.md)
 
 ---
 
@@ -193,5 +193,5 @@
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Route, Route Stop | This feature (Feature 8) | Owns | Routes belong to one warehouse. |
-| Employee (Driver) | [Feature 4 — Employee Maintenance](feature-4-employee-maintenance.md) | Reads | The usual driver must be a Driver from the same warehouse (FR-002). |
-| Customer (Store) | [Feature 7 — Store Maintenance](feature-7-store-maintenance.md) | Reads | Each stop is a store from the same warehouse (FR-003). |
+| Employee (Driver) | [Feature 4 — Employee Maintenance](feature-04-employee-maintenance.md) | Reads | The usual driver must be a Driver from the same warehouse (FR-002). |
+| Customer (Store) | [Feature 7 — Store Maintenance](feature-07-store-maintenance.md) | Reads | Each stop is a store from the same warehouse (FR-003). |

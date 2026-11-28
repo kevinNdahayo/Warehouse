@@ -5,7 +5,7 @@
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Track how many units of each item are in each warehouse, fix counts, and keep a history of every change.
-**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md); [Feature 9 — Stock Record Maintenance](feature-9-stock-record-maintenance.md)
+**Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 9 — Stock Record Maintenance](feature-09-stock-record-maintenance.md)
 
 ---
 
@@ -209,4 +209,4 @@
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Stock History Entry | This feature (Feature 16) | Owns | History belongs to one warehouse, records who made each change, and cannot be edited. |
-| Stock Record | [Feature 9 — Stock Record Maintenance](feature-9-stock-record-maintenance.md) | Updates | On hand only changes through a history entry. Non-managers only see their own warehouse. |
+| Stock Record | [Feature 9 — Stock Record Maintenance](feature-09-stock-record-maintenance.md) | Updates | On hand only changes through a history entry. Non-managers only see their own warehouse. |

@@ -1,11 +1,11 @@
 # Feature: Warehouse Maintenance
 
 **Feature ID:** 3
-**Branch pattern:** `feature/3-warehouse-maintenance`
+**Branch pattern:** `feature/03-warehouse-maintenance`
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Add and edit the company's warehouses, including two settings: what time supplier orders get emailed each day, and how many days of stock the min and max should cover.
-**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md); [Feature 2 — Company Maintenance](feature-2-company-maintenance.md)
+**Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 2 — Company Maintenance](feature-02-company-maintenance.md)
 
 ---
 

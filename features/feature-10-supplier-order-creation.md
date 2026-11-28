@@ -5,7 +5,7 @@
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Order from suppliers automatically when stock gets low (the min/max rule), change or cancel supplier orders, and email the orders.
-**Depends on:** [Feature 1 — User Authorization](feature-1-user-authorization.md); [Feature 3 — Warehouse Maintenance](feature-3-warehouse-maintenance.md); [Feature 5 — Supplier Maintenance](feature-5-supplier-maintenance.md); [Feature 6 — Item Maintenance](feature-6-item-maintenance.md); [Feature 9 — Stock Record Maintenance](feature-9-stock-record-maintenance.md)
+**Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md); [Feature 5 — Supplier Maintenance](feature-05-supplier-maintenance.md); [Feature 6 — Item Maintenance](feature-06-item-maintenance.md); [Feature 9 — Stock Record Maintenance](feature-09-stock-record-maintenance.md)
 
 ---
 
@@ -262,6 +262,6 @@
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Supplier Order, Supplier Order Line | This feature (Feature 10) | Owns | Supplier orders belong to one warehouse. Non-managers only see their own warehouse's orders. |
-| Supplier | [Feature 5 — Supplier Maintenance](feature-5-supplier-maintenance.md) | Reads | An order is for one saved supplier. |
-| Stock Record | [Feature 9 — Stock Record Maintenance](feature-9-stock-record-maintenance.md) | Reads | Min, max, and whether the item is stocked in the warehouse. |
-| Company | [Feature 2 — Company Maintenance](feature-2-company-maintenance.md) | Reads | Company name, address, and email on the supplier order form. |
+| Supplier | [Feature 5 — Supplier Maintenance](feature-05-supplier-maintenance.md) | Reads | An order is for one saved supplier. |
+| Stock Record | [Feature 9 — Stock Record Maintenance](feature-09-stock-record-maintenance.md) | Reads | Min, max, and whether the item is stocked in the warehouse. |
+| Company | [Feature 2 — Company Maintenance](feature-02-company-maintenance.md) | Reads | Company name, address, and email on the supplier order form. |
