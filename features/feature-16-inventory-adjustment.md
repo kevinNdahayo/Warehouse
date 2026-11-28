@@ -228,10 +228,10 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-16.1 | Stock | Desktop | List stock with the numbers and a below-min filter. | [F1 Inventory](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=120-4810) | US-16.3 |
-| SCR-16.2 | Stock Item – History | Desktop | Show one item's numbers, locations, and history. | [F2 Stock movements](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=120-5290) | US-16.3 |
-| SCR-16.3 | Adjust Stock | Desktop | Add or take away units at a location with a reason. | [F4 Transfers and cycle counts](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=120-6272) | US-16.1 |
-| SCR-16.4 | Count Item | Desktop | Enter the counted quantity for a location. | [F4 Transfers and cycle counts](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=120-6272) | US-16.2 |
+| SCR-16.1 | Stock | Desktop | List stock with the numbers and a below-min filter. | <a href="../docs/ui/images/f1-inventory.png"><img src="../docs/ui/images/f1-inventory.png" width="200" alt="F1 Inventory"></a><br>F1 Inventory | US-16.3 |
+| SCR-16.2 | Stock Item – History | Desktop | Show one item's numbers, locations, and history. | <a href="../docs/ui/images/f2-stock-movements.png"><img src="../docs/ui/images/f2-stock-movements.png" width="200" alt="F2 Stock movements"></a><br>F2 Stock movements | US-16.3 |
+| SCR-16.3 | Adjust Stock | Desktop | Add or take away units at a location with a reason. | <a href="../docs/ui/images/f4-transfers-and-cycle-counts.png"><img src="../docs/ui/images/f4-transfers-and-cycle-counts.png" width="200" alt="F4 Transfers and cycle counts"></a><br>F4 Transfers and cycle counts | US-16.1 |
+| SCR-16.4 | Count Item | Desktop | Enter the counted quantity for a location. | <a href="../docs/ui/images/f4-transfers-and-cycle-counts.png"><img src="../docs/ui/images/f4-transfers-and-cycle-counts.png" width="200" alt="F4 Transfers and cycle counts"></a><br>F4 Transfers and cycle counts | US-16.2 |
 
 ### SCR-16.1 — Stock
 

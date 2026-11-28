@@ -230,10 +230,10 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-12.1 | Store Orders | Desktop | See store orders and their status. | [E1 Orders](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=122-5732) | US-12.1, US-12.2, US-12.3 |
-| SCR-12.2 | Store Order Entry | Desktop | Type in the order sheet with the keyboard and release it. | [E2 Create order](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=122-6174)<br>[E3 Allocation review](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=122-6558) | US-12.1, US-12.2, US-12.3 |
-| SCR-12.3 | Cancel Store Order | Desktop | Cancel an order with a reason before it ships. | [E4 Order SO-10582](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=122-6945) | US-12.2 |
-| SCR-12.4 | Customer Order Form | Printout | The printable copy of a store order. | [E4 Order SO-10582](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=122-6945) | US-12.1 |
+| SCR-12.1 | Store Orders | Desktop | See store orders and their status. | <a href="../docs/ui/images/e1-orders.png"><img src="../docs/ui/images/e1-orders.png" width="200" alt="E1 Orders"></a><br>E1 Orders | US-12.1, US-12.2, US-12.3 |
+| SCR-12.2 | Store Order Entry | Desktop | Type in the order sheet with the keyboard and release it. | <a href="../docs/ui/images/e2-create-order.png"><img src="../docs/ui/images/e2-create-order.png" width="200" alt="E2 Create order"></a><br>E2 Create order<br><a href="../docs/ui/images/e3-allocation-review.png"><img src="../docs/ui/images/e3-allocation-review.png" width="200" alt="E3 Allocation review"></a><br>E3 Allocation review | US-12.1, US-12.2, US-12.3 |
+| SCR-12.3 | Cancel Store Order | Desktop | Cancel an order with a reason before it ships. | <a href="../docs/ui/images/e4-order-so-10582.png"><img src="../docs/ui/images/e4-order-so-10582.png" width="200" alt="E4 Order SO-10582"></a><br>E4 Order SO-10582 | US-12.2 |
+| SCR-12.4 | Customer Order Form | Printout | The printable copy of a store order. | <a href="../docs/ui/images/e4-order-so-10582.png"><img src="../docs/ui/images/e4-order-so-10582.png" width="200" alt="E4 Order SO-10582"></a><br>E4 Order SO-10582 | US-12.1 |
 
 ### SCR-12.1 — Store Orders
 

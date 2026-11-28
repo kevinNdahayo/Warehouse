@@ -134,8 +134,8 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-14.1 | Ship – Check and Package | Desktop | Check the picked order, enter packages, route, driver, and date, then ship. | [E9 Packing station](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=123-7763)<br>[E10 Packing complete](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=123-8056)<br>[H1 Shipments](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=124-8618) | US-14.1 |
-| SCR-14.2 | Bill of Lading | Printout | The paper that goes on the truck. | [H2 Shipment SHP-20931](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=124-9053)<br>[H3 Dispatch confirmed](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=124-9505) | US-14.1 |
+| SCR-14.1 | Ship – Check and Package | Desktop | Check the picked order, enter packages, route, driver, and date, then ship. | <a href="../docs/ui/images/e9-packing-station.png"><img src="../docs/ui/images/e9-packing-station.png" width="200" alt="E9 Packing station"></a><br>E9 Packing station<br><a href="../docs/ui/images/e10-packing-complete.png"><img src="../docs/ui/images/e10-packing-complete.png" width="200" alt="E10 Packing complete"></a><br>E10 Packing complete<br><a href="../docs/ui/images/h1-shipments.png"><img src="../docs/ui/images/h1-shipments.png" width="200" alt="H1 Shipments"></a><br>H1 Shipments | US-14.1 |
+| SCR-14.2 | Bill of Lading | Printout | The paper that goes on the truck. | <a href="../docs/ui/images/h2-shipment-shp-20931.png"><img src="../docs/ui/images/h2-shipment-shp-20931.png" width="200" alt="H2 Shipment SHP-20931"></a><br>H2 Shipment SHP-20931<br><a href="../docs/ui/images/h3-dispatch-confirmed.png"><img src="../docs/ui/images/h3-dispatch-confirmed.png" width="200" alt="H3 Dispatch confirmed"></a><br>H3 Dispatch confirmed | US-14.1 |
 
 ### SCR-14.1 — Ship – Check and Package
 

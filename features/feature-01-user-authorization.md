@@ -261,8 +261,8 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-1.1 | Log in | Desktop and phone | Sign in with username and password. | [A1 Sign in](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=113-2) | US-1.1 |
-| SCR-1.2 | Home by role | Desktop | Show only the functions the role may use, plus the role and home warehouse. | [A2 Overview](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=113-65)<br>[A3 My tasks](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=113-780)<br>[S1 Settings](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=126-10741) | US-1.2, US-1.3, US-1.4 |
+| SCR-1.1 | Log in | Desktop and phone | Sign in with username and password. | <a href="../docs/ui/images/a1-sign-in.png"><img src="../docs/ui/images/a1-sign-in.png" width="200" alt="A1 Sign in"></a><br>A1 Sign in | US-1.1 |
+| SCR-1.2 | Home by role | Desktop | Show only the functions the role may use, plus the role and home warehouse. | <a href="../docs/ui/images/a2-overview.png"><img src="../docs/ui/images/a2-overview.png" width="200" alt="A2 Overview"></a><br>A2 Overview<br><a href="../docs/ui/images/a3-my-tasks.png"><img src="../docs/ui/images/a3-my-tasks.png" width="200" alt="A3 My tasks"></a><br>A3 My tasks<br><a href="../docs/ui/images/s1-settings.png"><img src="../docs/ui/images/s1-settings.png" width="200" alt="S1 Settings"></a><br>S1 Settings | US-1.2, US-1.3, US-1.4 |
 
 ### SCR-1.1 — Log in
 

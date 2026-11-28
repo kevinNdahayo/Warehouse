@@ -180,8 +180,8 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-5.1 | Suppliers | Desktop | Search suppliers by number or name. | [D3 Suppliers](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=119-4870) | US-5.3 |
-| SCR-5.2 | Add or Edit Supplier | Desktop | Enter or change supplier information. | [D4 Supplier Northline](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=119-5220) | US-5.1, US-5.2 |
+| SCR-5.1 | Suppliers | Desktop | Search suppliers by number or name. | <a href="../docs/ui/images/d3-suppliers.png"><img src="../docs/ui/images/d3-suppliers.png" width="200" alt="D3 Suppliers"></a><br>D3 Suppliers | US-5.3 |
+| SCR-5.2 | Add or Edit Supplier | Desktop | Enter or change supplier information. | <a href="../docs/ui/images/d4-supplier-northline.png"><img src="../docs/ui/images/d4-supplier-northline.png" width="200" alt="D4 Supplier Northline"></a><br>D4 Supplier Northline | US-5.1, US-5.2 |
 
 ### SCR-5.1 — Suppliers
 

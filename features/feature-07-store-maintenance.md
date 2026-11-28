@@ -148,7 +148,7 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
 | SCR-7.1 | Stores | Desktop | List the stores of the warehouse. | No screen yet | US-7.1 |
-| SCR-7.2 | Add or Edit Store | Desktop | Enter or change a store. | [E5 Customer Harbor Point](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=122-7344) | US-7.1, US-7.2 |
+| SCR-7.2 | Add or Edit Store | Desktop | Enter or change a store. | <a href="../docs/ui/images/e5-customer-harbor-point.png"><img src="../docs/ui/images/e5-customer-harbor-point.png" width="200" alt="E5 Customer Harbor Point"></a><br>E5 Customer Harbor Point | US-7.1, US-7.2 |
 
 ### SCR-7.1 — Stores
 

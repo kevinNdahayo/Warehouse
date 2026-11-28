@@ -137,8 +137,8 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-13.1 | Pick List | Desktop | Choose the next Released order to pick. | [E6 Fulfillment](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=123-6876) | US-13.1 |
-| SCR-13.2 | Pick Order | Desktop | Walk the aisles in location order and record what was picked. | [E7 Picking scanner](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=123-7242)<br>[E8 Picking complete](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=123-7532) | US-13.1 |
+| SCR-13.1 | Pick List | Desktop | Choose the next Released order to pick. | <a href="../docs/ui/images/e6-fulfillment.png"><img src="../docs/ui/images/e6-fulfillment.png" width="200" alt="E6 Fulfillment"></a><br>E6 Fulfillment | US-13.1 |
+| SCR-13.2 | Pick Order | Desktop | Walk the aisles in location order and record what was picked. | <a href="../docs/ui/images/e7-picking-scanner.png"><img src="../docs/ui/images/e7-picking-scanner.png" width="200" alt="E7 Picking scanner"></a><br>E7 Picking scanner<br><a href="../docs/ui/images/e8-picking-complete.png"><img src="../docs/ui/images/e8-picking-complete.png" width="200" alt="E8 Picking complete"></a><br>E8 Picking complete | US-13.1 |
 
 ### SCR-13.1 — Pick List
 
