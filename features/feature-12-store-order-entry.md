@@ -226,14 +226,14 @@
 
 ## Screen Requirements
 
-The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
 
-| Screen | Name | Device | Purpose | Figma frames | Stories |
+| Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-12.1 | Store Orders | Desktop | See store orders and their status. | [7.3](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=19-3600) | US-12.1, US-12.2, US-12.3 |
-| SCR-12.2 | Store Order Entry | Desktop | Type in the order sheet with the keyboard and release it. | [7.4](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=19-3876) | US-12.1, US-12.2, US-12.3 |
-| SCR-12.3 | Cancel Store Order | Desktop | Cancel an order with a reason before it ships. | [7.5 Dialog](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=19-4164) | US-12.2 |
-| SCR-12.4 | Customer Order Form | Printout | The printable copy of a store order. | [7.6 SO-000010](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=19-4334) | US-12.1 |
+| SCR-12.1 | Store Orders | Desktop | See store orders and their status. | [E1 Orders](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=122-5732) | US-12.1, US-12.2, US-12.3 |
+| SCR-12.2 | Store Order Entry | Desktop | Type in the order sheet with the keyboard and release it. | [E2 Create order](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=122-6174)<br>[E3 Allocation review](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=122-6558) | US-12.1, US-12.2, US-12.3 |
+| SCR-12.3 | Cancel Store Order | Desktop | Cancel an order with a reason before it ships. | [E4 Order SO-10582](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=122-6945) | US-12.2 |
+| SCR-12.4 | Customer Order Form | Printout | The printable copy of a store order. | [E4 Order SO-10582](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=122-6945) | US-12.1 |
 
 ### SCR-12.1 — Store Orders
 

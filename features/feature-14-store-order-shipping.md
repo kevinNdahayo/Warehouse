@@ -130,12 +130,12 @@
 
 ## Screen Requirements
 
-The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
 
-| Screen | Name | Device | Purpose | Figma frames | Stories |
+| Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-14.1 | Ship – Check and Package | Desktop | Check the picked order, enter packages, route, driver, and date, then ship. | [7.9](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=19-4694), [7.9m Driver menu](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=38-8674), [7.9b Not enough on hand](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=19-4882) | US-14.1 |
-| SCR-14.2 | Bill of Lading | Printout | The paper that goes on the truck. | [7.10 BOL-000214](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=19-5052) | US-14.1 |
+| SCR-14.1 | Ship – Check and Package | Desktop | Check the picked order, enter packages, route, driver, and date, then ship. | [E9 Packing station](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=123-7763)<br>[E10 Packing complete](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=123-8056)<br>[H1 Shipments](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=124-8618) | US-14.1 |
+| SCR-14.2 | Bill of Lading | Printout | The paper that goes on the truck. | [H2 Shipment SHP-20931](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=124-9053)<br>[H3 Dispatch confirmed](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=124-9505) | US-14.1 |
 
 ### SCR-14.1 — Ship – Check and Package
 

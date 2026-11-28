@@ -213,13 +213,13 @@ Min/max suggestions are calculated when the screen opens and are not stored.
 
 ## Screen Requirements
 
-The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
 
-| Screen | Name | Device | Purpose | Figma frames | Stories |
+| Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-9.1 | Stock an Item | Desktop | Stock an item in a location with its starting quantity and min/max. | [9.3](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=22-5566) | US-9.1 |
-| SCR-9.2 | Change Min/Max | Desktop | Change an item's min and max. | [9.4](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=22-5888) | US-9.2 |
-| SCR-9.3 | Min/Max Suggestions | Desktop | Review suggested min and max and accept them. | [9.7](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=22-6606) | US-9.3 |
+| SCR-9.1 | Stock an Item | Desktop | Stock an item in a location with its starting quantity and min/max. | [F1 Inventory](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=120-4810)<br>[F3 Locations](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=120-5807) | US-9.1 |
+| SCR-9.2 | Change Min/Max | Desktop | Change an item's min and max. | [G6 Replenishment rule EWH-001](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=125-10204) | US-9.2 |
+| SCR-9.3 | Min/Max Suggestions | Desktop | Review suggested min and max and accept them. | [G2 Replenishment EWH-001](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=125-8863) | US-9.3 |
 
 ### SCR-9.1 — Stock an Item
 
@@ -227,7 +227,6 @@ The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/
 
 - Fields: Item, Location (aisle, slot, bin), Starting quantity, Min, Max.
 - Errors: min bigger than max, already stocked in that location.
-- Figma frame has no Location field yet.
 - Buttons: Save, Cancel.
 
 ### SCR-9.2 — Change Min/Max

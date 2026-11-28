@@ -148,13 +148,13 @@
 
 ## Screen Requirements
 
-The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
 
-| Screen | Name | Device | Purpose | Figma frames | Stories |
+| Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-11.1 | Receive – Enter PO Number | Desktop | Find the Sent order from the delivery paperwork. | [5.8](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=17-2469) | US-11.1 |
-| SCR-11.2 | Receive – Scan Items | Desktop | Scan each item and enter cases. | [5.9](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=17-2571) | US-11.1 |
-| SCR-11.3 | Receive – Review Differences | Desktop | Check ordered against received, choose locations, and finish. | [5.10](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=17-2732) | US-11.1 |
+| SCR-11.1 | Receive – Enter PO Number | Desktop | Find the Sent order from the delivery paperwork. | [B3 Expected deliveries](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=116-1430)<br>[B4 Truck check-in](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=116-1861)<br>[B5 Bill of lading](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=116-2208)<br>[B5b PO matching](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=116-2536) | US-11.1 |
+| SCR-11.2 | Receive – Scan Items | Desktop | Scan each item and enter cases. | [B6 Receiving scanner](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=117-2217)<br>[B6b Receiving scanner complete](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=117-2581)<br>[C4 Putaway scanner](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=118-4067) | US-11.1 |
+| SCR-11.3 | Receive – Review Differences | Desktop | Check ordered against received, choose locations, and finish. | [B7 Receiving summary](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=117-2922)<br>[B8 Goods receipt posted](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=117-3225)<br>[C1 Inspection and discrepancies](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=118-2916)<br>[C2 Discrepancy detail](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=118-3297)<br>[C3 Putaway queue](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=118-3673)<br>[C5 Putaway complete](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=118-4321) | US-11.1 |
 
 ### SCR-11.1 — Receive – Enter PO Number
 
@@ -177,5 +177,4 @@ The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/
 
 - Lines: Ordered, Received, Difference, Location.
 - Fix a count before finishing.
-- Figma frame has no Location column yet.
 - Buttons: Finish, Back.

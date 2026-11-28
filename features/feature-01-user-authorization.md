@@ -257,12 +257,12 @@
 
 ## Screen Requirements
 
-The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
 
-| Screen | Name | Device | Purpose | Figma frames | Stories |
+| Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-1.1 | Log in | Desktop and phone | Sign in with username and password. | [1.1](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=12-526), [1.1b](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=12-561) | US-1.1 |
-| SCR-1.2 | Home by role | Desktop | Show only the functions the role may use, plus the role and home warehouse. | [1.2 Manager](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=12-598), [1.3 Office Staff](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=12-819), [1.4 Warehouse Staff](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=12-975) | US-1.2, US-1.3, US-1.4 |
+| SCR-1.1 | Log in | Desktop and phone | Sign in with username and password. | [A1 Sign in](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=113-2) | US-1.1 |
+| SCR-1.2 | Home by role | Desktop | Show only the functions the role may use, plus the role and home warehouse. | [A2 Overview](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=113-65)<br>[A3 My tasks](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=113-780)<br>[S1 Settings](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=126-10741) | US-1.2, US-1.3, US-1.4 |
 
 ### SCR-1.1 — Log in
 

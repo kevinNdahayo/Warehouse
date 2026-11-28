@@ -143,12 +143,12 @@
 
 ## Screen Requirements
 
-The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
 
-| Screen | Name | Device | Purpose | Figma frames | Stories |
+| Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-7.1 | Stores | Desktop | List the stores of the warehouse. | [7.1](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=18-3606) | US-7.1 |
-| SCR-7.2 | Add or Edit Store | Desktop | Enter or change a store. | [7.2 Edit](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=18-3803) | US-7.1, US-7.2 |
+| SCR-7.1 | Stores | Desktop | List the stores of the warehouse. | No screen yet | US-7.1 |
+| SCR-7.2 | Add or Edit Store | Desktop | Enter or change a store. | [E5 Customer Harbor Point](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=122-7344) | US-7.1, US-7.2 |
 
 ### SCR-7.1 — Stores
 

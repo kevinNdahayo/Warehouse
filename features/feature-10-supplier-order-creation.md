@@ -271,14 +271,14 @@
 
 ## Screen Requirements
 
-The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
 
-| Screen | Name | Device | Purpose | Figma frames | Stories |
+| Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-10.1 | Supplier Orders | Desktop | See supplier orders and their status. | [5.4](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=15-2445), [5.4w Warehouse Staff view](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=40-9758) | US-10.2, US-10.3, US-10.4 |
-| SCR-10.2 | Supplier Order – Draft | Desktop | Add, change, or remove lines while the order is Draft. | [5.5](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=15-2696) | US-10.1, US-10.2 |
-| SCR-10.3 | Cancel Supplier Order | Desktop | Cancel an order with a reason. | [5.6 Dialog](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=15-2924) | US-10.4 |
-| SCR-10.4 | Supplier Order Form | Printout and email | The copy of the order sent to the supplier. | [5.7 PO-000118](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=15-3096) | US-10.3 |
+| SCR-10.1 | Supplier Orders | Desktop | See supplier orders and their status. | [B1 Purchase orders](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=115-714)<br>[G1 Replenishment](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=125-8439)<br>[G5 Inbound next week](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=125-9861) | US-10.2, US-10.3, US-10.4 |
+| SCR-10.2 | Supplier Order – Draft | Desktop | Add, change, or remove lines while the order is Draft. | [B2 Create purchase order](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=115-1176)<br>[B2b Purchase order PO-2026-0418](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=115-1598)<br>[G3 PO approval](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=125-9243)<br>[G4 Check after dispatch](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=125-9554) | US-10.1, US-10.2 |
+| SCR-10.3 | Cancel Supplier Order | Desktop | Cancel an order with a reason. | [B2b Purchase order PO-2026-0418](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=115-1598) | US-10.4 |
+| SCR-10.4 | Supplier Order Form | Printout and email | The copy of the order sent to the supplier. | [B2b Purchase order PO-2026-0418](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=115-1598) | US-10.3 |
 
 ### SCR-10.1 — Supplier Orders
 

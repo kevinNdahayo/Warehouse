@@ -159,11 +159,11 @@
 
 ## Screen Requirements
 
-The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
 
-| Screen | Name | Device | Purpose | Figma frames | Stories |
+| Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-2.1 | Company Profile | Desktop | View and edit the one company profile. | [2.1](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=13-953), [2.2 Name required](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=13-1181) | US-2.1, US-2.2 |
+| SCR-2.1 | Company Profile | Desktop | View and edit the one company profile. | [S2 Company profile](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=188-11762)<br>[S2b Company profile editing](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=188-12219)<br>[S2c Company profile errors](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=188-12714)<br>[S2d Company profile saved](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=188-13209) | US-2.1, US-2.2 |
 
 ### SCR-2.1 — Company Profile
 

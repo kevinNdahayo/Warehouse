@@ -210,13 +210,13 @@
 
 ## Screen Requirements
 
-The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
 
-| Screen | Name | Device | Purpose | Figma frames | Stories |
+| Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-15.1 | My Route | Phone | Show the driver's orders for the day in stop order. | [8.4](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=20-5004) | US-15.1 |
-| SCR-15.2 | Load Truck | Phone | Check off each order as it is loaded. | [8.5 Not all loaded](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=20-5091) | US-15.2 |
-| SCR-15.3 | Confirm Delivery | Phone | Enter what the store got and who signed. | [8.6](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=20-5134), [8.6b Missing reason and signer](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=20-5200) | US-15.3 |
+| SCR-15.1 | My Route | Phone | Show the driver's orders for the day in stop order. | No screen yet | US-15.1 |
+| SCR-15.2 | Load Truck | Phone | Check off each order as it is loaded. | [H2 Shipment SHP-20931](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=124-9053) | US-15.2 |
+| SCR-15.3 | Confirm Delivery | Phone | Enter what the store got and who signed. | No screen yet | US-15.3 |
 
 ### SCR-15.1 — My Route
 
