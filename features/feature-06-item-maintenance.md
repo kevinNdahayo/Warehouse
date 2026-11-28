@@ -282,9 +282,9 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-6.1 | Items | Desktop | Find items by SKU, UPC, or description. | [D1 Products](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=119-3908) | US-6.3 |
-| SCR-6.2 | Add or Edit Item | Desktop | Enter or change an item, its UPCs, prices, and suppliers. | [D2 Product EWH-001](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=119-4362) | US-6.1, US-6.2 |
-| SCR-6.3 | Find Item | Desktop | Scan or type a UPC or SKU and show the item. | [D1 Products](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=119-3908) | US-6.3 |
+| SCR-6.1 | Items | Desktop | Find items by SKU, UPC, or description. | <a href="../docs/ui/images/d1-products.png"><img src="../docs/ui/images/d1-products.png" width="200" alt="D1 Products"></a><br>D1 Products | US-6.3 |
+| SCR-6.2 | Add or Edit Item | Desktop | Enter or change an item, its UPCs, prices, and suppliers. | <a href="../docs/ui/images/d2-product-ewh-001.png"><img src="../docs/ui/images/d2-product-ewh-001.png" width="200" alt="D2 Product EWH-001"></a><br>D2 Product EWH-001 | US-6.1, US-6.2 |
+| SCR-6.3 | Find Item | Desktop | Scan or type a UPC or SKU and show the item. | <a href="../docs/ui/images/d1-products.png"><img src="../docs/ui/images/d1-products.png" width="200" alt="D1 Products"></a><br>D1 Products | US-6.3 |
 
 ### SCR-6.1 — Items
 

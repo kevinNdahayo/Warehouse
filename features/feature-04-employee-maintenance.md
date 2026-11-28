@@ -208,8 +208,8 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-4.1 | Employees | Desktop | Find employees, filtered by role and warehouse. | [S1 Settings](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=126-10741) | US-4.3 |
-| SCR-4.2 | Add or Edit Employee | Desktop | Enter or change an employee and their log-in. | [S1 Settings](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=126-10741) | US-4.1, US-4.2 |
+| SCR-4.1 | Employees | Desktop | Find employees, filtered by role and warehouse. | <a href="../docs/ui/images/s1-settings.png"><img src="../docs/ui/images/s1-settings.png" width="200" alt="S1 Settings"></a><br>S1 Settings | US-4.3 |
+| SCR-4.2 | Add or Edit Employee | Desktop | Enter or change an employee and their log-in. | <a href="../docs/ui/images/s1-settings.png"><img src="../docs/ui/images/s1-settings.png" width="200" alt="S1 Settings"></a><br>S1 Settings | US-4.1, US-4.2 |
 
 ### SCR-4.1 — Employees
 

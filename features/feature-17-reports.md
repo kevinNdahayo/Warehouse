@@ -179,12 +179,12 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-17.1 | Report – Supplier Fill | Desktop | Ordered against received for each supplier. | [K1 Reports](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=126-10396) | US-17.1 |
-| SCR-17.2 | Report – Short Picks | Desktop | Every line picked short, with a summary per item. | [K1 Reports](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=126-10396) | US-17.2 |
-| SCR-17.3 | Report – Sales by Store | Desktop | Shipped orders, units, and sales for each store. | [K1 Reports](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=126-10396) | US-17.2 |
-| SCR-17.4 | Report – Delivery Problems | Desktop | Lines delivered short, grouped by driver. | [K1 Reports](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=126-10396) | US-17.3 |
-| SCR-17.5 | Report – Stock Status | Desktop | Stock against min/max, with value. | [K1 Reports](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=126-10396) | US-17.4 |
-| SCR-17.6 | Report – Sales by Item | Desktop | Units shipped and sales for each item. | [K1 Reports](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=126-10396) | US-17.4 |
+| SCR-17.1 | Report – Supplier Fill | Desktop | Ordered against received for each supplier. | <a href="../docs/ui/images/k1-reports.png"><img src="../docs/ui/images/k1-reports.png" width="200" alt="K1 Reports"></a><br>K1 Reports | US-17.1 |
+| SCR-17.2 | Report – Short Picks | Desktop | Every line picked short, with a summary per item. | <a href="../docs/ui/images/k1-reports.png"><img src="../docs/ui/images/k1-reports.png" width="200" alt="K1 Reports"></a><br>K1 Reports | US-17.2 |
+| SCR-17.3 | Report – Sales by Store | Desktop | Shipped orders, units, and sales for each store. | <a href="../docs/ui/images/k1-reports.png"><img src="../docs/ui/images/k1-reports.png" width="200" alt="K1 Reports"></a><br>K1 Reports | US-17.2 |
+| SCR-17.4 | Report – Delivery Problems | Desktop | Lines delivered short, grouped by driver. | <a href="../docs/ui/images/k1-reports.png"><img src="../docs/ui/images/k1-reports.png" width="200" alt="K1 Reports"></a><br>K1 Reports | US-17.3 |
+| SCR-17.5 | Report – Stock Status | Desktop | Stock against min/max, with value. | <a href="../docs/ui/images/k1-reports.png"><img src="../docs/ui/images/k1-reports.png" width="200" alt="K1 Reports"></a><br>K1 Reports | US-17.4 |
+| SCR-17.6 | Report – Sales by Item | Desktop | Units shipped and sales for each item. | <a href="../docs/ui/images/k1-reports.png"><img src="../docs/ui/images/k1-reports.png" width="200" alt="K1 Reports"></a><br>K1 Reports | US-17.4 |
 
 ### SCR-17.1 — Report – Supplier Fill
 
