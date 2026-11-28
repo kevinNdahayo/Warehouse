@@ -204,8 +204,8 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-8.1 | Routes | Desktop | List the routes of the warehouse. | No screen yet | US-8.1 |
-| SCR-8.2 | Add or Edit Route and Stops | Desktop | Enter a route and set its stops in driving order. | No screen yet | US-8.1, US-8.2, US-8.3 |
+| SCR-8.1 | Routes | Desktop | List the routes of the warehouse. | [P3 Routes](../docs/ui/images/p3-routes.png) | US-8.1 |
+| SCR-8.2 | Add or Edit Route and Stops | Desktop | Enter a route and set its stops in driving order. | [P4 Route R-01](../docs/ui/images/p4-route-r-01.png) | US-8.1, US-8.2, US-8.3 |
 
 ### SCR-8.1 — Routes
 
@@ -213,6 +213,10 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 - Table columns: Code, Name, Usual driver, Delivery days.
 - Buttons: Add route, Edit.
+
+#### Routes Screen
+
+![Routes Screen](../docs/ui/images/p3-routes.png)
 
 ### SCR-8.2 — Add or Edit Route and Stops
 
@@ -222,3 +226,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Stops list numbered 1..n: add, remove, reorder.
 - Error naming the other route when a store is already on one.
 - Buttons: Save, Cancel.
+
+#### Route R-01 Screen
+
+![Route R-01 Screen](../docs/ui/images/p4-route-r-01.png)

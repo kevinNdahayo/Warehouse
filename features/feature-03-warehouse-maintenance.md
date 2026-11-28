@@ -241,8 +241,8 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-3.1 | Warehouses | Desktop | List warehouses sorted by number. | No screen yet | US-3.3 |
-| SCR-3.2 | Add or Edit Warehouse | Desktop | Enter or change a warehouse and its settings. | No screen yet | US-3.1, US-3.2 |
+| SCR-3.1 | Warehouses | Desktop | List warehouses sorted by number. | [Q1 Warehouses](../docs/ui/images/q1-warehouses.png) | US-3.3 |
+| SCR-3.2 | Add or Edit Warehouse | Desktop | Enter or change a warehouse and its settings. | [Q2 Warehouse WH-02](../docs/ui/images/q2-warehouse-wh-02.png) | US-3.1, US-3.2 |
 | SCR-3.3 | Warehouse Locations | Desktop | Add and list the storage locations of a warehouse. | [F3 Locations](../docs/ui/images/f3-locations.png) | US-3.4 |
 
 ### SCR-3.1 — Warehouses
@@ -252,6 +252,10 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Table columns: Number, Name, City, Phone.
 - Buttons: Add warehouse, Edit.
 
+#### Warehouses Screen
+
+![Warehouses Screen](../docs/ui/images/q1-warehouses.png)
+
 ### SCR-3.2 — Add or Edit Warehouse
 
 **Device:** Desktop. **Purpose:** Enter or change a warehouse and its settings.
@@ -260,6 +264,10 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Settings: Order send time (default 4:00 PM), Min days of stock (14), Max days of stock (60).
 - Errors: "Max days must be more than min days", duplicate number.
 - Buttons: Save, Cancel.
+
+#### Warehouse WH-02 Screen
+
+![Warehouse WH-02 Screen](../docs/ui/images/q2-warehouse-wh-02.png)
 
 ### SCR-3.3 — Warehouse Locations
 

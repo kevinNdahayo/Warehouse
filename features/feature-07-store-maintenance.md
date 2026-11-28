@@ -147,8 +147,8 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-7.1 | Stores | Desktop | List the stores of the warehouse. | No screen yet | US-7.1 |
-| SCR-7.2 | Add or Edit Store | Desktop | Enter or change a store. | [E5 Customer Harbor Point](../docs/ui/images/e5-customer-harbor-point.png) | US-7.1, US-7.2 |
+| SCR-7.1 | Stores | Desktop | List the stores of the warehouse. | [Q3 Stores](../docs/ui/images/q3-stores.png) | US-7.1 |
+| SCR-7.2 | Add or Edit Store | Desktop | Enter or change a store. | [Q4 Store C-2041](../docs/ui/images/q4-store-c-2041.png)<br>[E5 Customer Harbor Point](../docs/ui/images/e5-customer-harbor-point.png) | US-7.1, US-7.2 |
 
 ### SCR-7.1 — Stores
 
@@ -157,6 +157,10 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Table columns: Customer #, Store name, City, Phone.
 - Buttons: Add store, Edit.
 
+#### Stores Screen
+
+![Stores Screen](../docs/ui/images/q3-stores.png)
+
 ### SCR-7.2 — Add or Edit Store
 
 **Device:** Desktop. **Purpose:** Enter or change a store.
@@ -164,6 +168,10 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 - Fields: Customer # (locked), Store name, Street, City, State, Zip, Phone, Warehouse (manager-only change); Contact, Email, Delivery instructions.
 - Errors: missing address, duplicate customer number, warehouse change not allowed.
 - Buttons: Save, Cancel.
+
+#### Store C-2041 Screen
+
+![Store C-2041 Screen](../docs/ui/images/q4-store-c-2041.png)
 
 #### Customer Harbor Point Screen
 
