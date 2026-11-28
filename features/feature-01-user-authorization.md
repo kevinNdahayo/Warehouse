@@ -257,12 +257,12 @@
 
 ## Screen Requirements
 
-The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
+The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-1.1 | Log in | Desktop and phone | Sign in with username and password. | <a href="../docs/ui/images/a1-sign-in.png"><img src="../docs/ui/images/a1-sign-in.png" width="200" alt="A1 Sign in"></a><br>A1 Sign in | US-1.1 |
-| SCR-1.2 | Home by role | Desktop | Show only the functions the role may use, plus the role and home warehouse. | <a href="../docs/ui/images/a2-overview.png"><img src="../docs/ui/images/a2-overview.png" width="200" alt="A2 Overview"></a><br>A2 Overview<br><a href="../docs/ui/images/a3-my-tasks.png"><img src="../docs/ui/images/a3-my-tasks.png" width="200" alt="A3 My tasks"></a><br>A3 My tasks<br><a href="../docs/ui/images/s1-settings.png"><img src="../docs/ui/images/s1-settings.png" width="200" alt="S1 Settings"></a><br>S1 Settings | US-1.2, US-1.3, US-1.4 |
+| SCR-1.1 | Log in | Desktop and phone | Sign in with username and password. | [A1 Sign in](../docs/ui/images/a1-sign-in.png) | US-1.1 |
+| SCR-1.2 | Home by role | Desktop | Show only the functions the role may use, plus the role and home warehouse. | [A2 Overview](../docs/ui/images/a2-overview.png)<br>[A3 My tasks](../docs/ui/images/a3-my-tasks.png)<br>[S1 Settings](../docs/ui/images/s1-settings.png) | US-1.2, US-1.3, US-1.4 |
 
 ### SCR-1.1 — Log in
 
@@ -272,6 +272,10 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Error (same for every failure): "Invalid username or password".
 - Buttons: Log in.
 
+#### A1 — Sign in
+
+![A1 Sign in](../docs/ui/images/a1-sign-in.png)
+
 ### SCR-1.2 — Home by role
 
 **Device:** Desktop. **Purpose:** Show only the functions the role may use, plus the role and home warehouse.
@@ -279,3 +283,15 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Menu built from each feature's "who can do what" rule. The Warehouse Staff menu shows Receive, Pick, Ship, and Inventory Adjustments, and no Employee Maintenance or Reports.
 - Header shows the role and home warehouse.
 - Buttons: Log out.
+
+#### A2 — Overview
+
+![A2 Overview](../docs/ui/images/a2-overview.png)
+
+#### A3 — My tasks
+
+![A3 My tasks](../docs/ui/images/a3-my-tasks.png)
+
+#### S1 — Settings
+
+![S1 Settings](../docs/ui/images/s1-settings.png)

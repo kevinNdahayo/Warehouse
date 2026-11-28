@@ -200,7 +200,7 @@
 
 ## Screen Requirements
 
-The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
+The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|

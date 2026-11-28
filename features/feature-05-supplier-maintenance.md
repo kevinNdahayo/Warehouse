@@ -176,12 +176,12 @@
 
 ## Screen Requirements
 
-The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
+The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-5.1 | Suppliers | Desktop | Search suppliers by number or name. | <a href="../docs/ui/images/d3-suppliers.png"><img src="../docs/ui/images/d3-suppliers.png" width="200" alt="D3 Suppliers"></a><br>D3 Suppliers | US-5.3 |
-| SCR-5.2 | Add or Edit Supplier | Desktop | Enter or change supplier information. | <a href="../docs/ui/images/d4-supplier-northline.png"><img src="../docs/ui/images/d4-supplier-northline.png" width="200" alt="D4 Supplier Northline"></a><br>D4 Supplier Northline | US-5.1, US-5.2 |
+| SCR-5.1 | Suppliers | Desktop | Search suppliers by number or name. | [D3 Suppliers](../docs/ui/images/d3-suppliers.png) | US-5.3 |
+| SCR-5.2 | Add or Edit Supplier | Desktop | Enter or change supplier information. | [D4 Supplier Northline](../docs/ui/images/d4-supplier-northline.png) | US-5.1, US-5.2 |
 
 ### SCR-5.1 — Suppliers
 
@@ -191,6 +191,10 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Table columns: Supply #, Name, Phone, Email.
 - Buttons: Add supplier, Edit.
 
+#### D3 — Suppliers
+
+![D3 Suppliers](../docs/ui/images/d3-suppliers.png)
+
 ### SCR-5.2 — Add or Edit Supplier
 
 **Device:** Desktop. **Purpose:** Enter or change supplier information.
@@ -198,3 +202,7 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Fields: Supply # (locked), Name, Street, City, State, Zip, Phone, Email (required); Contact, Fax, Supplier's warehouse #, Lead time days (optional).
 - Error: "Email is required", duplicate supply number.
 - Buttons: Save, Cancel.
+
+#### D4 — Supplier Northline
+
+![D4 Supplier Northline](../docs/ui/images/d4-supplier-northline.png)

@@ -175,16 +175,16 @@ This feature stores no data. Reports are read-only and use these tables:
 
 ## Screen Requirements
 
-The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
+The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-17.1 | Report – Supplier Fill | Desktop | Ordered against received for each supplier. | <a href="../docs/ui/images/k1-reports.png"><img src="../docs/ui/images/k1-reports.png" width="200" alt="K1 Reports"></a><br>K1 Reports | US-17.1 |
-| SCR-17.2 | Report – Short Picks | Desktop | Every line picked short, with a summary per item. | <a href="../docs/ui/images/k1-reports.png"><img src="../docs/ui/images/k1-reports.png" width="200" alt="K1 Reports"></a><br>K1 Reports | US-17.2 |
-| SCR-17.3 | Report – Sales by Store | Desktop | Shipped orders, units, and sales for each store. | <a href="../docs/ui/images/k1-reports.png"><img src="../docs/ui/images/k1-reports.png" width="200" alt="K1 Reports"></a><br>K1 Reports | US-17.2 |
-| SCR-17.4 | Report – Delivery Problems | Desktop | Lines delivered short, grouped by driver. | <a href="../docs/ui/images/k1-reports.png"><img src="../docs/ui/images/k1-reports.png" width="200" alt="K1 Reports"></a><br>K1 Reports | US-17.3 |
-| SCR-17.5 | Report – Stock Status | Desktop | Stock against min/max, with value. | <a href="../docs/ui/images/k1-reports.png"><img src="../docs/ui/images/k1-reports.png" width="200" alt="K1 Reports"></a><br>K1 Reports | US-17.4 |
-| SCR-17.6 | Report – Sales by Item | Desktop | Units shipped and sales for each item. | <a href="../docs/ui/images/k1-reports.png"><img src="../docs/ui/images/k1-reports.png" width="200" alt="K1 Reports"></a><br>K1 Reports | US-17.4 |
+| SCR-17.1 | Report – Supplier Fill | Desktop | Ordered against received for each supplier. | [K1 Reports](../docs/ui/images/k1-reports.png) | US-17.1 |
+| SCR-17.2 | Report – Short Picks | Desktop | Every line picked short, with a summary per item. | [K1 Reports](../docs/ui/images/k1-reports.png) | US-17.2 |
+| SCR-17.3 | Report – Sales by Store | Desktop | Shipped orders, units, and sales for each store. | [K1 Reports](../docs/ui/images/k1-reports.png) | US-17.2 |
+| SCR-17.4 | Report – Delivery Problems | Desktop | Lines delivered short, grouped by driver. | [K1 Reports](../docs/ui/images/k1-reports.png) | US-17.3 |
+| SCR-17.5 | Report – Stock Status | Desktop | Stock against min/max, with value. | [K1 Reports](../docs/ui/images/k1-reports.png) | US-17.4 |
+| SCR-17.6 | Report – Sales by Item | Desktop | Units shipped and sales for each item. | [K1 Reports](../docs/ui/images/k1-reports.png) | US-17.4 |
 
 ### SCR-17.1 — Report – Supplier Fill
 
@@ -193,6 +193,10 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Filters: Warehouse, Date range.
 - Short lines and a summary per supplier: Orders, Lines short, Units ordered, Units received, % filled.
 
+#### K1 — Reports
+
+![K1 Reports](../docs/ui/images/k1-reports.png)
+
 ### SCR-17.2 — Report – Short Picks
 
 **Device:** Desktop. **Purpose:** Every line picked short, with a summary per item.
@@ -200,11 +204,19 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Lines: Order, Store, Item, Ordered, Picked, Short.
 - Summary per item: Times short, Units short, Min, Max.
 
+#### K1 — Reports
+
+![K1 Reports](../docs/ui/images/k1-reports.png)
+
 ### SCR-17.3 — Report – Sales by Store
 
 **Device:** Desktop. **Purpose:** Shipped orders, units, and sales for each store.
 
 - Columns: Store, Shipped orders, Units shipped, Sales total.
+
+#### K1 — Reports
+
+![K1 Reports](../docs/ui/images/k1-reports.png)
 
 ### SCR-17.4 — Report – Delivery Problems
 
@@ -213,6 +225,10 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Lines: Order, Store, Driver, Item, Shipped, Delivered, Difference, Reason.
 - Summary per driver: Lines short, Units short, count per reason.
 
+#### K1 — Reports
+
+![K1 Reports](../docs/ui/images/k1-reports.png)
+
 ### SCR-17.5 — Report – Stock Status
 
 **Device:** Desktop. **Purpose:** Stock against min/max, with value.
@@ -220,8 +236,16 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Columns: Item, On hand, On order, Committed, Available, Min, Max, Below min, Value.
 - Filter: Below min only. Totals: Items, Below min, Total value.
 
+#### K1 — Reports
+
+![K1 Reports](../docs/ui/images/k1-reports.png)
+
 ### SCR-17.6 — Report – Sales by Item
 
 **Device:** Desktop. **Purpose:** Units shipped and sales for each item.
 
 - Columns: Item, Units shipped, Orders, Sales total.
+
+#### K1 — Reports
+
+![K1 Reports](../docs/ui/images/k1-reports.png)

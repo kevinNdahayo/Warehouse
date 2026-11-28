@@ -204,12 +204,12 @@
 
 ## Screen Requirements
 
-The screens come from the Figma Warehouse – Screens page. Each image opens at full size.
+The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-4.1 | Employees | Desktop | Find employees, filtered by role and warehouse. | <a href="../docs/ui/images/s1-settings.png"><img src="../docs/ui/images/s1-settings.png" width="200" alt="S1 Settings"></a><br>S1 Settings | US-4.3 |
-| SCR-4.2 | Add or Edit Employee | Desktop | Enter or change an employee and their log-in. | <a href="../docs/ui/images/s1-settings.png"><img src="../docs/ui/images/s1-settings.png" width="200" alt="S1 Settings"></a><br>S1 Settings | US-4.1, US-4.2 |
+| SCR-4.1 | Employees | Desktop | Find employees, filtered by role and warehouse. | [S1 Settings](../docs/ui/images/s1-settings.png) | US-4.3 |
+| SCR-4.2 | Add or Edit Employee | Desktop | Enter or change an employee and their log-in. | [S1 Settings](../docs/ui/images/s1-settings.png) | US-4.1, US-4.2 |
 
 ### SCR-4.1 — Employees
 
@@ -219,6 +219,10 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Table columns: Employee #, Name, Role, Home warehouse, Username.
 - Buttons: Add employee, Edit.
 
+#### S1 — Settings
+
+![S1 Settings](../docs/ui/images/s1-settings.png)
+
 ### SCR-4.2 — Add or Edit Employee
 
 **Device:** Desktop. **Purpose:** Enter or change an employee and their log-in.
@@ -227,3 +231,7 @@ The screens come from the Figma Warehouse – Screens page. Each image opens at 
 - Password is never shown.
 - Errors: missing license, missing home warehouse, duplicate username, cannot remove own Manager role.
 - Buttons: Save, Reset password, Cancel.
+
+#### S1 — Settings
+
+![S1 Settings](../docs/ui/images/s1-settings.png)
