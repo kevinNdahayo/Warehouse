@@ -171,3 +171,30 @@
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Supplier | This feature (Feature 5) | Owns | Suppliers belong to the company (all warehouses share them). |
+
+---
+
+## Screen Requirements
+
+The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+
+| Screen | Name | Device | Purpose | Figma frames | Stories |
+|---|---|---|---|---|---|
+| SCR-5.1 | Suppliers | Desktop | Search suppliers by number or name. | [5.1](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=15-1903) | US-5.3 |
+| SCR-5.2 | Add or Edit Supplier | Desktop | Enter or change supplier information. | [5.2 Email required](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=15-2045), [5.3 Edit](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=15-2248) | US-5.1, US-5.2 |
+
+### SCR-5.1 — Suppliers
+
+**Device:** Desktop. **Purpose:** Search suppliers by number or name.
+
+- Search box: number or name.
+- Table columns: Supply #, Name, Phone, Email.
+- Buttons: Add supplier, Edit.
+
+### SCR-5.2 — Add or Edit Supplier
+
+**Device:** Desktop. **Purpose:** Enter or change supplier information.
+
+- Fields: Supply # (locked), Name, Street, City, State, Zip, Phone, Email (required); Contact, Fax, Supplier's warehouse #, Lead time days (optional).
+- Error: "Email is required", duplicate supply number.
+- Buttons: Save, Cancel.

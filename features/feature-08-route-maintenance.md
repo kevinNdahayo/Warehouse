@@ -195,3 +195,30 @@
 | Route, Route Stop | This feature (Feature 8) | Owns | Routes belong to one warehouse. |
 | Employee (Driver) | [Feature 4 — Employee Maintenance](feature-04-employee-maintenance.md) | Reads | The usual driver must be a Driver from the same warehouse (FR-002). |
 | Customer (Store) | [Feature 7 — Store Maintenance](feature-07-store-maintenance.md) | Reads | Each stop is a store from the same warehouse (FR-003). |
+
+---
+
+## Screen Requirements
+
+The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+
+| Screen | Name | Device | Purpose | Figma frames | Stories |
+|---|---|---|---|---|---|
+| SCR-8.1 | Routes | Desktop | List the routes of the warehouse. | [8.1](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=20-4581) | US-8.1 |
+| SCR-8.2 | Add or Edit Route and Stops | Desktop | Enter a route and set its stops in driving order. | [8.2](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=20-4730) | US-8.1, US-8.2, US-8.3 |
+
+### SCR-8.1 — Routes
+
+**Device:** Desktop. **Purpose:** List the routes of the warehouse.
+
+- Table columns: Code, Name, Usual driver, Delivery days.
+- Buttons: Add route, Edit.
+
+### SCR-8.2 — Add or Edit Route and Stops
+
+**Device:** Desktop. **Purpose:** Enter a route and set its stops in driving order.
+
+- Fields: Code, Name, Usual driver, Delivery days (Mon–Sun toggles).
+- Stops list numbered 1..n: add, remove, reorder.
+- Error naming the other route when a store is already on one.
+- Buttons: Save, Cancel.

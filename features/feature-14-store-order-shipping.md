@@ -26,7 +26,7 @@
 
 - **FR-001:** Only Picked orders can be shipped. First the shipping worker checks each line and can fix the picked quantity if the cart does not match.
 - **FR-002:** The worker MUST enter the number of packages (1 or more), a route, a driver (from that warehouse), and a delivery date (today or later). The store's route and that route's driver are filled in for them.
-- **FR-003:** Shipping MUST, all at once: take the shipped units off on hand (Feature 16), remove the order from committed, set it to Shipped, and create the bill of lading.
+- **FR-003:** Shipping MUST, all at once: take the shipped units off on hand at each line's pick location (Feature 16), remove the order from committed, set it to Shipped, and create the bill of lading.
 - **FR-004:** If on hand is less than what is being shipped, the system MUST stop with a message naming the item. The worker fixes the count first (Feature 16).
 - **FR-005:** The **bill of lading** MUST have its own number and show: company and warehouse, store name and delivery address, delivery instructions, order number, ship date, delivery date, route, driver, number of packages, each line (ordered, shipped, short), and signature lines for the driver and the store.
 - **FR-006:** Manager and Warehouse Staff MAY ship. Non-managers only see their own warehouse.
@@ -125,3 +125,31 @@
 | Customer Order | [Feature 12 — Store Order Entry](feature-12-store-order-entry.md) | Updates | Sets status Shipped and removes the order from committed. |
 | Route | [Feature 8 — Route Maintenance](feature-08-route-maintenance.md) | Reads | The store's route and that route's driver are filled in. |
 | Stock History Entry | [Feature 16 — Inventory Adjustment](feature-16-inventory-adjustment.md) | Creates (via owner) | Shipped units are taken off on hand as a Shipped history entry. |
+
+---
+
+## Screen Requirements
+
+The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+
+| Screen | Name | Device | Purpose | Figma frames | Stories |
+|---|---|---|---|---|---|
+| SCR-14.1 | Ship – Check and Package | Desktop | Check the picked order, enter packages, route, driver, and date, then ship. | [7.9](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=19-4694), [7.9m Driver menu](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=38-8674), [7.9b Not enough on hand](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=19-4882) | US-14.1 |
+| SCR-14.2 | Bill of Lading | Printout | The paper that goes on the truck. | [7.10 BOL-000214](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=19-5052) | US-14.1 |
+
+### SCR-14.1 — Ship – Check and Package
+
+**Device:** Desktop. **Purpose:** Check the picked order, enter packages, route, driver, and date, then ship.
+
+- Lines: Ordered, Picked (fixable), Short.
+- Fields: Packages, Route and Driver (filled in from the store's route), Delivery date.
+- Error: not enough on hand, naming the item.
+- Buttons: Ship.
+
+### SCR-14.2 — Bill of Lading
+
+**Device:** Printout. **Purpose:** The paper that goes on the truck.
+
+- BOL #, company and warehouse, store name and address, delivery instructions, order #, ship and delivery dates, route, driver, packages.
+- Lines: Ordered, Shipped, Short.
+- Signature lines for the driver and the store.

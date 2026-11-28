@@ -28,13 +28,14 @@
 - **FR-002:** Starting a pick marks the order "being picked by" that worker. Another worker cannot pick the same order at the same time.
 - **FR-003:** The worker MUST enter a picked quantity for **every** line, from 0 up to the ordered quantity. **Short = ordered − picked**, and the short amount is cancelled (no backorder).
 - **FR-004:** When finished, the order becomes Picked. If **nothing** was picked on any line, the order becomes Cancelled with reason "Nothing picked".
-- **FR-005:** Manager and Warehouse Staff MAY pick. Non-managers only see their own warehouse.
+- **FR-005:** The pick screen MUST show each line's location (aisle, slot, bin) and sort the lines in that order. The location a line is picked from is saved on the line.
+- **FR-006:** Manager and Warehouse Staff MAY pick. Non-managers only see their own warehouse.
 
 ---
 
 ## Assumptions
 
-- **A-1:** We do not track aisle locations, so the pick list is sorted by SKU.
+- **A-1:** Stock is tracked by location, so pick lines are sorted by aisle, slot, and bin.
 
 ---
 
@@ -75,6 +76,7 @@
 | Field | Type | Rules |
 |---|---|---|
 | `id` | INTEGER PK | Existing line from Feature 12 |
+| `pickLocationId` | INTEGER FK | References `locations.id`; the location shown and picked from |
 | `pickedQuantity` | INTEGER | Required for every line when finishing; 0 up to `quantity` |
 
 ---
@@ -125,3 +127,30 @@
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Customer Order, Customer Order Line | [Feature 12 — Store Order Entry](feature-12-store-order-entry.md) | Updates | Saves picked quantities and sets status Picked (or Cancelled with reason "Nothing picked"). |
+| Inventory Record | [Feature 9 — Inventory Maintenance](feature-09-inventory-maintenance.md) | Reads | Locations that hold each item. |
+
+---
+
+## Screen Requirements
+
+The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+
+| Screen | Name | Device | Purpose | Figma frames | Stories |
+|---|---|---|---|---|---|
+| SCR-13.1 | Pick List | Desktop | Choose the next Released order to pick. | [7.7](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=19-4399) | US-13.1 |
+| SCR-13.2 | Pick Order | Desktop | Walk the aisles in location order and record what was picked. | [7.8](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=19-4550) | US-13.1 |
+
+### SCR-13.1 — Pick List
+
+**Device:** Desktop. **Purpose:** Choose the next Released order to pick.
+
+- Released orders for the warehouse, oldest requested date first.
+- Shows "being picked by" for orders in progress.
+
+### SCR-13.2 — Pick Order
+
+**Device:** Desktop. **Purpose:** Walk the aisles in location order and record what was picked.
+
+- Lines sorted by location (aisle, slot, bin): Location, SKU, Description, Ordered, Picked (0..ordered), Short.
+- Figma frame sorts by SKU and has no Location column yet.
+- Buttons: Finish.

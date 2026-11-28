@@ -138,3 +138,29 @@
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Customer (Store) | This feature (Feature 7) | Owns | Stores belong to one warehouse. Non-managers only see their own warehouse. |
+
+---
+
+## Screen Requirements
+
+The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+
+| Screen | Name | Device | Purpose | Figma frames | Stories |
+|---|---|---|---|---|---|
+| SCR-7.1 | Stores | Desktop | List the stores of the warehouse. | [7.1](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=18-3606) | US-7.1 |
+| SCR-7.2 | Add or Edit Store | Desktop | Enter or change a store. | [7.2 Edit](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=18-3803) | US-7.1, US-7.2 |
+
+### SCR-7.1 — Stores
+
+**Device:** Desktop. **Purpose:** List the stores of the warehouse.
+
+- Table columns: Customer #, Store name, City, Phone.
+- Buttons: Add store, Edit.
+
+### SCR-7.2 — Add or Edit Store
+
+**Device:** Desktop. **Purpose:** Enter or change a store.
+
+- Fields: Customer # (locked), Store name, Street, City, State, Zip, Phone, Warehouse (manager-only change); Contact, Email, Delivery instructions.
+- Errors: missing address, duplicate customer number, warehouse change not allowed.
+- Buttons: Save, Cancel.

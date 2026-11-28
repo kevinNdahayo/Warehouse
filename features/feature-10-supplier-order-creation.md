@@ -5,7 +5,7 @@
 **Status:** Draft
 **Created:** 2026-09-28
 **Input:** Order from suppliers automatically when stock gets low (the min/max rule), change or cancel supplier orders, and email the orders.
-**Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md); [Feature 5 — Supplier Maintenance](feature-05-supplier-maintenance.md); [Feature 6 — Item Maintenance](feature-06-item-maintenance.md); [Feature 9 — Stock Record Maintenance](feature-09-stock-record-maintenance.md)
+**Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md); [Feature 5 — Supplier Maintenance](feature-05-supplier-maintenance.md); [Feature 6 — Item Maintenance](feature-06-item-maintenance.md); [Feature 9 — Inventory Maintenance](feature-09-inventory-maintenance.md)
 
 ---
 
@@ -54,13 +54,13 @@
 - **FR-001:** A supplier order MUST have: a PO number made by the system (like `PO-000123`), warehouse, supplier, status, date created, and who created it (an employee or "System").
 - **FR-002:** The statuses are: **Draft** → **Sent** → **Received**. An order can also be **Send Failed** (email did not go through) or **Cancelled**.
 - **FR-003:** There is **only one Draft order per supplier per warehouse**. New lines for that supplier go onto that draft.
-- **FR-004:** Each line has an item, a number of **whole cases** (1 or more), and the case cost at the time it was added. Units = cases × units per case.
-- **FR-005:** An item can only be added if that supplier is the item's supplier and the item is stocked in that warehouse (Feature 9).
+- **FR-004:** Each line has an item, a number of **whole cases** (1 or more), and the supplier item's case cost at the time it was added. Units = cases × units per case.
+- **FR-005:** An item can only be added if it has a supplier item for that supplier and the item is stocked in that warehouse (Feature 9).
 - **FR-006:** Lines can only be changed while the order is Draft.
 - **FR-007:** "On order" for an item = the units on all Draft, Sent, and Send Failed orders for that warehouse.
 - **FR-008:** Every time an item's stock changes (received, shipped, adjusted, ordered by a store, or min/max changed), the system MUST check the reorder rule:
   - If **available < min**, then units needed = **max − available**, and cases = units needed ÷ units per case, **rounded up**.
-  - Those cases are added to the supplier's Draft order (a new Draft is made if there isn't one).
+  - Those cases are added to the Draft order of the item's **primary supplier** (a new Draft is made if there isn't one).
 - **FR-009:** Because draft lines count as "on order", checking the same item again right away MUST NOT order it twice.
 - **FR-010:** At each warehouse's order send time (Feature 3), the system MUST email every Draft order that has at least one line, plus every Send Failed order, to the supplier's email.
 - **FR-011:** The email MUST include the supplier order form: company name and address, PO number and date, ship-to warehouse, supplier, and each line (supplier item #, SKU, description, cases, case cost, line cost) with the total. Replies go to the company email.
@@ -72,7 +72,7 @@
 
 ## Assumptions
 
-- **A-1:** Each item has one supplier (Feature 6).
+- **A-1:** An item can have several suppliers; automatic reorder uses its primary supplier (Feature 6).
 - **A-2:** Paying suppliers is not part of this system.
 
 ---
@@ -83,7 +83,7 @@
 |---|---|---|---|
 | EC-1 | Available exactly equal to min. | No reorder (must be **less than** min). | FR-008 |
 | EC-2 | Need fewer units than one case. | Order 1 case. | FR-008 |
-| EC-3 | Adding an item from a different supplier. | Validation error. | FR-005 |
+| EC-3 | Adding an item that has no supplier item for this supplier. | Validation error. | FR-005 |
 | EC-4 | 0 cases on a line. | Validation error. | FR-004 |
 | EC-5 | Changing lines on a Sent order. | Wrong status error. | FR-006 |
 | EC-6 | Draft order with no lines at send time. | Not emailed, stays Draft. | FR-010 |
@@ -129,7 +129,7 @@
 | `supplierOrderId` | INTEGER FK | Required, references `supplier_orders.id` |
 | `itemId` | INTEGER FK | Required, references `items.id`; the item's supplier must be the order's supplier and it must be stocked in the warehouse |
 | `cases` | INTEGER | Required, whole cases, 1 or more; changeable only while the order is `Draft` |
-| `caseCost` | DECIMAL(10,2) | Required; the case cost when the line was added |
+| `caseCost` | DECIMAL(10,2) | Required; the supplier item's case cost when the line was added |
 
 ---
 
@@ -141,7 +141,7 @@
 
 #### Scenario: Low item is added to the supplier's draft in whole cases
 
-- **Given** item "CH-1001" (24 per case, supplier "S100") in "WH1" has on hand 30, on order 0, committed 20, min 15, max 50
+- **Given** item "CH-1001" (24 per case, primary supplier "S100") in "WH1" has on hand 30, on order 0, committed 20, min 15, max 50
 - **When** its stock changes
 - **Then** the Draft order for "S100" and "WH1" gets 2 cases of "CH-1001"
 - **And** "on order" for "CH-1001" becomes 48
@@ -166,7 +166,7 @@
 
 #### Scenario: Two low items from the same supplier share one draft
 
-- **Given** "CH-1001" and "CH-1002" both come from "S100" and both drop below min in "WH1"
+- **Given** "CH-1001" and "CH-1002" both have primary supplier "S100" and both drop below min in "WH1"
 - **When** each item is checked
 - **Then** there is one Draft order for "S100" and "WH1" with both items on it
 
@@ -178,7 +178,7 @@
 
 #### Scenario: Office staff adds cases to a draft order
 
-- **Given** "CH-1001" (24 per case, case cost 14.40) comes from "S100" and is stocked in "WH1"
+- **Given** "CH-1001" (24 per case) has a supplier item for "S100" with case cost 14.40 and is stocked in "WH1"
 - **And** "WH1" has a Draft order for "S100"
 - **When** the employee adds 4 cases of "CH-1001"
 - **Then** the line shows 4 cases, 96 units, and line cost 57.60
@@ -188,7 +188,7 @@
 
 #### Scenario: Item from another supplier cannot be added
 
-- **Given** item "SH-2002" comes from supplier "S300"
+- **Given** item "SH-2002" has a supplier item only for "S300"
 - **When** the employee adds "SH-2002" to an order for "S100"
 - **Then** the system gives a validation error
 
@@ -263,5 +263,49 @@
 |---|---|---|---|
 | Supplier Order, Supplier Order Line | This feature (Feature 10) | Owns | Supplier orders belong to one warehouse. Non-managers only see their own warehouse's orders. |
 | Supplier | [Feature 5 — Supplier Maintenance](feature-05-supplier-maintenance.md) | Reads | An order is for one saved supplier. |
-| Stock Record | [Feature 9 — Stock Record Maintenance](feature-09-stock-record-maintenance.md) | Reads | Min, max, and whether the item is stocked in the warehouse. |
+| Supplier Item | [Feature 6 — Item Maintenance](feature-06-item-maintenance.md) | Reads | Supplier item number, case cost, and the primary supplier. |
+| Inventory Record | [Feature 9 — Inventory Maintenance](feature-09-inventory-maintenance.md) | Reads | Min, max, and whether the item is stocked in the warehouse. |
 | Company | [Feature 2 — Company Maintenance](feature-02-company-maintenance.md) | Reads | Company name, address, and email on the supplier order form. |
+
+---
+
+## Screen Requirements
+
+The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+
+| Screen | Name | Device | Purpose | Figma frames | Stories |
+|---|---|---|---|---|---|
+| SCR-10.1 | Supplier Orders | Desktop | See supplier orders and their status. | [5.4](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=15-2445), [5.4w Warehouse Staff view](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=40-9758) | US-10.2, US-10.3, US-10.4 |
+| SCR-10.2 | Supplier Order – Draft | Desktop | Add, change, or remove lines while the order is Draft. | [5.5](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=15-2696) | US-10.1, US-10.2 |
+| SCR-10.3 | Cancel Supplier Order | Desktop | Cancel an order with a reason. | [5.6 Dialog](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=15-2924) | US-10.4 |
+| SCR-10.4 | Supplier Order Form | Printout and email | The copy of the order sent to the supplier. | [5.7 PO-000118](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=15-3096) | US-10.3 |
+
+### SCR-10.1 — Supplier Orders
+
+**Device:** Desktop. **Purpose:** See supplier orders and their status.
+
+- Table columns: PO #, Supplier, Status (Draft, Sent, Received, Send Failed, Cancelled), Date, Created by (employee or System).
+- Warehouse Staff see the list without actions.
+
+### SCR-10.2 — Supplier Order – Draft
+
+**Device:** Desktop. **Purpose:** Add, change, or remove lines while the order is Draft.
+
+- Lines: Item, Cases, Units, Case cost, Line cost; Total.
+- Only items with a supplier item for this supplier can be added.
+- Buttons: Save, Cancel order.
+
+### SCR-10.3 — Cancel Supplier Order
+
+**Device:** Desktop. **Purpose:** Cancel an order with a reason.
+
+- Field: Reason (required).
+- Not offered for Received orders.
+- Buttons: Cancel order, Back.
+
+### SCR-10.4 — Supplier Order Form
+
+**Device:** Printout and email. **Purpose:** The copy of the order sent to the supplier.
+
+- Company name and address, PO # and date, ship-to warehouse, supplier.
+- Lines: Supplier item #, SKU, Description, Cases, Case cost, Line cost; Total.

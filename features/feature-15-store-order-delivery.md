@@ -205,3 +205,37 @@
 | Delivery | This feature (Feature 15) | Owns | Drivers only see their own orders. |
 | Customer Order | [Feature 12 — Store Order Entry](feature-12-store-order-entry.md) | Updates | Sets status Delivered. |
 | Route, Route Stop | [Feature 8 — Route Maintenance](feature-08-route-maintenance.md) | Reads | Stop order for My Route. |
+
+---
+
+## Screen Requirements
+
+The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+
+| Screen | Name | Device | Purpose | Figma frames | Stories |
+|---|---|---|---|---|---|
+| SCR-15.1 | My Route | Phone | Show the driver's orders for the day in stop order. | [8.4](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=20-5004) | US-15.1 |
+| SCR-15.2 | Load Truck | Phone | Check off each order as it is loaded. | [8.5 Not all loaded](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=20-5091) | US-15.2 |
+| SCR-15.3 | Confirm Delivery | Phone | Enter what the store got and who signed. | [8.6](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=20-5134), [8.6b Missing reason and signer](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=20-5200) | US-15.3 |
+
+### SCR-15.1 — My Route
+
+**Device:** Phone. **Purpose:** Show the driver's orders for the day in stop order.
+
+- Day picker (default today).
+- For each stop: Order #, BOL #, Store, Address, Delivery instructions, Packages.
+
+### SCR-15.2 — Load Truck
+
+**Device:** Phone. **Purpose:** Check off each order as it is loaded.
+
+- Load toggle per order.
+- Warning on "Ready to leave" listing orders not loaded.
+
+### SCR-15.3 — Confirm Delivery
+
+**Device:** Phone. **Purpose:** Enter what the store got and who signed.
+
+- Lines: Delivered quantity (starts at shipped), Reason if short (Damaged, Refused, Missing, Other + note).
+- Field: Signed by (required).
+- Buttons: Confirm.

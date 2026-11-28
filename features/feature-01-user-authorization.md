@@ -44,7 +44,7 @@
 **I want** warehouse staff and drivers limited to their home warehouse
 **So that** people from one warehouse cannot change another warehouse’s stock or orders
 **Priority:** P1
-**Independent test:** A warehouse staff user from warehouse 1 asking for a warehouse 2 record gets an unauthorization error; a manager can access both
+**Independent test:** A warehouse staff user from warehouse 1 asking for a warehouse 2 record gets `NotFoundError`; a manager can access both
 **Acceptance Scenarios:** see ### US-1.4 under Gherkin AC
 
 ---
@@ -58,7 +58,7 @@
 - **FR-005:** The system MUST reject log out if nobody is logged in.
 - **FR-006:** Each employee MUST have exactly one role: `MANAGER`, `OFFICE STAFF`, `WAREHOUSE STAFF`, or `DRIVER`.
 - **FR-007:** Each office, warehouse, and driver employee MUST have a home warehouse. A manager MAY have one, but they are not limited by it.
-- **FR-008:** For non-manager roles, actions on warehouse records (inventory, customers, routes, supplier orders, customer orders, deliveries) MUST stay in that employee’s home warehouse. If they try something outside that, the system MUST report an unauthorization error.
+- **FR-008:** For non-manager roles, actions on warehouse records (inventory, customers, routes, supplier orders, customer orders, deliveries) MUST stay in that employee’s home warehouse. If they try something outside that, the system MUST report `NotFoundError`.
 - **FR-009:** There MUST be an initial manager account so the company can log in before other employees exist.
 - **FR-010:** If an employee is deactivated, they MUST not be able to log in anymore.
 
@@ -214,7 +214,7 @@
 
 #### Scenario: Menu shows only permitted functions
 
-- **Given** an employee is logged in with role "WAREHOUSE"
+- **Given** an employee is logged in with role "WAREHOUSE STAFF"
 - **When** the home screen is shown
 - **Then** the menu includes Receive, Pick, Ship, and Inventory Adjustments
 - **And** the menu does not include Employee Maintenance or Reports
@@ -227,7 +227,7 @@
 
 #### Scenario: Office user is limited to their warehouse
 
-- **Given** an employee with role "OFFICE" and home warehouse "WH1" is logged in
+- **Given** an employee with role "OFFICE STAFF" and home warehouse "WH1" is logged in
 - **And** customer "C200" belongs to warehouse "WH2"
 - **When** the employee requests customer "C200"
 - **Then** the system returns `NotFoundError`
@@ -252,3 +252,30 @@
 | Session | This feature (Feature 1) | Owns | A session belongs to one employee. It never acts as someone else. |
 | Employee | [Feature 4 — Employee Maintenance](feature-04-employee-maintenance.md) | Reads | Role and home warehouse are read from the employee record at log in and checked again on each protected action. |
 | All warehouse records | Owning features | Reads (scope check) | Managers can see all warehouses. Everyone else only sees their home warehouse. |
+
+---
+
+## Screen Requirements
+
+The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+
+| Screen | Name | Device | Purpose | Figma frames | Stories |
+|---|---|---|---|---|---|
+| SCR-1.1 | Log in | Desktop and phone | Sign in with username and password. | [1.1](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=12-526), [1.1b](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=12-561) | US-1.1 |
+| SCR-1.2 | Home by role | Desktop | Show only the functions the role may use, plus the role and home warehouse. | [1.2 Manager](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=12-598), [1.3 Office Staff](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=12-819), [1.4 Warehouse Staff](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=12-975) | US-1.2, US-1.3, US-1.4 |
+
+### SCR-1.1 — Log in
+
+**Device:** Desktop and phone. **Purpose:** Sign in with username and password.
+
+- Fields: Username, Password.
+- Error (same for every failure): "Invalid username or password".
+- Buttons: Log in.
+
+### SCR-1.2 — Home by role
+
+**Device:** Desktop. **Purpose:** Show only the functions the role may use, plus the role and home warehouse.
+
+- Menu built from each feature's "who can do what" rule. The Warehouse Staff menu shows Receive, Pick, Ship, and Inventory Adjustments, and no Employee Maintenance or Reports.
+- Header shows the role and home warehouse.
+- Buttons: Log out.

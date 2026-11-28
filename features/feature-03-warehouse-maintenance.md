@@ -4,7 +4,7 @@
 **Branch pattern:** `feature/03-warehouse-maintenance`
 **Status:** Draft
 **Created:** 2026-09-28
-**Input:** Add and edit the company's warehouses, including two settings: what time supplier orders get emailed each day, and how many days of stock the min and max should cover.
+**Input:** Add and edit the company's warehouses, including two settings: what time supplier orders get emailed each day, and how many days of stock the min and max should cover. Each warehouse also has storage locations (aisle, slot, bin).
 **Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 2 — Company Maintenance](feature-02-company-maintenance.md)
 
 ---
@@ -38,6 +38,15 @@
 **Independent test:** With two warehouses saved, the list shows both sorted by number
 **Acceptance Scenarios:** see ### US-3.3 under Gherkin AC
 
+### US-3.4: Set up storage locations
+
+**As a** manager
+**I want to** add a warehouse's storage locations by aisle, slot, and bin, with a location type
+**So that** stock can be tracked where it sits and found quickly
+**Priority:** P1
+**Independent test:** Add location "A1-03-B" to "WH1"; it shows in the location list for "WH1"
+**Acceptance Scenarios:** see ### US-3.4 under Gherkin AC
+
 ---
 
 ## Functional Requirements
@@ -50,7 +59,8 @@
 - **FR-003:** A warehouse number that is already used MUST give a duplicate error.
 - **FR-004:** Missing or bad data MUST give a validation error, and nothing is saved.
 - **FR-005:** The warehouse number MUST NOT change after it is saved. Everything else can be edited.
-- **FR-006:** Only managers MAY add or edit warehouses. Other employees can only see the name and number of their home warehouse.
+- **FR-006:** A warehouse MUST have storage **locations**. Each location has an **aisle**, a **slot**, a **bin**, and a **type**. Aisle + slot + bin MUST be unique within the warehouse, and a used combination MUST give a duplicate error.
+- **FR-007:** Only managers MAY add or edit warehouses and their locations. Other employees can only see the name and number of their home warehouse and its locations.
 
 ---
 
@@ -70,6 +80,7 @@
 | EC-2 | Max days of stock not more than min days. | Validation error. | FR-002, FR-004 |
 | EC-3 | Order send time is not a real time. | Validation error. | FR-002, FR-004 |
 | EC-4 | Trying to change the warehouse number. | Validation error. | FR-005 |
+| EC-5 | Location with the same aisle, slot, and bin in the same warehouse. | Duplicate error. | FR-006 |
 
 ---
 
@@ -84,6 +95,7 @@
 
 - **Warehouse** — A building that holds stock. Its stores, routes, stock, and orders belong to it.
 - **Warehouse Settings** — Order send time, min days of stock, max days of stock
+- **Location** — A storage place in a warehouse, identified by aisle, slot, and bin
 
 ---
 
@@ -104,6 +116,17 @@
 | `orderSendTime` | TIME | Required, default `16:00` |
 | `minDaysOfStock` | INTEGER | Required, at least 1, default 14 |
 | `maxDaysOfStock` | INTEGER | Required, more than `minDaysOfStock`, default 60 |
+
+### `locations` table
+
+| Field | Type | Rules |
+|---|---|---|
+| `id` | INTEGER PK | Auto-increment |
+| `warehouseId` | INTEGER FK | Required, references `warehouses.id` |
+| `aisle` | STRING | Required |
+| `slot` | STRING | Required |
+| `bin` | STRING | Required; `warehouseId` + `aisle` + `slot` + `bin` is unique |
+| `type` | STRING(20) | Required; kind of location (for example `Shelf`) |
 
 ---
 
@@ -181,10 +204,68 @@
 
 
 
+### US-3.4 — Set up storage locations
+
+
+
+#### Scenario: Manager adds a location
+
+- **Given** warehouse "WH1" exists
+- **When** the manager adds a location with aisle "A1", slot "03", bin "B", and type "Shelf"
+- **Then** the location "A1-03-B" is saved
+- **And** it shows in the location list for "WH1"
+
+
+
+#### Scenario: Duplicate location is rejected
+
+- **Given** location "A1-03-B" exists in "WH1"
+- **When** the manager adds another location "A1-03-B" in "WH1"
+- **Then** the system gives a duplicate error
+
+
+
 ---
 
 ## Data Ownership
 
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
-| Warehouse, Warehouse Settings | This feature (Feature 3) | Owns | Warehouses belong to the company. Only managers change them. |
+| Warehouse, Warehouse Settings, Location | This feature (Feature 3) | Owns | Warehouses belong to the company. Only managers change them. |
+
+---
+
+## Screen Requirements
+
+The screens are on the Figma [Warehouse – Screens page](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=0-1). Each frame link opens the frame.
+
+| Screen | Name | Device | Purpose | Figma frames | Stories |
+|---|---|---|---|---|---|
+| SCR-3.1 | Warehouses | Desktop | List warehouses sorted by number. | [3.1](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=13-1409) | US-3.3 |
+| SCR-3.2 | Add or Edit Warehouse | Desktop | Enter or change a warehouse and its settings. | [3.2 Validation error](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=13-1594), [3.3 Edit](https://www.figma.com/design/65XqUNvJgTBWh7pjSiBIos/Warehouse?node-id=13-1816) | US-3.1, US-3.2 |
+| SCR-3.3 | Warehouse Locations | Desktop | Add and list the storage locations of a warehouse. | Not in Figma yet | US-3.4 |
+
+### SCR-3.1 — Warehouses
+
+**Device:** Desktop. **Purpose:** List warehouses sorted by number.
+
+- Table columns: Number, Name, City, Phone.
+- Buttons: Add warehouse, Edit.
+
+### SCR-3.2 — Add or Edit Warehouse
+
+**Device:** Desktop. **Purpose:** Enter or change a warehouse and its settings.
+
+- Fields: Number (locked after save), Name, Street, City, State, Zip, Phone.
+- Settings: Order send time (default 4:00 PM), Min days of stock (14), Max days of stock (60).
+- Errors: "Max days must be more than min days", duplicate number.
+- Buttons: Save, Cancel.
+
+### SCR-3.3 — Warehouse Locations
+
+**Device:** Desktop. **Purpose:** Add and list the storage locations of a warehouse.
+
+- Table columns: Aisle, Slot, Bin, Type.
+- Fields to add: Aisle, Slot, Bin, Type.
+- Error: duplicate location.
+- Not in Figma yet: needs a new frame.
