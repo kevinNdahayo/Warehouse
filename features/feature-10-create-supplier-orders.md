@@ -1,0 +1,240 @@
+# Feature: Create Supplier Orders
+
+**Feature ID:** 10
+**Branch pattern:** `feature/10-create-supplier-orders`
+**Status:** Draft
+**Created:** 2026-09-28
+**Input:** Order from suppliers automatically when stock gets low (the min/max rule), change or cancel supplier orders, and email the orders.
+**Depends on:** [Feature 1 — Authorize Users](feature-01-authorize-users.md); [Feature 3 — Maintain Warehouses](feature-03-maintain-warehouses.md); [Feature 5 — Maintain Suppliers](feature-05-maintain-suppliers.md); [Feature 6 — Maintain Items](feature-06-maintain-items.md); [Feature 9 — Maintain Stock Records](feature-09-maintain-stock-records.md)
+
+---
+
+## User Stories
+
+### US-10.1: Reorder automatically when stock gets low
+
+**As the** system
+**I want to** check an item every time its stock changes, and order more from its supplier when available drops below min
+**So that** the warehouse does not run out of things stores want
+**Priority:** P1
+**Independent test:** An item with available 10, min 15, max 50, and 24 per case gets 2 cases added to its supplier's draft order
+**Acceptance Scenarios:** see ### US-10.1 under Gherkin AC
+
+### US-10.2: Create or change a supplier order
+
+**As an** office staff member
+**I want to** start a supplier order and add, change, or remove items (in cases) before it is sent
+**So that** I can order extra when I know something big is coming
+**Priority:** P1
+**Independent test:** Add 4 cases of a 24-per-case item to a draft order; "on order" for that item goes up by 96
+**Acceptance Scenarios:** see ### US-10.2 under Gherkin AC
+
+### US-10.3: Email supplier orders
+
+**As an** office staff member
+**I want** all draft orders emailed to their suppliers at the warehouse's order send time
+**So that** each supplier gets one order a day without us faxing it
+**Priority:** P1
+**Independent test:** At 4:00 PM, every draft order with at least one line is emailed and marked Sent
+**Acceptance Scenarios:** see ### US-10.3 under Gherkin AC
+
+### US-10.4: Cancel a supplier order
+
+**As an** office staff member
+**I want to** cancel a supplier order that should not be filled
+**So that** "on order" numbers stay correct
+**Priority:** P2
+**Independent test:** Cancel a Sent order; its status is Cancelled and "on order" goes down
+**Acceptance Scenarios:** see ### US-10.4 under Gherkin AC
+
+---
+
+## Functional Requirements
+
+- **FR-001:** A supplier order MUST have: a PO number made by the system (like `PO-000123`), warehouse, supplier, status, date created, and who created it (an employee or "System").
+- **FR-002:** The statuses are: **Draft** → **Sent** → **Received**. An order can also be **Send Failed** (email did not go through) or **Cancelled**.
+- **FR-003:** There is **only one Draft order per supplier per warehouse**. New lines for that supplier go onto that draft.
+- **FR-004:** Each line has an item, a number of **whole cases** (1 or more), and the case cost at the time it was added. Units = cases × units per case.
+- **FR-005:** An item can only be added if that supplier is the item's supplier and the item is stocked in that warehouse (Feature 9).
+- **FR-006:** Lines can only be changed while the order is Draft.
+- **FR-007:** "On order" for an item = the units on all Draft, Sent, and Send Failed orders for that warehouse.
+- **FR-008:** Every time an item's stock changes (received, shipped, adjusted, ordered by a store, or min/max changed), the system MUST check the reorder rule:
+  - If **available < min**, then units needed = **max − available**, and cases = units needed ÷ units per case, **rounded up**.
+  - Those cases are added to the supplier's Draft order (a new Draft is made if there isn't one).
+- **FR-009:** Because draft lines count as "on order", checking the same item again right away MUST NOT order it twice.
+- **FR-010:** At each warehouse's order send time (Feature 3), the system MUST email every Draft order that has at least one line, plus every Send Failed order, to the supplier's email.
+- **FR-011:** The email MUST include the supplier order form: company name and address, PO number and date, ship-to warehouse, supplier, and each line (supplier item #, SKU, description, cases, case cost, line cost) with the total. Replies go to the company email.
+- **FR-012:** If the email goes through, the order becomes Sent. If not, it becomes Send Failed and is tried again at the next send time. An order is never emailed twice.
+- **FR-013:** Draft, Sent, and Send Failed orders MAY be cancelled with a reason. Received orders cannot. Cancelling removes the order from "on order".
+- **FR-014:** Manager and Office Staff MAY manage supplier orders. Warehouse Staff MAY view supplier orders.
+
+---
+
+## Assumptions
+
+- **A-1:** Each item has one supplier (Feature 6).
+- **A-2:** Paying suppliers is not part of this system.
+
+---
+
+## Edge Cases
+
+| ID | Situation | Expected behavior | Related |
+|---|---|---|---|
+| EC-1 | Available exactly equal to min. | No reorder (must be **less than** min). | FR-008 |
+| EC-2 | Need fewer units than one case. | Order 1 case. | FR-008 |
+| EC-3 | Adding an item from a different supplier. | Validation error. | FR-005 |
+| EC-4 | 0 cases on a line. | Validation error. | FR-004 |
+| EC-5 | Changing lines on a Sent order. | Wrong status error. | FR-006 |
+| EC-6 | Draft order with no lines at send time. | Not emailed, stays Draft. | FR-010 |
+
+---
+
+## Success Criteria
+
+- **SC-1:** Every Gherkin scenario has at least one automated test before merge.
+- **SC-2:** "On order" always equals the units on open orders.
+- **SC-3:** Each supplier gets at most one new order email per warehouse per day.
+
+---
+
+## Key Entities
+
+- **Supplier Order** — An order to one supplier for one warehouse (also called a PO)
+- **Supplier Order Line** — One item and number of cases on a supplier order
+- **Supplier Order Form** — The printable/emailed copy of the order
+
+---
+
+## Gherkin AC
+
+### US-10.1 — Reorder automatically when stock gets low
+
+
+
+#### Scenario: Low item is added to the supplier's draft in whole cases
+
+- **Given** item "CH-1001" (24 per case, supplier "S100") in "WH1" has on hand 30, on order 0, committed 20, min 15, max 50
+- **When** its stock changes
+- **Then** the Draft order for "S100" and "WH1" gets 2 cases of "CH-1001"
+- **And** "on order" for "CH-1001" becomes 48
+
+
+
+#### Scenario: Item at min is not reordered
+
+- **Given** "CH-1001" in "WH1" has available 15 and min 15
+- **When** its stock changes
+- **Then** nothing is added to any supplier order
+
+
+
+#### Scenario: Checking again does not order twice
+
+- **Given** "CH-1001" was just reordered and has 48 units on the draft
+- **When** its stock is checked again with no other change
+- **Then** the draft still has 2 cases of "CH-1001"
+
+
+
+#### Scenario: Two low items from the same supplier share one draft
+
+- **Given** "CH-1001" and "CH-1002" both come from "S100" and both drop below min in "WH1"
+- **When** each item is checked
+- **Then** there is one Draft order for "S100" and "WH1" with both items on it
+
+
+
+### US-10.2 — Create or change a supplier order
+
+
+
+#### Scenario: Office staff adds cases to a draft order
+
+- **Given** "CH-1001" (24 per case, case cost 14.40) comes from "S100" and is stocked in "WH1"
+- **And** "WH1" has a Draft order for "S100"
+- **When** the employee adds 4 cases of "CH-1001"
+- **Then** the line shows 4 cases, 96 units, and line cost 57.60
+- **And** "on order" for "CH-1001" in "WH1" goes up by 96
+
+
+
+#### Scenario: Item from another supplier cannot be added
+
+- **Given** item "SH-2002" comes from supplier "S300"
+- **When** the employee adds "SH-2002" to an order for "S100"
+- **Then** the system gives a validation error
+
+
+
+#### Scenario: Sent order cannot be changed
+
+- **Given** order "PO-000118" is Sent
+- **When** the employee changes a line
+- **Then** the system gives a wrong status error
+
+
+
+### US-10.3 — Email supplier orders
+
+
+
+#### Scenario: Draft orders are emailed at the send time
+
+- **Given** "WH1" has order send time 4:00 PM
+- **And** Draft orders for "S100" and "S300" each have at least one line
+- **When** it is 4:00 PM
+- **Then** each order is emailed to its supplier with the supplier order form attached
+- **And** both orders become Sent
+
+
+
+#### Scenario: Empty draft is not emailed
+
+- **Given** the Draft order for "S200" in "WH1" has no lines
+- **When** the 4:00 PM send runs
+- **Then** no email is sent for it
+- **And** it stays Draft
+
+
+
+#### Scenario: Failed email is tried again the next day
+
+- **Given** the email for "PO-000140" does not go through
+- **When** the 4:00 PM send runs
+- **Then** "PO-000140" becomes Send Failed
+- **And** it is emailed again at the next send time
+
+
+
+### US-10.4 — Cancel a supplier order
+
+
+
+#### Scenario: Office staff cancels a sent order
+
+- **Given** Sent order "PO-000118" has 96 units of "CH-1001" for "WH1"
+- **When** the employee cancels it with reason "Supplier out of stock"
+- **Then** the order becomes Cancelled
+- **And** "on order" for "CH-1001" goes down by 96
+
+
+
+#### Scenario: Received order cannot be cancelled
+
+- **Given** order "PO-000110" is Received
+- **When** the employee tries to cancel it
+- **Then** the system gives a wrong status error
+
+
+
+---
+
+## Data Ownership
+
+| Data | Owner | This feature | Notes |
+|---|---|---|---|
+| Supplier Order, Supplier Order Line | This feature (Feature 10) | Owns | Supplier orders belong to one warehouse. Non-managers only see their own warehouse's orders. |
+| Supplier | [Feature 5 — Maintain Suppliers](feature-05-maintain-suppliers.md) | Reads | An order is for one saved supplier. |
+| Stock Record | [Feature 9 — Maintain Stock Records](feature-09-maintain-stock-records.md) | Reads | Min, max, and whether the item is stocked in the warehouse. |
+| Company | [Feature 2 — Maintain Company](feature-02-maintain-company.md) | Reads | Company name, address, and email on the supplier order form. |

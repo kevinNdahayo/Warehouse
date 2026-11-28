@@ -1,0 +1,193 @@
+# Feature: Enter Store Orders
+
+**Feature ID:** 12
+**Branch pattern:** `feature/12-enter-store-orders`
+**Status:** Draft
+**Created:** 2026-09-28
+**Input:** Type in stores' orders, change or cancel them, and release them to the warehouse floor.
+**Depends on:** [Feature 1 — Authorize Users](feature-01-authorize-users.md); [Feature 3 — Maintain Warehouses](feature-03-maintain-warehouses.md); [Feature 6 — Maintain Items](feature-06-maintain-items.md); [Feature 7 — Maintain Stores](feature-07-maintain-stores.md); [Feature 9 — Maintain Stock Records](feature-09-maintain-stock-records.md)
+
+---
+
+## User Stories
+
+### US-12.1: Type in a store order
+
+**As an** office staff member
+**I want to** start an order for a store and add items by SKU or UPC with a number of cases or units
+**So that** the store's paper order sheet is in the system with the right prices
+**Priority:** P1
+**Independent test:** Add 3 cases and 6 units of an item; the totals use the case price and the unit price
+**Acceptance Scenarios:** see ### US-12.1 under Gherkin AC
+
+### US-12.2: Change or cancel a store order
+
+**As an** office staff member
+**I want to** change lines before the order goes to the warehouse, and cancel an order any time before it ships
+**So that** I can fix typing mistakes and store changes
+**Priority:** P1
+**Independent test:** Change a line from 3 cases to 2; the total and "committed" both go down
+**Acceptance Scenarios:** see ### US-12.2 under Gherkin AC
+
+### US-12.3: Send an order to the warehouse
+
+**As an** office staff member
+**I want to** release a finished order to the warehouse floor
+**So that** it shows up on the pick list
+**Priority:** P1
+**Independent test:** Release an order; it is Released and appears on the warehouse's Pick screen
+**Acceptance Scenarios:** see ### US-12.3 under Gherkin AC
+
+---
+
+## Functional Requirements
+
+- **FR-001:** A store order MUST have: an order number made by the system (like `SO-000001`), the store, the store's warehouse, order date, and who typed it in. It MAY have the store's own sheet number and a requested delivery date (today or later).
+- **FR-002:** Order statuses go in this order: **Entered → Released → Picked → Shipped → Delivered**. An order can be **Cancelled** any time before Shipped. Delivered is set in Feature 15.
+- **FR-003:** Each line has an item, **Case** or **Each**, and a quantity (whole number, 1 or more). Units = quantity × units per case for Case, or just the quantity for Each.
+- **FR-004:** The line MUST save the price **at the time it is typed in**: case price for Case, unit price for Each. Line total = quantity × price. Order total = sum of line totals.
+- **FR-005:** The item MUST be stocked in the order's warehouse (Feature 9).
+- **FR-006:** Orders MUST be accepted even if we don't have enough stock. Shortages are handled when picking.
+- **FR-007:** Lines can only be changed while the order is Entered. Release needs at least one line.
+- **FR-008:** "Committed" for an item = units on Entered and Released orders + picked units on Picked orders. Any change to committed counts as a stock change (Feature 10 reorder check).
+- **FR-009:** Cancelling needs a reason and removes the order from committed.
+- **FR-010:** The customer order form (printable) MUST show the company, warehouse, order number, dates, store and delivery address, each line, and the total.
+- **FR-011:** Manager and Office Staff MAY type in, change, release, and cancel orders. Non-managers only see their own warehouse.
+
+---
+
+## Assumptions
+
+- **A-1:** Stores send paper order sheets. Stores do not log in.
+- **A-2:** Every store pays the same price. No invoices or payments.
+
+---
+
+## Edge Cases
+
+| ID | Situation | Expected behavior | Related |
+|---|---|---|---|
+| EC-1 | Item not stocked in the warehouse. | Validation error. | FR-005 |
+| EC-2 | Quantity 0 or less. | Validation error. | FR-003 |
+| EC-3 | Changing lines on a Released order. | Wrong status error. | FR-007 |
+| EC-4 | Cancelling a Shipped order. | Wrong status error. | FR-002 |
+
+---
+
+## Success Criteria
+
+- **SC-1:** Every Gherkin scenario has at least one automated test before merge.
+- **SC-2:** A 30-line order sheet can be typed in using only the keyboard.
+- **SC-3:** Line prices never change after they are typed in.
+
+---
+
+## Key Entities
+
+- **Customer Order** — One store's order. Moves Entered → Released → Picked → Shipped → Delivered.
+- **Customer Order Line** — An item, Case or Each, quantity, and saved price
+
+---
+
+## Gherkin AC
+
+### US-12.1 — Type in a store order
+
+
+
+#### Scenario: Office staff orders by case and by unit
+
+- **Given** "CH-1001" has case price 19.99, unit price 0.89, 24 per case, and is stocked in "WH1"
+- **And** store "C001" is served by "WH1"
+- **When** the employee starts an order for "C001" and adds 3 cases and 6 each of "CH-1001"
+- **Then** the order is Entered with a new order number
+- **And** the lines are 59.97 and 5.34, and the order total is 65.31
+- **And** committed for "CH-1001" goes up by 78 units
+
+
+
+#### Scenario: Order is taken even when stock is low
+
+- **Given** "CH-1001" in "WH1" has 10 on hand
+- **When** the employee adds 2 cases of "CH-1001" to an order
+- **Then** the line is added with no warning
+
+
+
+#### Scenario: Item not stocked in the warehouse cannot be added
+
+- **Given** item "AU-3003" is not stocked in "WH1"
+- **When** the employee adds "AU-3003" to an order for "C001"
+- **Then** the system gives a validation error
+
+
+
+### US-12.2 — Change or cancel a store order
+
+
+
+#### Scenario: Office staff lowers a line before release
+
+- **Given** Entered order "SO-000010" has 3 cases of "CH-1001"
+- **When** the employee changes it to 2 cases
+- **Then** the line total is 39.98
+- **And** committed for "CH-1001" goes down by 24
+
+
+
+#### Scenario: Price change does not change typed-in lines
+
+- **Given** Entered order "SO-000010" has 2 cases of "CH-1001" at 19.99
+- **When** the case price of "CH-1001" changes to 21.00
+- **Then** the line on "SO-000010" still shows 19.99
+
+
+
+#### Scenario: Office staff cancels a released order
+
+- **Given** Released order "SO-000011" commits 48 units of "CH-1001"
+- **When** the employee cancels it with reason "Store closed"
+- **Then** the order is Cancelled
+- **And** committed for "CH-1001" goes down by 48
+
+
+
+#### Scenario: Shipped order cannot be cancelled
+
+- **Given** order "SO-000005" is Shipped
+- **When** the employee tries to cancel it
+- **Then** the system gives a wrong status error
+
+
+
+### US-12.3 — Send an order to the warehouse
+
+
+
+#### Scenario: Office staff releases an order
+
+- **Given** Entered order "SO-000010" has at least one line
+- **When** the employee releases it
+- **Then** the order is Released
+- **And** it shows on the Pick screen for "WH1"
+
+
+
+#### Scenario: Empty order cannot be released
+
+- **Given** Entered order "SO-000012" has no lines
+- **When** the employee releases it
+- **Then** the system gives a validation error
+
+
+
+---
+
+## Data Ownership
+
+| Data | Owner | This feature | Notes |
+|---|---|---|---|
+| Customer Order, Customer Order Line | This feature (Feature 12) | Owns | Store orders belong to one warehouse. Non-managers only see their own warehouse. |
+| Customer (Store) | [Feature 7 — Maintain Stores](feature-07-maintain-stores.md) | Reads | The store the order is for. |
+| Item | [Feature 6 — Maintain Items](feature-06-maintain-items.md) | Reads | Case price and unit price saved on the line. |
+| Stock Record | [Feature 9 — Maintain Stock Records](feature-09-maintain-stock-records.md) | Reads | The item must be stocked in the order's warehouse. |
