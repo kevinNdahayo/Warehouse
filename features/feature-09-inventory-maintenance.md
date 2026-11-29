@@ -67,8 +67,8 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Min bigger than max. | Not saved; the screen says what to fix. | FR-003 |
-| EC-2 | Stocking an item in a location where it is already stocked. | Not saved; the screen says it is already used. | FR-002 |
+| EC-1 | Min bigger than max. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-003 |
+| EC-2 | Stocking an item in a location where it is already stocked. | Rejected as a duplicate (409 Conflict); nothing is saved. | FR-002 |
 
 ---
 

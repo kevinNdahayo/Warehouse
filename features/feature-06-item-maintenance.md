@@ -69,13 +69,13 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | UPC with a wrong check digit. | Not saved; the screen says what to fix. | FR-004 |
-| EC-2 | Units per case = 0. | Not saved; the screen says what to fix. | FR-001 |
-| EC-3 | Supplier that does not exist. | Not saved; the screen says what to fix. | FR-006 |
-| EC-4 | Find with a UPC that is not in the system. | Shown as not found. | FR-010 |
-| EC-5 | Search that matches more than 50 items. | Shown on more than one page. | FR-010 |
-| EC-6 | Item saved with fewer than two UPCs. | Not saved; the screen says what to fix. | FR-001 |
-| EC-7 | Item saved with no supplier item, or with no primary supplier item. | Not saved; the screen says what to fix. | FR-001, FR-006 |
+| EC-1 | UPC with a wrong check digit. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-004 |
+| EC-2 | Units per case = 0. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-001 |
+| EC-3 | Supplier that does not exist. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-006 |
+| EC-4 | Find with a UPC that is not in the system. | Returns 404 Not Found. | FR-010 |
+| EC-5 | Search that matches more than 50 items. | Results are paginated, 50 per page. | FR-010 |
+| EC-6 | Item saved with fewer than two UPCs. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-001 |
+| EC-7 | Item saved with no supplier item, or with no primary supplier item. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-001, FR-006 |
 
 ---
 

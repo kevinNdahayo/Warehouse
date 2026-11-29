@@ -54,10 +54,10 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Required field left blank. | Not saved; the screen says what to fix. | FR-002 |
-| EC-2 | Invalid email or phone. | Not saved; the screen says what to fix. | FR-005 |
-| EC-3 | Trying to add or delete a company. | Not offered; there is no add or delete button. | FR-006 |
-| EC-4 | A non-manager tries to edit the company. | Not allowed for this role. | FR-004 |
+| EC-1 | Required field left blank. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-002 |
+| EC-2 | Invalid email or phone. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-005 |
+| EC-3 | Trying to add or delete a company. | Not supported; there is no create or delete action. | FR-006 |
+| EC-4 | A non-manager tries to edit the company. | Access denied (403 Forbidden). | FR-004 |
 
 ---
 

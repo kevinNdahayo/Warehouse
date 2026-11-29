@@ -83,10 +83,10 @@
 |---|---|---|---|
 | EC-1 | Available exactly equal to min. | No reorder (must be **less than** min). | FR-008 |
 | EC-2 | Need fewer units than one case. | Order 1 case. | FR-008 |
-| EC-3 | Adding an item that has no supplier item for this supplier. | Not saved; the screen says what to fix. | FR-005 |
-| EC-4 | 0 cases on a line. | Not saved; the screen says what to fix. | FR-004 |
-| EC-5 | Changing lines on a Sent order. | Not allowed at the order's current status. | FR-006 |
-| EC-6 | Draft order with no lines at send time. | Not emailed, stays Draft. | FR-010 |
+| EC-3 | Adding an item that has no supplier item for this supplier. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-005 |
+| EC-4 | 0 cases on a line. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-004 |
+| EC-5 | Changing lines on a Sent order. | Rejected as an invalid status transition (409 Conflict). | FR-006 |
+| EC-6 | Draft order with no lines at send time. | Send is blocked by validation; the order stays in Draft. | FR-010 |
 
 ---
 

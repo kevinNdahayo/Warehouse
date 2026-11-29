@@ -67,10 +67,10 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Item not stocked in the warehouse. | Not saved; the screen says what to fix. | FR-005 |
-| EC-2 | Quantity 0 or less. | Not saved; the screen says what to fix. | FR-003 |
-| EC-3 | Changing lines on a Released order. | Not allowed at the order's current status. | FR-007 |
-| EC-4 | Cancelling a Shipped order. | Not allowed at the order's current status. | FR-002 |
+| EC-1 | Item not stocked in the warehouse. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-005 |
+| EC-2 | Quantity 0 or less. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-003 |
+| EC-3 | Changing lines on a Released order. | Rejected as an invalid status transition (409 Conflict). | FR-007 |
+| EC-4 | Cancelling a Shipped order. | Rejected as an invalid status transition (409 Conflict). | FR-002 |
 
 ---
 

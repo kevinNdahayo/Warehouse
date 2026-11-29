@@ -65,11 +65,11 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Delivered more than shipped. | Not saved; the screen says what to fix. | FR-003 |
-| EC-2 | Short line with no reason. | Not saved; the screen says what to fix. | FR-004 |
-| EC-3 | Blank "signed by". | Not saved; the screen says what to fix. | FR-005 |
-| EC-4 | Driver opening another driver's order. | Shown as not found. | FR-009 |
-| EC-5 | Confirming an order that is already Delivered. | Not allowed at the order's current status. | FR-006 |
+| EC-1 | Delivered more than shipped. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-003 |
+| EC-2 | Short line with no reason. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-004 |
+| EC-3 | Blank "signed by". | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-005 |
+| EC-4 | Driver opening another driver's order. | Returns 404 Not Found. | FR-009 |
+| EC-5 | Confirming an order that is already Delivered. | Rejected as an invalid status transition (409 Conflict). | FR-006 |
 
 ---
 
