@@ -43,7 +43,7 @@
 
 ## Assumptions
 
-- **A-1:** Removing a store is not in this version.
+- **A-1:** Stores are never deleted, because past orders and deliveries point to them.
 
 ---
 

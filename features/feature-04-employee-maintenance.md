@@ -60,7 +60,7 @@
 
 - **A-1:** One employee = one log-in.
 - **A-2:** No payroll or time clock.
-- **A-3:** Removing an employee is not in this version.
+- **A-3:** Employees are never deleted, because past orders and stock history point to them. To stop someone from logging in, mark them inactive.
 
 ---
 
@@ -68,10 +68,9 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Driver without a license number. | Not saved; the screen says what to fix. | FR-003 |
-| EC-2 | Office staff, warehouse staff, or driver without a home warehouse. | Not saved; the screen says what to fix. | FR-002 |
-| EC-3 | Username already used with different capital letters. | Not saved; the screen says it is already used. | FR-006 |
-| EC-4 | Manager changes their own role. | Not allowed for this role. | FR-009 |
+| EC-1 | Office staff, warehouse staff, or driver without a home warehouse. | Not saved; the screen says what to fix. | FR-002 |
+| EC-2 | Username already used with different capital letters. | Not saved; the screen says it is already used. | FR-006 |
+| EC-3 | Manager changes their own role. | Not allowed for this role. | FR-009 |
 
 ---
 
