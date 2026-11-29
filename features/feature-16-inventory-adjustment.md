@@ -48,7 +48,7 @@
   - **committed** — units promised to stores but not shipped yet (Feature 12)
   - **available = on hand + on order − committed**
   - **below min** — yes if available < min
-- **FR-002:** Any change to on hand, on order, or committed MUST trigger the reorder check in Feature 10.
+- **FR-002:** Any change to on hand, on order, or committed MUST make the system check right away whether the item needs to be reordered (Feature 10 FR-008).
 - **FR-003:** On hand only changes through a history entry. Nobody types over the on hand number directly.
 - **FR-004:** An adjustment is made for one location. It MUST have a quantity (not 0, plus or minus), a reason (Count Fix, Damaged, Lost, Found, Other), and a note if the reason is Other.
 - **FR-005:** An adjustment MUST NOT make the quantity at that location go below 0.

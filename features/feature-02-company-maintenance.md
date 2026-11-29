@@ -33,7 +33,7 @@
 
 ## Functional Requirements
 
-- **FR-001:** The system MUST have exactly **one** company record. It is created at bootstrap along with the first manager (Feature 1 FR-011).
+- **FR-001:** The system MUST have exactly **one** company. It is set up when the system is first installed, at the same time as the first manager account (Feature 1 FR-009).
 - **FR-002:** Company MUST have: name, street address, city, state, postal code, phone, and email. All of these are required.
 - **FR-003:** Company MAY also have a fax number and a logo reference.
 - **FR-004:** Managers MUST be able to edit every company field. Other roles MUST only be able to see the company name (for headers).
@@ -64,7 +64,7 @@
 ## Success Criteria
 
 - **SC-1:** Every Gherkin scenario has at least one automated test before merge.
-- **SC-2:** The company profile is there right after bootstrap.
+- **SC-2:** The company profile is there as soon as the system is first installed.
 - **SC-3:** A saved change shows up on the next supplier order or bill of lading that gets generated.
 
 ---
@@ -81,7 +81,7 @@
 
 | Field | Type | Rules |
 |---|---|---|
-| `id` | INTEGER PK | Auto-increment; exactly one row, created at bootstrap; cannot be deleted |
+| `id` | INTEGER PK | Auto-increment; exactly one row, created when the system is first installed; cannot be deleted |
 | `name` | STRING | Required |
 | `street` | STRING | Required |
 | `city` | STRING | Required |
@@ -102,7 +102,7 @@
 
 #### Scenario: Manager views the company profile
 
-- **Given** the system has been bootstrapped with company "Eagle Wholesale"
+- **Given** the system was set up with company "Eagle Wholesale"
 - **When** a manager opens Company Profile
 - **Then** the company name, address, phone, and email are shown
 
