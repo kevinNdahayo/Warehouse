@@ -44,15 +44,14 @@
 
 - **FR-001:** An employee MUST have: employee number (unique), first name, last name, phone, role, username (unique), and a starting password.
 - **FR-002:** Home warehouse MUST be filled in for Office Staff, Warehouse Staff, and Drivers. It is optional for Managers.
-- **FR-003:** Drivers MUST have a driver's license number. Other roles do not need one.
-- **FR-004:** Email is optional. If it is filled in, it must look like a real email address.
-- **FR-005:** Passwords MUST be at least 8 characters.
-- **FR-006:** A used employee number or username MUST NOT be saved; the screen says it is already used. Usernames are compared without caring about capital letters ("ARuiz" = "aruiz").
-- **FR-007:** Missing or bad data MUST NOT be saved; the screen says what to fix.
-- **FR-008:** The employee number MUST NOT change after it is saved.
-- **FR-009:** A manager MUST NOT be able to remove their own Manager role (so there is always a manager).
-- **FR-010:** The starting menu comes from the role (Feature 1). Changing the role changes the menu at the next log in.
-- **FR-011:** Only managers MAY see or change employees. Office staff MAY see the list of drivers for their warehouse (to pick a driver for a route).
+- **FR-003:** Email is optional. If it is filled in, it must look like a real email address.
+- **FR-004:** Passwords MUST be at least 8 characters.
+- **FR-005:** A used employee number or username MUST NOT be saved; the screen says it is already used. Usernames are compared without caring about capital letters ("ARuiz" = "aruiz").
+- **FR-006:** Missing or bad data MUST NOT be saved; the screen says what to fix.
+- **FR-007:** The employee number MUST NOT change after it is saved.
+- **FR-008:** A manager MUST NOT be able to remove their own Manager role (so there is always a manager).
+- **FR-009:** The starting menu comes from the role (Feature 1). Changing the role changes the menu at the next log in.
+- **FR-010:** Only managers MAY see or change employees. Office staff MAY see the list of drivers for their warehouse (to pick a driver for a route).
 
 ---
 
@@ -69,8 +68,8 @@
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
 | EC-1 | Office staff, warehouse staff, or driver without a home warehouse. | Not saved; the screen says what to fix. | FR-002 |
-| EC-2 | Username already used with different capital letters. | Not saved; the screen says it is already used. | FR-006 |
-| EC-3 | Manager changes their own role. | Not allowed for this role. | FR-009 |
+| EC-2 | Username already used with different capital letters. | Not saved; the screen says it is already used. | FR-005 |
+| EC-3 | Manager changes their own role. | Not allowed for this role. | FR-008 |
 
 ---
 
@@ -104,7 +103,6 @@
 | `password` | STRING(255) | Required; at least 8 characters before hashing; never shown |
 | `role` | STRING(20) | Required, default `manager`; one of `manager`, `office_staff`, `warehouse_staff`, `driver` |
 | `homeWarehouseId` | INTEGER FK | References `warehouses.id`; required for `office_staff`, `warehouse_staff`, `driver` |
-| `driverLicenseNumber` | STRING | Required when `role` is `driver` |
 | `isActive` | BOOLEAN | Required, default true |
 
 ---
@@ -121,15 +119,6 @@
 - **When** the manager adds employee "E105" Ana Ruiz, role "Warehouse Staff", home warehouse "WH1", username "aruiz", password "Start#2026"
 - **Then** the employee is saved
 - **And** "aruiz" can log in and sees the Warehouse Floor menu
-
-
-
-#### Scenario: Driver is not saved without a license number
-
-- **Given** the manager is adding an employee with role "Driver"
-- **When** the manager leaves the license number blank and saves
-- **Then** the system does not save it and shows what to fix
-- **And** no employee is saved
 
 
 
