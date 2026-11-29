@@ -15,7 +15,7 @@
 
 **As a** manager
 **I want to** add a warehouse with its number, name, and address
-**So that** stock, stores, and orders can be tracked per warehouse\
+**So that** stock, customers, and orders can be tracked per warehouse\
 **Priority:** P1\
 **Independent test:** Add warehouse "WH2" with good data; it shows up in the warehouse list\
 **Acceptance Scenarios:** see ### US-3.1 under Gherkin AC
@@ -92,7 +92,7 @@
 
 ## Key Entities
 
-- **Warehouse** — A building that holds stock. Its stores, routes, stock, and orders belong to it.
+- **Warehouse** — A building that holds stock. Its customers, routes, stock, and orders belong to it.
 - **Warehouse Settings** — Order send time, min days of stock, max days of stock
 - **Location** — A storage place in a warehouse, identified by aisle, slot, and bin
 

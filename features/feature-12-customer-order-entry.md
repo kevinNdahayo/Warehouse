@@ -1,30 +1,30 @@
-# Feature: Store Order Entry
+# Feature: Customer Order Entry
 
 **Feature ID:** 12\
-**Branch pattern:** `feature/12-store-order-entry`\
+**Branch pattern:** `feature/12-customer-order-entry`\
 **Status:** Draft\
 **Created:** 2026-09-28\
-**Input:** Enter, change, cancel, and release store orders.\
-**Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md); [Feature 6 — Item Maintenance](feature-06-item-maintenance.md); [Feature 7 — Store Maintenance](feature-07-store-maintenance.md); [Feature 9 — Inventory Maintenance](feature-09-inventory-maintenance.md)
+**Input:** Enter, change, cancel, and release customer orders.\
+**Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md); [Feature 6 — Item Maintenance](feature-06-item-maintenance.md); [Feature 7 — Customer Maintenance](feature-07-customer-maintenance.md); [Feature 9 — Inventory Maintenance](feature-09-inventory-maintenance.md)
 
 ---
 
 ## User Stories
 
-### US-12.1: Type in a store order
+### US-12.1: Type in a customer order
 
 **As an** office staff member
-**I want to** start an order for a store and add items by SKU or UPC with a number of cases or units
-**So that** the store's paper order sheet is in the system with the right prices\
+**I want to** start an order for a customer and add items by SKU or UPC with a number of cases or units
+**So that** the customer's paper order sheet is in the system with the right prices\
 **Priority:** P1\
 **Independent test:** Add 3 cases and 6 units of an item; the totals use the case price and the unit price\
 **Acceptance Scenarios:** see ### US-12.1 under Gherkin AC
 
-### US-12.2: Change or cancel a store order
+### US-12.2: Change or cancel a customer order
 
 **As an** office staff member
 **I want to** change lines before the order goes to the warehouse, and cancel an order any time before it ships
-**So that** I can fix typing mistakes and store changes\
+**So that** I can fix typing mistakes and customer changes\
 **Priority:** P1\
 **Independent test:** Change a line from 3 cases to 2; the total and "committed" both go down\
 **Acceptance Scenarios:** see ### US-12.2 under Gherkin AC
@@ -42,7 +42,7 @@
 
 ## Functional Requirements
 
-- **FR-001:** A store order MUST have: an order number made by the system (like `SO-000001`), the store, the store's warehouse, order date, and who typed it in. It MAY have the store's own sheet number and a requested delivery date (today or later).
+- **FR-001:** A customer order MUST have: an order number made by the system (like `SO-000001`), the customer, the customer's warehouse, order date, and who typed it in. It MAY have the customer's own sheet number and a requested delivery date (today or later).
 - **FR-002:** Order statuses go in this order: **Entered → Released → Picked → Shipped → Delivered**. An order can be **Cancelled** any time before Shipped. Delivered is set in Feature 15.
 - **FR-003:** Each line has an item, **Case** or **Each**, and a quantity (whole number, 1 or more). Units = quantity × units per case for Case, or just the quantity for Each.
 - **FR-004:** The line MUST save the price **at the time it is typed in**: case price for Case, unit price for Each. Line total = quantity × price. Order total = sum of line totals.
@@ -51,15 +51,15 @@
 - **FR-007:** Lines can only be changed while the order is Entered. Release needs at least one line.
 - **FR-008:** "Committed" for an item = units on Entered and Released orders + picked units on Picked orders. Any change to committed counts as a stock change (Feature 10 reorder check).
 - **FR-009:** Cancelling needs a reason and removes the order from committed.
-- **FR-010:** The customer order form (printable) MUST show the company, warehouse, order number, dates, store and delivery address, each line, and the total.
+- **FR-010:** The customer order form (printable) MUST show the company, warehouse, order number, dates, customer and delivery address, each line, and the total.
 - **FR-011:** Manager and Office Staff MAY type in, change, release, and cancel orders. Non-managers only see their own warehouse.
 
 ---
 
 ## Assumptions
 
-- **A-1:** Stores send paper order sheets. Stores do not log in.
-- **A-2:** Every store pays the same price. No invoices or payments.
+- **A-1:** Customers send paper order sheets. Customers do not log in.
+- **A-2:** Every customer pays the same price. No invoices or payments.
 
 ---
 
@@ -84,7 +84,7 @@
 
 ## Key Entities
 
-- **Customer Order** — One store's order. Moves Entered → Released → Picked → Shipped → Delivered.
+- **Customer Order** — One customer's order. Moves Entered → Released → Picked → Shipped → Delivered.
 - **Customer Order Line** — An item, Case or Each, quantity, and saved price
 
 ---
@@ -101,7 +101,7 @@
 | `warehouseId` | INTEGER FK | Required, references `warehouses.id` |
 | `orderDate` | DATE | Required |
 | `enteredBy` | INTEGER FK | Required, references `users.id` |
-| `storeSheetNumber` | STRING | Optional |
+| `customerSheetNumber` | STRING | Optional |
 | `requestedDeliveryDate` | DATE | Optional; today or later |
 | `status` | STRING(20) | Required, default `Entered`; one of `Entered`, `Released`, `Picked`, `Shipped`, `Delivered`, `Cancelled` |
 | `cancelReason` | STRING | Required when `status` is `Cancelled` |
@@ -121,14 +121,14 @@
 
 ## Gherkin AC
 
-### US-12.1 — Type in a store order
+### US-12.1 — Type in a customer order
 
 
 
 #### Scenario: Office staff orders by case and by unit
 
 - **Given** "CH-1001" has case price 19.99, unit price 0.89, 24 per case, and is stocked in "WH1"
-- **And** store "C001" is served by "WH1"
+- **And** customer "C001" is served by "WH1"
 - **When** the employee starts an order for "C001" and adds 3 cases and 6 each of "CH-1001"
 - **Then** the order is Entered with a new order number
 - **And** the lines are 59.97 and 5.34, and the order total is 65.31
@@ -152,7 +152,7 @@
 
 
 
-### US-12.2 — Change or cancel a store order
+### US-12.2 — Change or cancel a customer order
 
 
 
@@ -176,7 +176,7 @@
 #### Scenario: Office staff cancels a released order
 
 - **Given** Released order "SO-000011" commits 48 units of "CH-1001"
-- **When** the employee cancels it with reason "Store closed"
+- **When** the employee cancels it with reason "Customer closed"
 - **Then** the order is Cancelled
 - **And** committed for "CH-1001" goes down by 48
 
@@ -217,8 +217,8 @@
 
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
-| Customer Order, Customer Order Line | This feature (Feature 12) | Owns | Store orders belong to one warehouse. Non-managers only see their own warehouse. |
-| Customer (Store) | [Feature 7 — Store Maintenance](feature-07-store-maintenance.md) | Reads | The store the order is for. |
+| Customer Order, Customer Order Line | This feature (Feature 12) | Owns | Customer orders belong to one warehouse. Non-managers only see their own warehouse. |
+| Customer | [Feature 7 — Customer Maintenance](feature-07-customer-maintenance.md) | Reads | The customer the order is for. |
 | Item | [Feature 6 — Item Maintenance](feature-06-item-maintenance.md) | Reads | Case price and unit price saved on the line. |
 | Inventory Record | [Feature 9 — Inventory Maintenance](feature-09-inventory-maintenance.md) | Reads | The item must be stocked in the order's warehouse. |
 
@@ -230,18 +230,18 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-12.1 | Store Orders | Desktop | See store orders and their status. | [E1 Orders](../docs/ui/images/31-Orders.png) | US-12.1, US-12.2, US-12.3 |
-| SCR-12.2 | Store Order Entry | Desktop | Type in the order sheet with the keyboard and release it. | [E2 Create order](../docs/ui/images/32-Create-order.png)<br>[E3 Allocation review](../docs/ui/images/33-Allocation-review.png) | US-12.1, US-12.2, US-12.3 |
-| SCR-12.3 | Cancel Store Order | Desktop | Cancel an order with a reason before it ships. | [E4 Order SO-10582](../docs/ui/images/34-Order-so-10582.png)<br>[T2 Cancel store order](../docs/ui/images/35-Cancel-store-order.png) | US-12.2 |
-| SCR-12.4 | Customer Order Form | Printout | The printable copy of a store order. | [T4 Store order form](../docs/ui/images/36-Store-order-form.png) | US-12.1 |
+| SCR-12.1 | Customer Orders | Desktop | See customer orders and their status. | [E1 Orders](../docs/ui/images/31-Orders.png) | US-12.1, US-12.2, US-12.3 |
+| SCR-12.2 | Customer Order Entry | Desktop | Type in the order sheet with the keyboard and release it. | [E2 Create order](../docs/ui/images/32-Create-order.png)<br>[E3 Allocation review](../docs/ui/images/33-Allocation-review.png) | US-12.1, US-12.2, US-12.3 |
+| SCR-12.3 | Cancel Customer Order | Desktop | Cancel an order with a reason before it ships. | [E4 Order SO-10582](../docs/ui/images/34-Order-so-10582.png)<br>[T2 Cancel customer order](../docs/ui/images/35-Cancel-store-order.png) | US-12.2 |
+| SCR-12.4 | Customer Order Form | Printout | The printable copy of a customer order. | [T4 Customer order form](../docs/ui/images/36-Store-order-form.png) | US-12.1 |
 
-### SCR-12.1 — Store Orders
+### SCR-12.1 — Customer Orders
 
 #### Orders Screen
 
 ![Orders Screen](../docs/ui/images/31-Orders.png)
 
-### SCR-12.2 — Store Order Entry
+### SCR-12.2 — Customer Order Entry
 
 #### Create order Screen
 
@@ -251,18 +251,18 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ![Allocation review Screen](../docs/ui/images/33-Allocation-review.png)
 
-### SCR-12.3 — Cancel Store Order
+### SCR-12.3 — Cancel Customer Order
 
 #### Order SO-10582 Screen
 
 ![Order SO-10582 Screen](../docs/ui/images/34-Order-so-10582.png)
 
-#### Cancel store order Screen
+#### Cancel customer order Screen
 
-![Cancel store order Screen](../docs/ui/images/35-Cancel-store-order.png)
+![Cancel customer order Screen](../docs/ui/images/35-Cancel-store-order.png)
 
 ### SCR-12.4 — Customer Order Form
 
-#### Store order form Screen
+#### Customer order form Screen
 
-![Store order form Screen](../docs/ui/images/36-Store-order-form.png)
+![Customer order form Screen](../docs/ui/images/36-Store-order-form.png)

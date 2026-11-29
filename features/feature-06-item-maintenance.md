@@ -15,7 +15,7 @@
 
 **As an** office staff member
 **I want to** add an item with its Stock Keeping Unit (SKU), Universal Product Codes (UPCs), description, prices, case size, and suppliers
-**So that** we can stock it, order it from the supplier, and sell it to stores\
+**So that** we can stock it, order it from the supplier, and sell it to customers\
 **Priority:** P1\
 **Independent test:** Add an item with good data; looking up its UPC finds it\
 **Acceptance Scenarios:** see ### US-6.1 under Gherkin AC
@@ -50,7 +50,7 @@
 - **FR-006:** A **supplier item** links the item to a saved supplier (Feature 5) and saves that supplier's **item number** and **case cost**. An item MAY have several supplier items, but only one per supplier. Exactly one supplier item is **primary**; automatic reorder uses it (Feature 10).
 - **FR-007:** The SKU MUST NOT change after it is saved. UPCs can be added or changed (for example, new packaging), as long as the item keeps at least two.
 - **FR-008:** Prices are kept with an **effective date**. Changing a price adds a new price and keeps the old ones. Orders typed in **after** the change use the new price; old order lines keep their price (Feature 12).
-- **FR-009:** Units per case MUST NOT be changed while the item is on an open supplier order or an unshipped store order. If someone tries, the system MUST refuse and say the item is on an open order.
+- **FR-009:** Units per case MUST NOT be changed while the item is on an open supplier order or an unshipped customer order. If someone tries, the system MUST refuse and say the item is on an open order.
 - **FR-010:** Find MUST work by exact SKU or any of the item's UPCs (scanned or typed) and by part of the description. The item list shows 50 items per page.
 - **FR-011:** Manager and Office Staff MAY add and edit items. Warehouse Staff MAY find and view items.
 

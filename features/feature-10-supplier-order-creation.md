@@ -15,7 +15,7 @@
 
 **As the** system
 **I want to** check an item every time its stock changes, and order more from its supplier when available drops below min
-**So that** the warehouse does not run out of things stores want\
+**So that** the warehouse does not run out of things customers want\
 **Priority:** P1\
 **Independent test:** An item with 10 available, min 15, max 50, and 24 per case drops below min; 2 cases are added to its supplier's draft order\
 **Acceptance Scenarios:** see ### US-10.1 under Gherkin AC
@@ -58,7 +58,7 @@
 - **FR-005:** An item can only be added if it has a supplier item for that supplier and the item is stocked in that warehouse (Feature 9).
 - **FR-006:** Lines can only be changed while the order is Draft.
 - **FR-007:** "On order" for an item = the units on all Draft, Sent, and Send Failed orders for that warehouse.
-- **FR-008:** Every time an item's stock changes (received, shipped, adjusted, ordered by a store, or min/max changed), the system MUST check the reorder rule:
+- **FR-008:** Every time an item's stock changes (received, shipped, adjusted, ordered by a customer, or min/max changed), the system MUST check the reorder rule:
   - If **available < min**, then units needed = **max − available**, and cases = units needed ÷ units per case, **rounded up**.
   - Those cases are added to the Draft order of the item's **primary supplier** (a new Draft is made if there isn't one).
 - **FR-009:** Because draft lines count as "on order", checking the same item again right away MUST NOT order it twice.

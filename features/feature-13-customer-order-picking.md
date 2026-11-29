@@ -1,11 +1,11 @@
-# Feature: Store Order Picking
+# Feature: Customer Order Picking
 
 **Feature ID:** 13\
-**Branch pattern:** `feature/13-store-order-picking`\
+**Branch pattern:** `feature/13-customer-order-picking`\
 **Status:** Draft\
 **Created:** 2026-09-28\
-**Input:** Pick released store orders and record what was picked.\
-**Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 12 — Store Order Entry](feature-12-store-order-entry.md)
+**Input:** Pick released customer orders and record what was picked.\
+**Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 12 — Customer Order Entry](feature-12-customer-order-entry.md)
 
 ---
 
@@ -56,7 +56,7 @@
 
 ## Key Entities
 
-- **Customer Order** — One store's order. Moves Entered → Released → Picked → Shipped → Delivered.
+- **Customer Order** — One customer's order. Moves Entered → Released → Picked → Shipped → Delivered.
 - **Customer Order Line** — An item, Case or Each, quantity, and saved price
 
 ---
@@ -126,7 +126,7 @@
 
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
-| Customer Order, Customer Order Line | [Feature 12 — Store Order Entry](feature-12-store-order-entry.md) | Updates | Saves picked quantities and sets status Picked (or Cancelled with reason "Nothing picked"). |
+| Customer Order, Customer Order Line | [Feature 12 — Customer Order Entry](feature-12-customer-order-entry.md) | Updates | Saves picked quantities and sets status Picked (or Cancelled with reason "Nothing picked"). |
 | Inventory Record | [Feature 9 — Inventory Maintenance](feature-09-inventory-maintenance.md) | Reads | Locations that hold each item. |
 
 ---

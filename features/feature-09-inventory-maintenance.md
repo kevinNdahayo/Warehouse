@@ -32,7 +32,7 @@
 ### US-9.3: Get suggested min and max
 
 **As a** manager
-**I want** the system to suggest min and max from how many units stores ordered in the last 60 days
+**I want** the system to suggest min and max from how many units customers ordered in the last 60 days
 **So that** I can keep reorder levels right without doing the math for 10,000 items\
 **Priority:** P2\
 **Independent test:** 900 units ordered in 60 days with settings 14/60 days suggests min 210 and max 900\
@@ -47,7 +47,7 @@
 - **FR-003:** Min and max MUST be whole numbers where 0 ≤ min ≤ max and max is at least 1.
 - **FR-004:** Stocking an item MUST save the starting quantity (0 or more) as the first history entry.
 - **FR-005:** Any change to min or max MUST make the system check right away whether the item needs to be reordered (Feature 10 FR-008).
-- **FR-006:** **Demand** = units ordered by stores for that item and warehouse in the last 60 days. Orders cancelled by office staff do not count. Orders cancelled because "Nothing picked" DO count (that was real demand we could not fill).
+- **FR-006:** **Demand** = units ordered by customers for that item and warehouse in the last 60 days. Orders cancelled by office staff do not count. Orders cancelled because "Nothing picked" DO count (that was real demand we could not fill).
 - **FR-007:** **Per day** = demand ÷ 60. **Suggested min** = per day × min days of stock (Feature 3), rounded up. **Suggested max** = per day × max days of stock, rounded up (and always at least suggested min + 1).
 - **FR-008:** Items with no demand show "No recent demand" and no suggestion.
 - **FR-009:** The manager MAY accept one suggestion or a checked group. Accepting works like changing min/max by hand.
@@ -168,7 +168,7 @@ Min/max suggestions are calculated when the screen opens and are not stored.
 #### Scenario: Suggestion comes from recent demand
 
 - **Given** "WH1" has min days 14 and max days 60
-- **And** stores ordered 900 units of "CH-1001" in "WH1" in the last 60 days
+- **And** customers ordered 900 units of "CH-1001" in "WH1" in the last 60 days
 - **When** the manager opens Min/Max Suggestions
 - **Then** "CH-1001" shows 15.00 per day, suggested min 210, and suggested max 900
 
@@ -192,7 +192,7 @@ Min/max suggestions are calculated when the screen opens and are not stored.
 
 #### Scenario: Item with no demand has no suggestion
 
-- **Given** "AU-3003" has no store orders in the last 60 days
+- **Given** "AU-3003" has no customer orders in the last 60 days
 - **When** the manager opens Min/Max Suggestions
 - **Then** "AU-3003" shows "No recent demand"
 
@@ -207,7 +207,7 @@ Min/max suggestions are calculated when the screen opens and are not stored.
 | Inventory Record | This feature (Feature 9) | Owns | Inventory belongs to one warehouse through its location. Non-managers only see their own warehouse. Quantities change after stocking only in Feature 16. |
 | Item (min, max) | [Feature 6 — Item Maintenance](feature-06-item-maintenance.md) | Updates (via owner) | Min and max are stored on the item. |
 | Location | [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md) | Reads | The location an item is stocked in. |
-| Customer Order | [Feature 12 — Store Order Entry](feature-12-store-order-entry.md) | Reads | Demand for suggestions comes from store orders. |
+| Customer Order | [Feature 12 — Customer Order Entry](feature-12-customer-order-entry.md) | Reads | Demand for suggestions comes from customer orders. |
 
 ---
 

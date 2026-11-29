@@ -4,8 +4,8 @@
 **Branch pattern:** `feature/08-route-maintenance`\
 **Status:** Draft\
 **Created:** 2026-09-28\
-**Input:** Set up delivery routes: the stores in driving order and the usual driver.\
-**Depends on:** [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md); [Feature 4 — Employee Maintenance](feature-04-employee-maintenance.md); [Feature 7 — Store Maintenance](feature-07-store-maintenance.md)
+**Input:** Set up delivery routes: the customers in driving order and the usual driver.\
+**Depends on:** [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md); [Feature 4 — Employee Maintenance](feature-04-employee-maintenance.md); [Feature 7 — Customer Maintenance](feature-07-customer-maintenance.md)
 
 ---
 
@@ -20,13 +20,13 @@
 **Independent test:** Add route "N1" with good data; it shows up in the route list\
 **Acceptance Scenarios:** see ### US-8.1 under Gherkin AC
 
-### US-8.2: Set the stores on a route
+### US-8.2: Set the customers on a route
 
 **As an** office staff member
-**I want to** add, remove, and reorder the stores on a route
+**I want to** add, remove, and reorder the customers on a route
 **So that** the driver visits them in driving order\
 **Priority:** P1\
-**Independent test:** Add three stores, move the third to first; the stops show in the new order\
+**Independent test:** Add three customers, move the third to first; the stops show in the new order\
 **Acceptance Scenarios:** see ### US-8.2 under Gherkin AC
 
 ### US-8.3: Edit a route
@@ -44,8 +44,8 @@
 
 - **FR-001:** A route MUST have: a route code (unique within its warehouse, up to 10 letters/numbers), a name, and a warehouse.
 - **FR-002:** A route MAY have a usual driver (a Driver from the same warehouse) and delivery days (any of Monday–Sunday).
-- **FR-003:** A route has a list of **stops**. Each stop is a store from the same warehouse, numbered 1, 2, 3, … with no gaps.
-- **FR-004:** A store can be on **only one** route. Adding a store that is already on another route MUST give an error naming that route.
+- **FR-003:** A route has a list of **stops**. Each stop is a customer from the same warehouse, numbered 1, 2, 3, … with no gaps.
+- **FR-004:** A customer can be on **only one** route. Adding a customer that is already on another route MUST give an error naming that route.
 - **FR-005:** Removing or moving a stop MUST renumber the other stops so there are no gaps.
 - **FR-006:** A used route code in the same warehouse MUST NOT be saved; the screen says it is already used. Missing or bad data MUST NOT be saved; the screen says what to fix.
 - **FR-007:** Manager and Office Staff MAY set up routes.
@@ -64,8 +64,8 @@
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
 | EC-1 | Usual driver from another warehouse, or not a Driver. | Not saved; the screen says what to fix. | FR-002 |
-| EC-2 | Store from another warehouse as a stop. | Not saved; the screen says what to fix. | FR-003 |
-| EC-3 | Store already on another route. | Not saved; the screen names that route. | FR-004 |
+| EC-2 | Customer from another warehouse as a stop. | Not saved; the screen says what to fix. | FR-003 |
+| EC-3 | Customer already on another route. | Not saved; the screen names that route. | FR-004 |
 
 ---
 
@@ -79,7 +79,7 @@
 ## Key Entities
 
 - **Route** — A delivery loop from one warehouse with a usual driver and delivery days
-- **Route Stop** — A store's place in the route order
+- **Route Stop** — A customer's place in the route order
 
 ---
 
@@ -146,7 +146,7 @@
 
 
 
-### US-8.2 — Set the stores on a route
+### US-8.2 — Set the customers on a route
 
 
 
@@ -158,9 +158,9 @@
 
 
 
-#### Scenario: Store already on another route cannot be added
+#### Scenario: Customer already on another route cannot be added
 
-- **Given** store "C010" is on route "S1"
+- **Given** customer "C010" is on route "S1"
 - **When** the employee adds "C010" to route "N1"
 - **Then** the system gives an error naming route "S1"
 
@@ -194,7 +194,7 @@
 |---|---|---|---|
 | Route, Route Stop | This feature (Feature 8) | Owns | Routes belong to one warehouse. |
 | Employee (Driver) | [Feature 4 — Employee Maintenance](feature-04-employee-maintenance.md) | Reads | The usual driver must be a Driver from the same warehouse (FR-002). |
-| Customer (Store) | [Feature 7 — Store Maintenance](feature-07-store-maintenance.md) | Reads | Each stop is a store from the same warehouse (FR-003). |
+| Customer | [Feature 7 — Customer Maintenance](feature-07-customer-maintenance.md) | Reads | Each stop is a customer from the same warehouse (FR-003). |
 
 ---
 

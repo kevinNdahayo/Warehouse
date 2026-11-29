@@ -45,7 +45,7 @@
 - **FR-001:** For each record the system MUST show:
   - **on hand** — units on the shelves, in total and for each location
   - **on order** — units on open supplier orders (Feature 10)
-  - **committed** — units promised to stores but not shipped yet (Feature 12)
+  - **committed** — units promised to customers but not shipped yet (Feature 12)
   - **available = on hand + on order − committed**
   - **below min** — yes if available < min
 - **FR-002:** Any change to on hand, on order, or committed MUST make the system check right away whether the item needs to be reordered (Feature 10 FR-008).

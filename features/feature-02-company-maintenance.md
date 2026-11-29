@@ -40,7 +40,7 @@
 - **FR-005:** The system MUST check that the email looks like an email, and that the phone has 10 digits (ignore things like dashes and parentheses).
 - **FR-006:** The system MUST NOT let anyone add a second company or delete the company.
 - **FR-007:** The company email MUST be used as the reply-to address on emailed supplier orders ([Feature 10 — Supplier Order Creation](feature-10-supplier-order-creation.md)).
-- **FR-008:** The company name and address MUST show up on supplier orders ([Feature 10 — Supplier Order Creation](feature-10-supplier-order-creation.md)) and bills of lading ([Feature 14 — Store Order Shipping](feature-14-store-order-shipping.md)).
+- **FR-008:** The company name and address MUST show up on supplier orders ([Feature 10 — Supplier Order Creation](feature-10-supplier-order-creation.md)) and bills of lading ([Feature 14 — Customer Order Shipping](feature-14-customer-order-shipping.md)).
 
 ---
 
