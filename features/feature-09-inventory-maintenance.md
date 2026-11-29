@@ -13,29 +13,29 @@
 
 ### US-9.1: Stock an item in a warehouse
 
-**As a** manager
-**I want to** stock an item in a warehouse location with its starting quantity, and set the item's min and max
-**So that** the system tracks it there and reorders it when it gets low
-**Priority:** P1
-**Independent test:** Stock "CH-1001" in location "A1-03-B" of "WH1" with 40 on hand, min 15, max 50; it shows 40 on hand
+**As a** manager\
+**I want to** stock an item in a warehouse location with its starting quantity, and set the item's min and max\
+**So that** the system tracks it there and reorders it when it gets low\
+**Priority:** P1\
+**Independent test:** Stock "CH-1001" in location "A1-03-B" of "WH1" with 40 on hand, min 15, max 50; it shows 40 on hand\
 **Acceptance Scenarios:** see ### US-9.1 under Gherkin AC
 
 ### US-9.2: Change min and max inventory
 
-**As a** manager
-**I want to** change an item's min and max
-**So that** reorder levels match how fast it sells
-**Priority:** P1
-**Independent test:** Change min and max; the new values are shown and the reorder check runs
+**As a** manager\
+**I want to** change an item's min and max\
+**So that** reorder levels match how fast it sells\
+**Priority:** P1\
+**Independent test:** Change min and max; the new values are shown and the reorder check runs\
 **Acceptance Scenarios:** see ### US-9.2 under Gherkin AC
 
 ### US-9.3: Get suggested min and max
 
-**As a** manager
-**I want** the system to suggest min and max from how many units stores ordered in the last 60 days
-**So that** I can keep reorder levels right without doing the math for 10,000 items
-**Priority:** P2
-**Independent test:** 900 units ordered in 60 days with settings 14/60 days suggests min 210 and max 900
+**As a** manager\
+**I want** the system to suggest min and max from how many units stores ordered in the last 60 days\
+**So that** I can keep reorder levels right without doing the math for 10,000 items\
+**Priority:** P2\
+**Independent test:** 900 units ordered in 60 days with settings 14/60 days suggests min 210 and max 900\
 **Acceptance Scenarios:** see ### US-9.3 under Gherkin AC
 
 ---

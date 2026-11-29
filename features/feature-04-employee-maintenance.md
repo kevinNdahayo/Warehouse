@@ -13,29 +13,29 @@
 
 ### US-4.1: Add an employee
 
-**As a** manager
-**I want to** add an employee with a role, home warehouse, and log-in
-**So that** they can use the system for their job
-**Priority:** P1
-**Independent test:** Add an employee with good data; that employee can log in
+**As a** manager\
+**I want to** add an employee with a role, home warehouse, and log-in\
+**So that** they can use the system for their job\
+**Priority:** P1\
+**Independent test:** Add an employee with good data; that employee can log in\
 **Acceptance Scenarios:** see ### US-4.1 under Gherkin AC
 
 ### US-4.2: Edit an employee
 
-**As a** manager
-**I want to** change an employee's details, role, or home warehouse, or reset their password
-**So that** their access matches their current job
-**Priority:** P1
-**Independent test:** Change a role from Warehouse Staff to Office Staff; the next log in opens the Office menu
+**As a** manager\
+**I want to** change an employee's details, role, or home warehouse, or reset their password\
+**So that** their access matches their current job\
+**Priority:** P1\
+**Independent test:** Change a role from Warehouse Staff to Office Staff; the next log in opens the Office menu\
 **Acceptance Scenarios:** see ### US-4.2 under Gherkin AC
 
 ### US-4.3: Find an employee
 
-**As a** manager
-**I want to** list employees and filter by role or warehouse
-**So that** I can quickly find someone, like all the drivers at one warehouse
-**Priority:** P2
-**Independent test:** Filter by role "Driver" and warehouse "WH1"; only those drivers are listed
+**As a** manager\
+**I want to** list employees and filter by role or warehouse\
+**So that** I can quickly find someone, like all the drivers at one warehouse\
+**Priority:** P2\
+**Independent test:** Filter by role "Driver" and warehouse "WH1"; only those drivers are listed\
 **Acceptance Scenarios:** see ### US-4.3 under Gherkin AC
 
 ---

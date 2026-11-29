@@ -13,11 +13,11 @@
 
 ### US-13.1: Pick an order
 
-**As a** warehouse staff member
-**I want to** take the next order from the pick list, walk the aisles, and enter how much of each line I actually picked
-**So that** the order ships with what we really have, and anything short is cancelled
-**Priority:** P1
-**Independent test:** Pick 2 of 3 cases on one line; the order is Picked and the line shows 1 case short
+**As a** warehouse staff member\
+**I want to** take the next order from the pick list, walk the aisles, and enter how much of each line I actually picked\
+**So that** the order ships with what we really have, and anything short is cancelled\
+**Priority:** P1\
+**Independent test:** Pick 2 of 3 cases on one line; the order is Picked and the line shows 1 case short\
 **Acceptance Scenarios:** see ### US-13.1 under Gherkin AC
 
 ---

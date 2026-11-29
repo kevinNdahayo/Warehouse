@@ -13,29 +13,29 @@
 
 ### US-16.1: Update stock / inventory
 
-**As a** warehouse staff member
-**I want to** add or take away units at a location with a reason (damaged, lost, found, count fix, other)
-**So that** the system matches what is really on the shelf
-**Priority:** P1
-**Independent test:** Take away 3 as Damaged; on hand goes down by 3 and the history shows it
+**As a** warehouse staff member\
+**I want to** add or take away units at a location with a reason (damaged, lost, found, count fix, other)\
+**So that** the system matches what is really on the shelf\
+**Priority:** P1\
+**Independent test:** Take away 3 as Damaged; on hand goes down by 3 and the history shows it\
 **Acceptance Scenarios:** see ### US-16.1 under Gherkin AC
 
 ### US-16.2: Count an item
 
-**As a** warehouse staff member
-**I want to** type in how many I counted in a location and let the system work out the difference
-**So that** I don't have to do the math myself
-**Priority:** P2
-**Independent test:** System says 40, I count 37; the system posts a -3 "count fix" adjustment
+**As a** warehouse staff member\
+**I want to** type in how many I counted in a location and let the system work out the difference\
+**So that** I don't have to do the math myself\
+**Priority:** P2\
+**Independent test:** System says 40, I count 37; the system posts a -3 "count fix" adjustment\
 **Acceptance Scenarios:** see ### US-16.2 under Gherkin AC
 
 ### US-16.3: See stock and its history
 
-**As an** employee
-**I want to** see on hand (in total and by location), on order, available, min, and max, and every change that happened
-**So that** I can answer "how many do we have, and what happened to them?"
-**Priority:** P1
-**Independent test:** After two adjustments, the history shows both with the running total
+**As an** employee\
+**I want to** see on hand (in total and by location), on order, available, min, and max, and every change that happened\
+**So that** I can answer "how many do we have, and what happened to them?"\
+**Priority:** P1\
+**Independent test:** After two adjustments, the history shows both with the running total\
 **Acceptance Scenarios:** see ### US-16.3 under Gherkin AC
 
 ---
