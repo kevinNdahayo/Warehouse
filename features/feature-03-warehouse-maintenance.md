@@ -56,10 +56,10 @@
   - **Order send time** — the time each day that supplier orders are emailed (default 4:00 PM)
   - **Min days of stock** — at least 1 (default 14)
   - **Max days of stock** — must be more than min days (default 60)
-- **FR-003:** A warehouse number that is already used MUST give a duplicate error.
-- **FR-004:** Missing or bad data MUST give a validation error, and nothing is saved.
+- **FR-003:** A warehouse number that is already used MUST NOT be saved; the screen says it is already used.
+- **FR-004:** Missing or bad data MUST NOT be saved; the screen says what to fix.
 - **FR-005:** The warehouse number MUST NOT change after it is saved. Everything else can be edited.
-- **FR-006:** A warehouse MUST have storage **locations**. Each location has an **aisle**, a **slot**, a **bin**, and a **type**. Aisle + slot + bin MUST be unique within the warehouse, and a used combination MUST give a duplicate error.
+- **FR-006:** A warehouse MUST have storage **locations**. Each location has an **aisle**, a **slot**, a **bin**, and a **type**. Aisle + slot + bin MUST be unique within the warehouse, and a used combination MUST NOT be saved; the screen says it is already used.
 - **FR-007:** Only managers MAY add or edit warehouses and their locations. Other employees can only see the name and number of their home warehouse and its locations.
 
 ---
@@ -76,17 +76,17 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Duplicate warehouse number. | Duplicate error. | FR-003 |
-| EC-2 | Max days of stock not more than min days. | Validation error. | FR-002, FR-004 |
-| EC-3 | Order send time is not a real time. | Validation error. | FR-002, FR-004 |
-| EC-4 | Trying to change the warehouse number. | Validation error. | FR-005 |
-| EC-5 | Location with the same aisle, slot, and bin in the same warehouse. | Duplicate error. | FR-006 |
+| EC-1 | Duplicate warehouse number. | Not saved; the screen says it is already used. | FR-003 |
+| EC-2 | Max days of stock not more than min days. | Not saved; the screen says what to fix. | FR-002, FR-004 |
+| EC-3 | Order send time is not a real time. | Not saved; the screen says what to fix. | FR-002, FR-004 |
+| EC-4 | Trying to change the warehouse number. | Not saved; the screen says what to fix. | FR-005 |
+| EC-5 | Location with the same aisle, slot, and bin in the same warehouse. | Not saved; the screen says it is already used. | FR-006 |
 
 ---
 
 ## Success Criteria
 
-- **SC-1:** Every Gherkin scenario has at least one automated test before merge.
+- **SC-1:** Every scenario under Gherkin AC passes.
 - **SC-2:** A new warehouse gets the default settings when none are typed in.
 
 ---
@@ -126,7 +126,7 @@
 | `aisle` | STRING | Required |
 | `slot` | STRING | Required |
 | `bin` | STRING | Required; `warehouseId` + `aisle` + `slot` + `bin` is unique |
-| `type` | STRING(20) | Required; kind of location (for example `Shelf`) |
+| `type` | STRING(20) | Required |
 
 ---
 
@@ -149,7 +149,7 @@
 
 - **Given** a manager is adding a warehouse
 - **When** the manager leaves the name blank and saves
-- **Then** the system gives a validation error
+- **Then** the system does not save it and shows what to fix
 - **And** no warehouse is saved
 
 
@@ -167,7 +167,7 @@
 
 - **Given** warehouse "WH1" exists
 - **When** the manager adds another warehouse with number "WH1"
-- **Then** the system gives a duplicate error
+- **Then** the system does not save it and says it is already used
 
 
 
@@ -187,7 +187,7 @@
 
 - **Given** warehouse "WH1" exists
 - **When** the manager tries to change its number to "WH9"
-- **Then** the system gives a validation error
+- **Then** the system does not save it and shows what to fix
 - **And** the number stays "WH1"
 
 
@@ -221,7 +221,7 @@
 
 - **Given** location "A1-03-B" exists in "WH1"
 - **When** the manager adds another location "A1-03-B" in "WH1"
-- **Then** the system gives a duplicate error
+- **Then** the system does not save it and says it is already used
 
 
 
@@ -247,35 +247,17 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-3.1 — Warehouses
 
-**Device:** Desktop. **Purpose:** List warehouses sorted by number.
-
-- Table columns: Number, Name, City, Phone.
-- Buttons: Add warehouse, Edit.
-
 #### Warehouses Screen
 
 ![Warehouses Screen](../docs/ui/images/58-Warehouses.png)
 
 ### SCR-3.2 — Add or Edit Warehouse
 
-**Device:** Desktop. **Purpose:** Enter or change a warehouse and its settings.
-
-- Fields: Number (locked after save), Name, Street, City, State, Zip, Phone.
-- Settings: Order send time (default 4:00 PM), Min days of stock (14), Max days of stock (60).
-- Errors: "Max days must be more than min days", duplicate number.
-- Buttons: Save, Cancel.
-
 #### Warehouse WH-02 Screen
 
 ![Warehouse WH-02 Screen](../docs/ui/images/59-Warehouse-wh-02.png)
 
 ### SCR-3.3 — Warehouse Locations
-
-**Device:** Desktop. **Purpose:** Add and list the storage locations of a warehouse.
-
-- Table columns: Aisle, Slot, Bin, Type.
-- Fields to add: Aisle, Slot, Bin, Type.
-- Error: duplicate location.
 
 #### Locations Screen
 

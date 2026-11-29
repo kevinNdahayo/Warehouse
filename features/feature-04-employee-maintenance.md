@@ -47,8 +47,8 @@
 - **FR-003:** Drivers MUST have a driver's license number. Other roles do not need one.
 - **FR-004:** Email is optional. If it is filled in, it must look like a real email address.
 - **FR-005:** Passwords MUST be at least 8 characters.
-- **FR-006:** A used employee number or username MUST give a duplicate error. Usernames are compared without caring about capital letters ("ARuiz" = "aruiz").
-- **FR-007:** Missing or bad data MUST give a validation error, and nothing is saved.
+- **FR-006:** A used employee number or username MUST NOT be saved; the screen says it is already used. Usernames are compared without caring about capital letters ("ARuiz" = "aruiz").
+- **FR-007:** Missing or bad data MUST NOT be saved; the screen says what to fix.
 - **FR-008:** The employee number MUST NOT change after it is saved.
 - **FR-009:** A manager MUST NOT be able to remove their own Manager role (so there is always a manager).
 - **FR-010:** The starting menu comes from the role (Feature 1). Changing the role changes the menu at the next log in.
@@ -68,16 +68,16 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Driver without a license number. | Validation error. | FR-003 |
-| EC-2 | Office staff, warehouse staff, or driver without a home warehouse. | Validation error. | FR-002 |
-| EC-3 | Username already used with different capital letters. | Duplicate error. | FR-006 |
-| EC-4 | Manager changes their own role. | Not allowed error. | FR-009 |
+| EC-1 | Driver without a license number. | Not saved; the screen says what to fix. | FR-003 |
+| EC-2 | Office staff, warehouse staff, or driver without a home warehouse. | Not saved; the screen says what to fix. | FR-002 |
+| EC-3 | Username already used with different capital letters. | Not saved; the screen says it is already used. | FR-006 |
+| EC-4 | Manager changes their own role. | Not allowed for this role. | FR-009 |
 
 ---
 
 ## Success Criteria
 
-- **SC-1:** Every Gherkin scenario has at least one automated test before merge.
+- **SC-1:** Every scenario under Gherkin AC passes.
 - **SC-2:** A new employee can log in right away with the starting password.
 - **SC-3:** Passwords are never shown on any screen.
 
@@ -101,11 +101,11 @@
 | `lName` | STRING | Required |
 | `phone` | STRING | Required |
 | `email` | STRING | Required, unique; valid email format |
-| `username` | STRING(100) | Required, unique; stored lowercase (case-insensitive match) |
-| `password` | STRING(255) | Required; at least 8 characters before hashing; bcrypt hash only; never shown |
+| `username` | STRING(100) | Required, unique; stored lowercase |
+| `password` | STRING(255) | Required; at least 8 characters before hashing; never shown |
 | `role` | STRING(20) | Required, default `manager`; one of `manager`, `office_staff`, `warehouse_staff`, `driver` |
-| `homeWarehouseId` | INTEGER FK | References `warehouses.id`; required for `office_staff`, `warehouse_staff`, `driver`; optional for `manager` |
-| `driverLicenseNumber` | STRING | Required when `role` is `driver`; otherwise optional |
+| `homeWarehouseId` | INTEGER FK | References `warehouses.id`; required for `office_staff`, `warehouse_staff`, `driver` |
+| `driverLicenseNumber` | STRING | Required when `role` is `driver` |
 | `isActive` | BOOLEAN | Required, default true |
 
 ---
@@ -129,7 +129,7 @@
 
 - **Given** the manager is adding an employee with role "Driver"
 - **When** the manager leaves the license number blank and saves
-- **Then** the system gives a validation error
+- **Then** the system does not save it and shows what to fix
 - **And** no employee is saved
 
 
@@ -138,7 +138,7 @@
 
 - **Given** the manager is adding an employee with role "Office Staff"
 - **When** the manager leaves the home warehouse blank and saves
-- **Then** the system gives a validation error
+- **Then** the system does not save it and shows what to fix
 
 
 
@@ -146,7 +146,7 @@
 
 - **Given** an employee with username "aruiz" exists
 - **When** the manager adds another employee with username "ARuiz"
-- **Then** the system gives a duplicate error
+- **Then** the system does not save it and says it is already used
 
 
 
@@ -175,7 +175,7 @@
 
 - **Given** manager "boss1" is logged in
 - **When** "boss1" changes their own role to "Office Staff"
-- **Then** the system gives a not allowed error
+- **Then** the system says they are not allowed
 - **And** "boss1" is still a manager
 
 
@@ -213,24 +213,11 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-4.1 — Employees
 
-**Device:** Desktop. **Purpose:** Find employees, filtered by role and warehouse.
-
-- Filters: Role, Warehouse.
-- Table columns: Employee #, Name, Role, Home warehouse, Username.
-- Buttons: Add employee, Edit.
-
 #### Employees Screen
 
 ![Employees Screen](../docs/ui/images/54-Employees.png)
 
 ### SCR-4.2 — Add or Edit Employee
-
-**Device:** Desktop. **Purpose:** Enter or change an employee and their log-in.
-
-- Fields: Employee # (locked), First name, Last name, Phone, Email, Role, Home warehouse (required except Manager), Driver license # (Drivers), Username, Starting password (8+).
-- Password is never shown.
-- Errors: missing license, missing home warehouse, duplicate username, cannot remove own Manager role.
-- Buttons: Save, Reset password, Cancel.
 
 #### Employee EMP-1014 Screen
 

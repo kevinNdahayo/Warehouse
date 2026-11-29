@@ -43,7 +43,7 @@
 ## Functional Requirements
 
 - **FR-001:** There MUST be one inventory record per item per location, with the **quantity** at that location. An item's **on hand** in a warehouse = the total of its inventory records in that warehouse's locations. **Min** and **max** are stored on the item (Feature 6). All are counted in single units.
-- **FR-002:** Stocking the same item twice in one location MUST give a duplicate error. The same item MAY be stocked in more than one location.
+- **FR-002:** Stocking the same item twice in one location MUST NOT be saved; the screen says it is already used. The same item MAY be stocked in more than one location.
 - **FR-003:** Min and max MUST be whole numbers where 0 ≤ min ≤ max and max is at least 1.
 - **FR-004:** Stocking an item MUST save the starting quantity (0 or more) as the first history entry.
 - **FR-005:** Any change to min or max MUST make the system check right away whether the item needs to be reordered (Feature 10 FR-008).
@@ -67,14 +67,14 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Min bigger than max. | Validation error. | FR-003 |
-| EC-2 | Stocking an item in a location where it is already stocked. | Duplicate error. | FR-002 |
+| EC-1 | Min bigger than max. | Not saved; the screen says what to fix. | FR-003 |
+| EC-2 | Stocking an item in a location where it is already stocked. | Not saved; the screen says it is already used. | FR-002 |
 
 ---
 
 ## Success Criteria
 
-- **SC-1:** Every Gherkin scenario has at least one automated test before merge.
+- **SC-1:** Every scenario under Gherkin AC passes.
 
 ---
 
@@ -96,7 +96,7 @@ Min/max suggestions are calculated when the screen opens and are not stored.
 | `id` | INTEGER PK | Auto-increment |
 | `locationId` | INTEGER FK | Required, references `locations.id` |
 | `itemId` | INTEGER FK | Required, references `items.id`; `locationId` + `itemId` is unique |
-| `quantity` | INTEGER | Required, 0 or more; set from the starting quantity, then changed only through Feature 16 history entries |
+| `quantity` | INTEGER | Required, 0 or more |
 
 ### `items` table
 
@@ -118,7 +118,7 @@ Min/max suggestions are calculated when the screen opens and are not stored.
 
 - **Given** "CH-1001" is not stocked in "WH1"
 - **When** the manager stocks it in location "A1-03-B" with starting quantity 40, min 15, and max 50
-- **Then** the record is saved with 40 on hand
+- **Then** the item is saved with 40 on hand
 - **And** the history shows one Starting entry of 40
 
 
@@ -127,7 +127,7 @@ Min/max suggestions are calculated when the screen opens and are not stored.
 
 - **Given** "CH-1001" is not stocked in "WH1"
 - **When** the manager stocks it with min 60 and max 50
-- **Then** the system gives a validation error
+- **Then** the system does not save it and shows what to fix
 
 
 
@@ -135,7 +135,7 @@ Min/max suggestions are calculated when the screen opens and are not stored.
 
 - **Given** "CH-1001" is already stocked in location "A1-03-B" of "WH1"
 - **When** the manager stocks "CH-1001" in location "A1-03-B" again
-- **Then** the system gives a duplicate error
+- **Then** the system does not save it and says it is already used
 
 
 
@@ -156,7 +156,7 @@ Min/max suggestions are calculated when the screen opens and are not stored.
 
 - **Given** "CH-1001" in "WH1" has min 15 and max 50
 - **When** the manager sets min 20 and max 80
-- **Then** the record shows min 20 and max 80
+- **Then** the item shows min 20 and max 80
 - **And** the reorder check runs for "CH-1001"
 
 
@@ -223,34 +223,17 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-9.1 — Stock an Item
 
-**Device:** Desktop. **Purpose:** Stock an item in a location with its starting quantity and min/max.
-
-- Fields: Item, Location (aisle, slot, bin), Starting quantity, Min, Max.
-- Errors: min bigger than max, already stocked in that location.
-- Buttons: Save, Cancel.
-
 #### Stock an item Screen
 
 ![Stock an item Screen](../docs/ui/images/19-Stock-an-item.png)
 
 ### SCR-9.2 — Change Min/Max
 
-**Device:** Desktop. **Purpose:** Change an item's min and max.
-
-- Fields: Min, Max.
-- Buttons: Save, Cancel.
-
 #### Replenishment rule EWH-001 Screen
 
 ![Replenishment rule EWH-001 Screen](../docs/ui/images/22-Replenishment-rule-ewh-001.png)
 
 ### SCR-9.3 — Min/Max Suggestions
-
-**Device:** Desktop. **Purpose:** Review suggested min and max and accept them.
-
-- Table columns: Item, Per day, Current min/max, Suggested min/max.
-- "No recent demand" for items with no demand.
-- Buttons: Accept, Accept checked.
 
 #### Replenishment EWH-001 Screen
 

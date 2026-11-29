@@ -65,17 +65,17 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Delivered more than shipped. | Validation error. | FR-003 |
-| EC-2 | Short line with no reason. | Validation error. | FR-004 |
-| EC-3 | Blank "signed by". | Validation error. | FR-005 |
-| EC-4 | Driver opening another driver's order. | Not found error. | FR-009 |
-| EC-5 | Confirming an order that is already Delivered. | Wrong status error. | FR-006 |
+| EC-1 | Delivered more than shipped. | Not saved; the screen says what to fix. | FR-003 |
+| EC-2 | Short line with no reason. | Not saved; the screen says what to fix. | FR-004 |
+| EC-3 | Blank "signed by". | Not saved; the screen says what to fix. | FR-005 |
+| EC-4 | Driver opening another driver's order. | Shown as not found. | FR-009 |
+| EC-5 | Confirming an order that is already Delivered. | Not allowed at the order's current status. | FR-006 |
 
 ---
 
 ## Success Criteria
 
-- **SC-1:** Every Gherkin scenario has at least one automated test before merge.
+- **SC-1:** Every scenario under Gherkin AC passes.
 - **SC-2:** A driver can confirm a delivery with no problems in three taps or fewer.
 - **SC-3:** The My Route screen works on a phone.
 
@@ -94,10 +94,10 @@
 | Field | Type | Rules |
 |---|---|---|
 | `id` | INTEGER PK | Auto-increment |
-| `customerOrderId` | INTEGER FK | Required, unique (confirmed once), references `customer_orders.id` |
-| `isLoaded` | BOOLEAN | Required, default false; set when the driver loads the order |
+| `customerOrderId` | INTEGER FK | Required, unique, references `customer_orders.id` |
+| `isLoaded` | BOOLEAN | Required, default false |
 | `signedBy` | STRING | Required to confirm |
-| `confirmedAt` | DATE | Required to confirm; saved by the system with the time |
+| `confirmedAt` | DATE | Required to confirm |
 | `confirmedBy` | INTEGER FK | Required to confirm, references `users.id` |
 
 ### `customer_order_lines` table
@@ -105,7 +105,7 @@
 | Field | Type | Rules |
 |---|---|---|
 | `id` | INTEGER PK | Existing line from Feature 12 |
-| `deliveredQuantity` | INTEGER | Required to confirm; 0 up to the shipped quantity; starts at the shipped quantity |
+| `deliveredQuantity` | INTEGER | Required to confirm; 0 up to the shipped quantity |
 | `shortReason` | STRING(10) | Required when delivered is less than shipped; one of `Damaged`, `Refused`, `Missing`, `Other` |
 | `shortNote` | STRING | Required when `shortReason` is `Other` |
 
@@ -115,8 +115,8 @@
 |---|---|---|
 | `id` | INTEGER PK | Auto-increment |
 | `routeId` | INTEGER FK | Required, references `routes.id` |
-| `driverId` | INTEGER FK | Required, references `users.id`; a driver from the route's warehouse; defaults to the route's usual driver |
-| `date` | DATE | Required; `routeId` + `date` is unique; office staff may move a day to another driver |
+| `driverId` | INTEGER FK | Required, references `users.id`; defaults to the route's usual driver |
+| `date` | DATE | Required; `routeId` + `date` is unique |
 
 ---
 
@@ -175,7 +175,7 @@
 
 - **Given** "SO-000020" shipped 6 each of "CH-1002"
 - **When** "D7" enters 4 delivered with no reason
-- **Then** the system gives a validation error
+- **Then** the system does not save it and shows what to fix
 
 
 
@@ -183,7 +183,7 @@
 
 - **Given** "SO-000026" is Shipped to driver "D7"
 - **When** "D7" confirms with "signed by" left blank
-- **Then** the system gives a validation error
+- **Then** the system does not save it and shows what to fix
 - **And** "SO-000026" stays Shipped
 
 
@@ -192,7 +192,7 @@
 
 - **Given** "SO-000027" belongs to driver "D8"
 - **When** driver "D7" tries to confirm it
-- **Then** the system gives a not found error
+- **Then** the system shows it as not found
 
 
 
@@ -220,33 +220,17 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-15.1 — My Route
 
-**Device:** Phone. **Purpose:** Show the driver's orders for the day in stop order.
-
-- Day picker (default today).
-- For each stop: Order #, BOL #, Store, Address, Delivery instructions, Packages.
-
 #### My route Screen
 
 ![My route Screen](../docs/ui/images/45-My-route.png)
 
 ### SCR-15.2 — Load Truck
 
-**Device:** Phone. **Purpose:** Check off each order as it is loaded.
-
-- Load toggle per order.
-- Warning on "Ready to leave" listing orders not loaded.
-
 #### Shipment SHP-20931 Screen
 
 ![Shipment SHP-20931 Screen](../docs/ui/images/43-Shipment-shp-20931.png)
 
 ### SCR-15.3 — Confirm Delivery
-
-**Device:** Phone. **Purpose:** Enter what the store got and who signed.
-
-- Lines: Delivered quantity (starts at shipped), Reason if short (Damaged, Refused, Missing, Other + note).
-- Field: Signed by (required).
-- Buttons: Confirm.
 
 #### Confirm delivery Screen
 

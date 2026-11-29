@@ -43,14 +43,14 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Picked more than ordered. | Validation error. | FR-003 |
-| EC-2 | A second worker starts a pick that is already in progress. | Wrong status error naming the first worker. | FR-002 |
+| EC-1 | Picked more than ordered. | Not saved; the screen says what to fix. | FR-003 |
+| EC-2 | A second worker starts a pick that is already in progress. | Not allowed; the screen names the worker already picking it. | FR-002 |
 
 ---
 
 ## Success Criteria
 
-- **SC-1:** Every Gherkin scenario has at least one automated test before merge.
+- **SC-1:** Every scenario under Gherkin AC passes.
 
 ---
 
@@ -67,8 +67,8 @@
 
 | Field | Type | Rules |
 |---|---|---|
-| `id` | INTEGER PK | Existing order from Feature 12; must be `Released` |
-| `pickedBy` | INTEGER FK | References `users.id`; set when a pick starts; blocks a second worker |
+| `id` | INTEGER PK | Existing order from Feature 12 |
+| `pickedBy` | INTEGER FK | References `users.id` |
 | `status` | STRING(20) | Set to `Picked`, or `Cancelled` with reason "Nothing picked" |
 
 ### `customer_order_lines` table
@@ -76,7 +76,7 @@
 | Field | Type | Rules |
 |---|---|---|
 | `id` | INTEGER PK | Existing line from Feature 12 |
-| `pickLocationId` | INTEGER FK | References `locations.id`; the location shown and picked from |
+| `pickLocationId` | INTEGER FK | References `locations.id` |
 | `pickedQuantity` | INTEGER | Required for every line when finishing; 0 up to `quantity` |
 
 ---
@@ -108,7 +108,7 @@
 
 - **Given** "aruiz" has started picking "SO-000020"
 - **When** "jlee" tries to start picking "SO-000020"
-- **Then** the system gives a wrong status error naming "aruiz"
+- **Then** the system does not allow it and says "aruiz" is already picking it
 
 
 
@@ -142,21 +142,11 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-13.1 — Pick List
 
-**Device:** Desktop. **Purpose:** Choose the next Released order to pick.
-
-- Released orders for the warehouse, oldest requested date first.
-- Shows "being picked by" for orders in progress.
-
 #### Fulfillment Screen
 
 ![Fulfillment Screen](../docs/ui/images/37-Fulfillment.png)
 
 ### SCR-13.2 — Pick Order
-
-**Device:** Desktop. **Purpose:** Walk the aisles in location order and record what was picked.
-
-- Lines sorted by location (aisle, slot, bin): Location, SKU, Description, Ordered, Picked (0..ordered), Short.
-- Buttons: Finish.
 
 #### Picking scanner Screen
 

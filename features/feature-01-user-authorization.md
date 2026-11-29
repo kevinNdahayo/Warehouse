@@ -76,20 +76,20 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Empty username or password. | `ValidationError`. | FR-001 |
-| EC-2 | Unknown username, wrong password, or inactive employee. | `NotAuthenticatedError` with the same generic message. | FR-002, FR-003, FR-010 |
-| EC-3 | Log out with no session. | `NotAuthenticatedError`. | FR-005 |
-| EC-4 | Role is not allowed by the access matrix. | `NotAuthorizedError`. | FR-006 |
-| EC-5 | Non-manager asking for another warehouse’s record. | `NotFoundError`. | FR-008 |
-| EC-6 | Employee gets deactivated while they are still logged in. | The next protected action returns `NotAuthenticatedError`. | FR-010 |
+| EC-1 | Empty username or password. | Not signed in; the screen asks for both. | FR-001 |
+| EC-2 | Unknown username, wrong password, or inactive employee. | Not signed in; the screen shows "Invalid username or password". | FR-002, FR-003, FR-010 |
+| EC-3 | Log out when nobody is signed in. | Nothing happens; the Sign in screen is shown. | FR-005 |
+| EC-4 | Opening a screen the role is not allowed to use. | Not allowed for this role. | FR-006 |
+| EC-5 | Non-manager opening a record from another warehouse. | Shown as not found. | FR-008 |
+| EC-6 | Employee is deactivated while signed in. | Their next action sends them back to Sign in. | FR-010 |
 
 ---
 
 ## Success Criteria
 
-- **SC-1:** Every Gherkin scenario has at least one automated test before merge.
-- **SC-2:** Bad or inactive credentials never create a session.
-- **SC-3:** After log out, every protected action returns `NotAuthenticatedError`.
+- **SC-1:** Every scenario under Gherkin AC passes.
+- **SC-2:** A wrong password or an inactive employee never gets signed in.
+- **SC-3:** After logging out, no screen opens until the person signs in again.
 
 ---
 
@@ -111,10 +111,10 @@
 | `lName` | STRING | Required |
 | `email` | STRING | Required, unique |
 | `username` | STRING(100) | Required, unique; stored lowercase |
-| `password` | STRING(255) | Required; bcrypt hash only |
+| `password` | STRING(255) | Required |
 | `role` | STRING(20) | Required, default `manager`; one of `manager`, `office_staff`, `warehouse_staff`, `driver` |
 | `homeWarehouseId` | INTEGER FK | References `warehouses.id`; required unless `role` is `manager` |
-| `isActive` | BOOLEAN | Required, default true; inactive users cannot log in |
+| `isActive` | BOOLEAN | Required, default true |
 
 ### `sessions` table
 
@@ -134,39 +134,39 @@
 
 
 
-#### Scenario: Employee logs in with valid credentials
+#### Scenario: Employee logs in with the right username and password
 
 - **Given** an active employee exists with username "office1", password, role, and home warehouse
-- **When** the employee submits those credentials
-- **Then** the system creates a session
-- **And** the session shows role and home warehouse
+- **When** the employee signs in with that username and password
+- **Then** the employee is signed in
+- **And** their home screen shows their role and home warehouse
 
 
 
 #### Scenario: Employee logs in with a wrong password
 
 - **Given** an active employee exists with username "office1"
-- **When** the employee submits username "office1" and an incorrect password
+- **When** the employee signs in as "office1" with a wrong password
 - **Then** the system shows "Invalid username or password"
-- **And** no session is created
+- **And** the employee is not signed in
 
 
 
 #### Scenario: Unknown user cannot log in
 
 - **Given** no employee exists with username "ghost"
-- **When** someone submits username "ghost" and any password
+- **When** someone signs in as "ghost" with any password
 - **Then** the system shows "Invalid username or password"
-- **And** no session is created
+- **And** the employee is not signed in
 
 
 
 #### Scenario: Inactive employee cannot log in
 
 - **Given** employee "driver7" has been deactivated
-- **When** "driver7" submits correct credentials
+- **When** "driver7" signs in with the correct password
 - **Then** the system shows "Invalid username or password"
-- **And** no session is created
+- **And** the employee is not signed in
 
 
 
@@ -178,16 +178,16 @@
 
 - **Given** an employee is logged in
 - **When** the employee selects Log out
-- **Then** the session ends
-- **And** calling any protected operation returns `NotAuthenticatedError`
+- **Then** the employee is signed out and sees the Sign in screen
+- **And** opening any other screen sends them back to Sign in
 
 
 
 #### Scenario: Log out with no one logged in
 
 - **Given** no employee is logged in
-- **When** the client attempts to log out
-- **Then** the system returns `NotAuthenticatedError`
+- **When** someone tries to log out
+- **Then** nothing happens and the Sign in screen is shown
 
 
 
@@ -197,7 +197,7 @@
 
 #### Scenario: Manager uses a manager-only function
 
-- **Given** an employee is logged in with role "MANAGER"
+- **Given** an employee is logged in with role "Manager"
 - **When** the employee opens Warehouse maintenance
 - **Then** the system allows access
 
@@ -205,15 +205,15 @@
 
 #### Scenario: Driver is denied a manager-only function
 
-- **Given** an employee is logged in with role "DRIVER"
-- **When** the employee calls a warehouse maintenance operation
-- **Then** the system returns `NotAuthorizedError`
+- **Given** an employee is logged in with role "Driver"
+- **When** the employee tries to open Warehouse maintenance
+- **Then** the system says they are not allowed
 
 
 
 #### Scenario: Menu shows only permitted functions
 
-- **Given** an employee is logged in with role "WAREHOUSE STAFF"
+- **Given** an employee is logged in with role "Warehouse Staff"
 - **When** the home screen is shown
 - **Then** the menu includes Receive, Pick, Ship, and Inventory Adjustments
 - **And** the menu does not include Employee Maintenance or Reports
@@ -226,19 +226,19 @@
 
 #### Scenario: Office user is limited to their warehouse
 
-- **Given** an employee with role "OFFICE STAFF" and home warehouse "WH1" is logged in
-- **And** customer "C200" belongs to warehouse "WH2"
-- **When** the employee requests customer "C200"
-- **Then** the system returns `NotFoundError`
+- **Given** an employee with role "Office Staff" and home warehouse "WH1" is logged in
+- **And** store "C200" belongs to warehouse "WH2"
+- **When** the employee looks up store "C200"
+- **Then** the system shows it as not found
 
 
 
 #### Scenario: Manager can access every warehouse
 
-- **Given** an employee with role "MANAGER" is logged in
-- **And** customers exist in warehouses "WH1" and "WH2"
-- **When** the manager lists customers for all warehouses
-- **Then** customers from both warehouses are returned
+- **Given** an employee with role "Manager" is logged in
+- **And** stores exist in warehouses "WH1" and "WH2"
+- **When** the manager opens the store list for all warehouses
+- **Then** stores from both warehouses are listed
 
 
 
@@ -265,23 +265,11 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-1.1 — Log in
 
-**Device:** Desktop and phone. **Purpose:** Sign in with username and password.
-
-- Fields: Username, Password.
-- Error (same for every failure): "Invalid username or password".
-- Buttons: Log in.
-
 #### Sign in Screen
 
 ![Sign in Screen](../docs/ui/images/65-Sign-in.png)
 
 ### SCR-1.2 — Home by role
-
-**Device:** Desktop. **Purpose:** Show only the functions the role may use, plus the role and home warehouse.
-
-- Menu built from each feature's "who can do what" rule. The Warehouse Staff menu shows Receive, Pick, Ship, and Inventory Adjustments, and no Employee Maintenance or Reports.
-- Header shows the role and home warehouse.
-- Buttons: Log out.
 
 #### Overview Screen
 
