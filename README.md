@@ -1,6 +1,6 @@
 # Warehouse
 
-Warehouse Management System for SE II Practice.
+Warehouse Management System.
 
 | Folder | What is in it |
 |---|---|
