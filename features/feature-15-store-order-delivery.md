@@ -17,7 +17,7 @@
 **I want to** see today's orders for me, in stop order, with each store's address and number of packages
 **So that** I know where to go and in what order\
 **Priority:** P1\
-**Independent test:** Driver "D7" opens My Route and sees only his shipped orders for today, in stop order\
+**Independent test:** Driver "D7" opens My Route and sees only their shipped orders for today, in stop order\
 **Acceptance Scenarios:** see ### US-15.1 under Gherkin AC
 
 ### US-15.2: Load the truck

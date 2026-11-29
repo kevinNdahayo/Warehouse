@@ -17,7 +17,7 @@
 **I want to** check an item every time its stock changes, and order more from its supplier when available drops below min
 **So that** the warehouse does not run out of things stores want\
 **Priority:** P1\
-**Independent test:** An item with available 10, min 15, max 50, and 24 per case gets 2 cases added to its supplier's draft order\
+**Independent test:** An item with 10 available, min 15, max 50, and 24 per case drops below min; 2 cases are added to its supplier's draft order\
 **Acceptance Scenarios:** see ### US-10.1 under Gherkin AC
 
 ### US-10.2: Create or change a supplier order
@@ -35,7 +35,7 @@
 **I want** all draft orders emailed to their suppliers at the warehouse's order send time
 **So that** each supplier gets one order a day without us faxing it\
 **Priority:** P1\
-**Independent test:** At 4:00 PM, every draft order with at least one line is emailed and marked Sent\
+**Independent test:** At the warehouse's order send time (4:00 PM), every draft order with at least one line is emailed to its supplier and marked Sent\
 **Acceptance Scenarios:** see ### US-10.3 under Gherkin AC
 
 ### US-10.4: Cancel a supplier order

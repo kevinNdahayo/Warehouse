@@ -17,7 +17,7 @@
 **I want to** see the company’s name, address, and contact details
 **So that** I can check what will print on supplier orders and bills of lading\
 **Priority:** P1\
-**Independent test:** Call `getCompany` after bootstrap; the seeded company profile comes back\
+**Independent test:** Sign in as a manager and open Settings > Company profile; the company's name, address, phone, and email are shown\
 **Acceptance Scenarios:** see ### US-2.1 under Gherkin AC
 
 ### US-2.2: Edit company profile
@@ -26,7 +26,7 @@
 **I want to** edit the company profile
 **So that** documents and emails always show the current company information\
 **Priority:** P1\
-**Independent test:** Call `updateCompany` with valid data; `getCompany` returns the new values\
+**Independent test:** Change the company phone number and save; the profile shows the new number after the page is reopened\
 **Acceptance Scenarios:** see ### US-2.2 under Gherkin AC
 
 ---
