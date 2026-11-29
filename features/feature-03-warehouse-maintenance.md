@@ -4,7 +4,7 @@
 **Branch pattern:** `feature/03-warehouse-maintenance`\
 **Status:** Draft\
 **Created:** 2026-09-28\
-**Input:** Add and edit the company's warehouses, including two settings: what time supplier orders get emailed each day, and how many days of stock the min and max should cover. Each warehouse also has storage locations (aisle, slot, bin).\
+**Input:** Add and edit warehouses, their storage locations, and their order settings.\
 **Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 2 — Company Maintenance](feature-02-company-maintenance.md)
 
 ---

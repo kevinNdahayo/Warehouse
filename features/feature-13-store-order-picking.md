@@ -4,7 +4,7 @@
 **Branch pattern:** `feature/13-store-order-picking`\
 **Status:** Draft\
 **Created:** 2026-09-28\
-**Input:** Pick released store orders on the warehouse floor and record what was actually picked.\
+**Input:** Pick released store orders and record what was picked.\
 **Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 12 — Store Order Entry](feature-12-store-order-entry.md)
 
 ---

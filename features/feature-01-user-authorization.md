@@ -3,7 +3,7 @@
 **Branch pattern:** `feature/01-user-authorization`\
 **Status:** Draft\
 **Created:** 2026-09-24\
-**Input:** Control who can use the warehouse system based on who they are and what role they have. Support log in and log out.\
+**Input:** Let employees log in and out, and limit what each one can do by their role.\
 **Depends on:** None
 
 ---

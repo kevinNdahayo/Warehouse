@@ -4,7 +4,7 @@
 **Branch pattern:** `feature/07-store-maintenance`\
 **Status:** Draft\
 **Created:** 2026-09-28\
-**Input:** Keep a list of the stores (customers) we sell to.\
+**Input:** Keep a list of the stores Eagle Wholesale sells to.\
 **Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md)
 
 ---
