@@ -4,7 +4,7 @@
 **Branch pattern:** `feature/08-route-maintenance`\
 **Status:** Draft\
 **Created:** 2026-09-28\
-**Input:** Set up delivery routes: the customers in driving order and the usual driver.\
+**Input:** Set up delivery routes: the customers in driving order and the assigned driver.\
 **Depends on:** [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md); [Feature 4 — Employee Maintenance](feature-04-employee-maintenance.md); [Feature 7 — Customer Maintenance](feature-07-customer-maintenance.md)
 
 ---
