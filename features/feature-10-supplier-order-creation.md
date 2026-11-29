@@ -294,7 +294,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ![Inbound next week Screen](../docs/ui/images/23-Inbound-next-week.png)
 
-### SCR-10.2 — Supplier Order – Draft
+### SCR-10.2 — Supplier Order Draft
 
 #### Create purchase order Screen
 
