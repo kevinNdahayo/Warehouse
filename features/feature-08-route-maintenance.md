@@ -32,7 +32,7 @@
 ### US-8.3: Edit a route
 
 **As an** office staff member
-**I want to** change a route's name, delivery days, or usual driver
+**I want to** change a route's name, delivery days, or assigned driver
 **So that** the route matches how we actually deliver\
 **Priority:** P1\
 **Independent test:** Change the driver from "D7" to "D8"; the route shows "D8"\
@@ -43,7 +43,7 @@
 ## Functional Requirements
 
 - **FR-001:** A route MUST have: a route code (unique within its warehouse, up to 10 letters/numbers), a name, and a warehouse.
-- **FR-002:** A route MAY have a usual driver (a Driver from the same warehouse) and delivery days (any of Monday–Sunday).
+- **FR-002:** A route MAY have a assigned driver (a Driver from the same warehouse) and delivery days (any of Monday–Sunday).
 - **FR-003:** A route has a list of **stops**. Each stop is a customer from the same warehouse, numbered 1, 2, 3, … with no gaps.
 - **FR-004:** A customer can be on **only one** route. Adding a customer that is already on another route MUST give an error naming that route.
 - **FR-005:** Removing or moving a stop MUST renumber the other stops so there are no gaps.
@@ -63,7 +63,7 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Usual driver from another warehouse, or not a Driver. | Not saved; the screen says what to fix. | FR-002 |
+| EC-1 | assigned driver from another warehouse, or not a Driver. | Not saved; the screen says what to fix. | FR-002 |
 | EC-2 | Customer from another warehouse as a stop. | Not saved; the screen says what to fix. | FR-003 |
 | EC-3 | Customer already on another route. | Not saved; the screen names that route. | FR-004 |
 
@@ -78,7 +78,7 @@
 
 ## Key Entities
 
-- **Route** — A delivery loop from one warehouse with a usual driver and delivery days
+- **Route** — A delivery loop from one warehouse with a assigned driver and delivery days
 - **Route Stop** — A customer's place in the route order
 
 ---
@@ -178,7 +178,7 @@
 
 
 
-#### Scenario: Office staff changes the usual driver
+#### Scenario: Office staff changes the assigned driver
 
 - **Given** route "N1" has driver "D7"
 - **When** the employee changes the driver to "D8" and saves
@@ -193,7 +193,7 @@
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Route, Route Stop | This feature (Feature 8) | Owns | Routes belong to one warehouse. |
-| Employee (Driver) | [Feature 4 — Employee Maintenance](feature-04-employee-maintenance.md) | Reads | The usual driver must be a Driver from the same warehouse (FR-002). |
+| Employee (Driver) | [Feature 4 — Employee Maintenance](feature-04-employee-maintenance.md) | Reads | The assigned driver must be a Driver from the same warehouse (FR-002). |
 | Customer | [Feature 7 — Customer Maintenance](feature-07-customer-maintenance.md) | Reads | Each stop is a customer from the same warehouse (FR-003). |
 
 ---
