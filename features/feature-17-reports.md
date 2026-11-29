@@ -1,15 +1,10 @@
 # Feature: Reports
 
-**Feature ID:** 17
-
-**Branch pattern:** `feature/17-reports`
-
-**Status:** Draft
-
-**Created:** 2026-09-28
-
-**Input:** Show the management reports: supplier fill rate, short picks, sales by store, delivery problems, stock status, and sales by item.
-
+**Feature ID:** 17\
+**Branch pattern:** `feature/17-reports`\
+**Status:** Draft\
+**Created:** 2026-09-28\
+**Input:** Show the management reports: supplier fill rate, short picks, sales by store, delivery problems, stock status, and sales by item.\
 **Depends on:** [Feature 10 — Supplier Order Creation](feature-10-supplier-order-creation.md); [Feature 11 — Supplier Order Receiving](feature-11-supplier-order-receiving.md); [Feature 12 — Store Order Entry](feature-12-store-order-entry.md); [Feature 13 — Store Order Picking](feature-13-store-order-picking.md); [Feature 14 — Store Order Shipping](feature-14-store-order-shipping.md); [Feature 15 — Store Order Delivery](feature-15-store-order-delivery.md); [Feature 16 — Inventory Adjustment](feature-16-inventory-adjustment.md)
 
 ---

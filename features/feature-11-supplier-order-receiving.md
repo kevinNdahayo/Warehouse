@@ -1,15 +1,10 @@
 # Feature: Supplier Order Receiving
 
-**Feature ID:** 11
-
-**Branch pattern:** `feature/11-supplier-order-receiving`
-
-**Status:** Draft
-
-**Created:** 2026-09-28
-
-**Input:** Check in supplier deliveries when they arrive.
-
+**Feature ID:** 11\
+**Branch pattern:** `feature/11-supplier-order-receiving`\
+**Status:** Draft\
+**Created:** 2026-09-28\
+**Input:** Check in supplier deliveries when they arrive.\
 **Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 10 — Supplier Order Creation](feature-10-supplier-order-creation.md); [Feature 16 — Inventory Adjustment](feature-16-inventory-adjustment.md)
 
 ---
