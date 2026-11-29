@@ -1,10 +1,15 @@
 # Feature: Item Maintenance
 
 **Feature ID:** 6
+
 **Branch pattern:** `feature/06-item-maintenance`
+
 **Status:** Draft
+
 **Created:** 2026-09-28
+
 **Input:** Add and edit the Eagle Wholesale Items
+
 **Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 5 — Supplier Maintenance](feature-05-supplier-maintenance.md)
 
 ---

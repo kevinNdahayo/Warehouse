@@ -1,10 +1,15 @@
 # Feature: Supplier Order Creation
 
 **Feature ID:** 10
+
 **Branch pattern:** `feature/10-supplier-order-creation`
+
 **Status:** Draft
+
 **Created:** 2026-09-28
+
 **Input:** Order from suppliers automatically when stock gets low (the min/max rule), change or cancel supplier orders, and email the orders.
+
 **Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md); [Feature 5 — Supplier Maintenance](feature-05-supplier-maintenance.md); [Feature 6 — Item Maintenance](feature-06-item-maintenance.md); [Feature 9 — Inventory Maintenance](feature-09-inventory-maintenance.md)
 
 ---

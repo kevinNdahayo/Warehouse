@@ -1,10 +1,15 @@
 # Feature: User Authorization
 
 **Feature ID:** 1
+
 **Branch pattern:** `feature/01-user-authorization`
+
 **Status:** Draft
+
 **Created:** 2026-09-24
+
 **Input:** Control who can use the warehouse system based on who they are and what role they have. Support log in and log out.
+
 **Depends on:** None
 
 ---
