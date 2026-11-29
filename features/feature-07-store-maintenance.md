@@ -13,20 +13,20 @@
 
 ### US-7.1: Add a store
 
-**As an** office staff member
-**I want to** add a store with its delivery address and contact
-**So that** we can take and deliver its orders
-**Priority:** P1
-**Independent test:** Add a store with good data; it shows up in the store list for its warehouse
+**As an** office staff member\
+**I want to** add a store with its delivery address and contact\
+**So that** we can take and deliver its orders\
+**Priority:** P1\
+**Independent test:** Add a store with good data; it shows up in the store list for its warehouse\
 **Acceptance Scenarios:** see ### US-7.1 under Gherkin AC
 
 ### US-7.2: Edit a store
 
-**As an** office staff member
-**I want to** edit a store's details
-**So that** deliveries and paperwork use current information
-**Priority:** P1
-**Independent test:** Change the delivery instructions; the new text is shown
+**As an** office staff member\
+**I want to** edit a store's details\
+**So that** deliveries and paperwork use current information\
+**Priority:** P1\
+**Independent test:** Change the delivery instructions; the new text is shown\
 **Acceptance Scenarios:** see ### US-7.2 under Gherkin AC
 
 ---

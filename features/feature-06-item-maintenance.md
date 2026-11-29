@@ -13,29 +13,29 @@
 
 ### US-6.1: Add an item
 
-**As an** office staff member
-**I want to** add an item with its Stock Keeping Unit (SKU), Universal Product Codes (UPCs), description, prices, case size, and suppliers
-**So that** we can stock it, order it from the supplier, and sell it to stores
-**Priority:** P1
-**Independent test:** Add an item with good data; looking up its UPC finds it
+**As an** office staff member\
+**I want to** add an item with its Stock Keeping Unit (SKU), Universal Product Codes (UPCs), description, prices, case size, and suppliers\
+**So that** we can stock it, order it from the supplier, and sell it to stores\
+**Priority:** P1\
+**Independent test:** Add an item with good data; looking up its UPC finds it\
 **Acceptance Scenarios:** see ### US-6.1 under Gherkin AC
 
 ### US-6.2: Edit an item
 
-**As an** office staff member
-**I want to** change an item's prices, description, case size, UPCs, or suppliers
-**So that** new orders use current information
-**Priority:** P1
-**Independent test:** Change the unit price; the item shows the new price
+**As an** office staff member\
+**I want to** change an item's prices, description, case size, UPCs, or suppliers\
+**So that** new orders use current information\
+**Priority:** P1\
+**Independent test:** Change the unit price; the item shows the new price\
 **Acceptance Scenarios:** see ### US-6.2 under Gherkin AC
 
 ### US-6.3: Find an item
 
-**As a** warehouse staff member or office staff member
-**I want to** find an item by scanning or typing its UPC or SKU, or by searching its description
-**So that** I can answer questions and do my work quickly
-**Priority:** P1
-**Independent test:** Scan UPC "012345678905"; item "CH-1001" is shown
+**As a** warehouse staff member or office staff member\
+**I want to** find an item by scanning or typing its UPC or SKU, or by searching its description\
+**So that** I can answer questions and do my work quickly\
+**Priority:** P1\
+**Independent test:** Scan UPC "012345678905"; item "CH-1001" is shown\
 **Acceptance Scenarios:** see ### US-6.3 under Gherkin AC
 
 ---

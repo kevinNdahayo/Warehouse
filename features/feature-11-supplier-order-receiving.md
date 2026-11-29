@@ -13,11 +13,11 @@
 
 ### US-11.1: Receive a supplier delivery
 
-**As a** warehouse staff member
-**I want to** type in the PO number from the delivery paperwork, scan each item and enter how many cases came, see what is different from the order, and then finish receiving
-**So that** stock on hand matches what actually arrived
-**Priority:** P1
-**Independent test:** Receive 4 of 4 cases on one line and 1 of 2 on another; on hand goes up by what came and the order is Received
+**As a** warehouse staff member\
+**I want to** type in the PO number from the delivery paperwork, scan each item and enter how many cases came, see what is different from the order, and then finish receiving\
+**So that** stock on hand matches what actually arrived\
+**Priority:** P1\
+**Independent test:** Receive 4 of 4 cases on one line and 1 of 2 on another; on hand goes up by what came and the order is Received\
 **Acceptance Scenarios:** see ### US-11.1 under Gherkin AC
 
 ---
