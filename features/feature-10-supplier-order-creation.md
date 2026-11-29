@@ -73,7 +73,6 @@
 ## Assumptions
 
 - **A-1:** An item can have several suppliers; automatic reorder uses its primary supplier (Feature 6).
-- **A-2:** Paying suppliers is not part of this system.
 
 ---
 
