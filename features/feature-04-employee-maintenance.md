@@ -26,7 +26,7 @@
 **I want to** change an employee's details, role, or home warehouse, or reset their password
 **So that** their access matches their current job\
 **Priority:** P1\
-**Independent test:** Change a role from Warehouse Staff to Office Staff; the next log in opens the Office menu\
+**Independent test:** Change an employee's role from Warehouse Staff to Office Staff; the next time they sign in, they see the Office menu\
 **Acceptance Scenarios:** see ### US-4.2 under Gherkin AC
 
 ### US-4.3: Find an employee

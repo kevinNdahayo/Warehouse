@@ -16,7 +16,7 @@
 **I want to** log in with my username and password
 **So that** I can use the parts of the system that my role is allowed to use\
 **Priority:** P1\
-**Independent test:** Call `login` with a good username and password; the session should have that employee’s role and warehouse\
+**Independent test:** Sign in with a real employee's username and password; their home screen opens with only the menus their role allows\
 **Acceptance Scenarios:** see ### US-1.1 under Gherkin AC
 
 ### US-1.2: Log out
@@ -25,7 +25,7 @@
 **I want to** log out
 **So that** nobody else can keep using the system as me\
 **Priority:** P1\
-**Independent test:** Log in, log out, then try a protected action and get an unauthorization error\
+**Independent test:** Sign in, then sign out; the Sign in screen comes back, and opening any other screen sends you back to Sign in\
 **Acceptance Scenarios:** see ### US-1.2 under Gherkin AC
 
 ### US-1.3: Role-based access control
@@ -34,7 +34,7 @@
 **I want** management and report functions to only be for managers
 **So that** other employees can only do the work they are responsible for\
 **Priority:** P1\
-**Independent test:** A `DRIVER` session trying a manager-only action gets a Not Authorized Error; a `MANAGER` session is allowed\
+**Independent test:** Sign in as a driver and try to open Reports; it is refused. Sign in as a manager; Reports opens\
 **Acceptance Scenarios:** see ### US-1.3 under Gherkin AC
 
 ### US-1.4: Warehouse scope
@@ -43,7 +43,7 @@
 **I want** warehouse staff and drivers limited to their home warehouse
 **So that** people from one warehouse cannot change another warehouse’s stock or orders\
 **Priority:** P1\
-**Independent test:** A warehouse staff user from warehouse 1 asking for a warehouse 2 record gets `NotFoundError`; a manager can access both\
+**Independent test:** Sign in as warehouse staff from "WH1"; only "WH1" stock and orders are listed. Sign in as a manager; both "WH1" and "WH2" are listed\
 **Acceptance Scenarios:** see ### US-1.4 under Gherkin AC
 
 ---

@@ -26,7 +26,7 @@
 **I want to** change an item's min and max
 **So that** reorder levels match how fast it sells\
 **Priority:** P1\
-**Independent test:** Change min and max; the new values are shown and the reorder check runs\
+**Independent test:** Change the min and max for an item and save; the new values are shown, and if stock is now below min, the item is added to its supplier's draft order\
 **Acceptance Scenarios:** see ### US-9.2 under Gherkin AC
 
 ### US-9.3: Get suggested min and max
