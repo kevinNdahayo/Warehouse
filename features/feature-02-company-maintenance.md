@@ -2,7 +2,7 @@
 
 **Feature ID:** 2\
 **Branch pattern:** `feature/02-company-maintenance`\
-**Status:** Ready\
+**Status:** Draft\
 **Created:** 2026-09-28\
 **Input:** Keep up the one company profile (Eagle Wholesale). Its name, address, and contact info show up on supplier orders, bills of lading, and reports.\
 **Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md)
@@ -54,17 +54,17 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Required field left blank. | `ValidationError`, nothing is saved. | FR-002 |
-| EC-2 | Invalid email or phone. | `ValidationError`. | FR-005 |
-| EC-3 | Trying to create or delete a company. | `NotAuthorizedError` / the action is not offered. | FR-006 |
-| EC-4 | A non-manager calls `updateCompany`. | `NotAuthorizedError`. | FR-004 |
+| EC-1 | Required field left blank. | Not saved; the screen says what to fix. | FR-002 |
+| EC-2 | Invalid email or phone. | Not saved; the screen says what to fix. | FR-005 |
+| EC-3 | Trying to add or delete a company. | Not offered; there is no add or delete button. | FR-006 |
+| EC-4 | A non-manager tries to edit the company. | Not allowed for this role. | FR-004 |
 
 ---
 
 ## Success Criteria
 
-- **SC-1:** Every Gherkin scenario has at least one automated test before merge.
-- **SC-2:** The company profile is there as soon as the system is first installed.
+- **SC-1:** Every scenario under Gherkin AC passes.
+- **SC-2:** The company profile exists as soon as the system is installed.
 - **SC-3:** A saved change shows up on the next supplier order or bill of lading that gets generated.
 
 ---
@@ -81,7 +81,7 @@
 
 | Field | Type | Rules |
 |---|---|---|
-| `id` | INTEGER PK | Auto-increment; exactly one row, created when the system is first installed; cannot be deleted |
+| `id` | INTEGER PK | Auto-increment |
 | `name` | STRING | Required |
 | `street` | STRING | Required |
 | `city` | STRING | Required |
@@ -102,7 +102,7 @@
 
 #### Scenario: Manager views the company profile
 
-- **Given** the system was set up with company "Eagle Wholesale"
+- **Given** the company is "Eagle Wholesale"
 - **When** a manager opens Company Profile
 - **Then** the company name, address, phone, and email are shown
 
@@ -134,16 +134,16 @@
 
 - **Given** a manager is on Company Profile
 - **When** the manager enters email "eagle-at-mail" and saves
-- **Then** the system returns `ValidationError`
+- **Then** the system does not save it and shows what to fix
 - **And** the stored company is unchanged
 
 
 
 #### Scenario: Office user cannot edit the company
 
-- **Given** an employee with role "OFFICE STAFF" is logged in
-- **When** the employee calls the update company operation
-- **Then** the system returns `NotAuthorizedError`
+- **Given** an employee with role "Office Staff" is logged in
+- **When** the employee tries to edit the company profile
+- **Then** the system says they are not allowed
 
 
 
@@ -166,13 +166,6 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 | SCR-2.1 | Company Profile | Desktop | View and edit the one company profile. | [S2 Company profile](../docs/ui/images/60-Company-profile.png)<br>[S2b Company profile editing](../docs/ui/images/61-Company-profile-editing.png)<br>[S2c Company profile errors](../docs/ui/images/62-Company-profile-errors.png)<br>[S2d Company profile saved](../docs/ui/images/63-Company-profile-saved.png) | US-2.1, US-2.2 |
 
 ### SCR-2.1 — Company Profile
-
-**Device:** Desktop. **Purpose:** View and edit the one company profile.
-
-- Fields: Name, Street, City, State, Postal code, Phone, Email (required); Fax, Logo (optional).
-- Errors: "Name is required", invalid email, invalid phone.
-- No add or delete. Other roles see the company name only.
-- Buttons: Save.
 
 #### Company profile Screen
 

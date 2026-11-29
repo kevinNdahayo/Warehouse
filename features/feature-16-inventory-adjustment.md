@@ -70,18 +70,18 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Adjustment of 0. | Validation error. | FR-004 |
-| EC-2 | Adjustment that would make on hand negative. | Validation error. | FR-005 |
-| EC-3 | Reason Other with no note. | Validation error. | FR-004 |
+| EC-1 | Adjustment of 0. | Not saved; the screen says what to fix. | FR-004 |
+| EC-2 | Adjustment that would make on hand negative. | Not saved; the screen says what to fix. | FR-005 |
+| EC-3 | Reason Other with no note. | Not saved; the screen says what to fix. | FR-004 |
 | EC-4 | Count that equals on hand. | No adjustment is posted. | FR-006 |
-| EC-5 | Office staff tries to adjust. | Not allowed error. | FR-008 |
-| EC-6 | Warehouse staff opens another warehouse's stock. | Not found error. | FR-008 |
+| EC-5 | Office staff tries to adjust. | Not allowed for this role. | FR-008 |
+| EC-6 | Warehouse staff opens another warehouse's stock. | Shown as not found. | FR-008 |
 
 ---
 
 ## Success Criteria
 
-- **SC-1:** Every Gherkin scenario has at least one automated test before merge.
+- **SC-1:** Every scenario under Gherkin AC passes.
 - **SC-2:** For every record, on hand equals the sum of its history entries.
 - **SC-3:** On hand is never negative.
 
@@ -100,16 +100,16 @@
 
 | Field | Type | Rules |
 |---|---|---|
-| `id` | INTEGER PK | Auto-increment; entries can never be changed or deleted |
-| `inventoryId` | INTEGER FK | Required, references `inventory.id` (the item in one location) |
+| `id` | INTEGER PK | Auto-increment |
+| `inventoryId` | INTEGER FK | Required, references `inventory.id` |
 | `type` | STRING(20) | Required; one of `Starting`, `Adjustment`, `Received`, `Shipped` |
 | `quantity` | INTEGER | Required; not 0 for `Adjustment` |
-| `newQuantity` | INTEGER | Required, 0 or more; the quantity at that location after the change |
-| `createdAt` | DATE | Required; saved with the time |
+| `newQuantity` | INTEGER | Required, 0 or more |
+| `createdAt` | DATE | Required |
 | `userId` | INTEGER FK | Required, references `users.id` |
 | `reason` | STRING(20) | Required for `Adjustment`; one of `Count Fix`, `Damaged`, `Lost`, `Found`, `Other` |
 | `note` | STRING | Required when `reason` is `Other` |
-| `orderNumber` | STRING | Optional; set when the change comes from an order |
+| `orderNumber` | STRING | Optional |
 
 ---
 
@@ -132,7 +132,7 @@
 
 - **Given** "CH-1001" in "WH1" has 2 on hand
 - **When** the worker takes away 5
-- **Then** the system gives a validation error
+- **Then** the system does not save it and shows what to fix
 - **And** on hand stays 2
 
 
@@ -141,7 +141,7 @@
 
 - **Given** a worker is adjusting "CH-1001"
 - **When** the worker adds 4 with reason "Other" and no note
-- **Then** the system gives a validation error
+- **Then** the system does not save it and shows what to fix
 
 
 
@@ -149,7 +149,7 @@
 
 - **Given** office staff is logged in
 - **When** the employee tries to adjust stock
-- **Then** the system gives a not allowed error
+- **Then** the system says they are not allowed
 
 
 
@@ -235,22 +235,11 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-16.1 — Stock
 
-**Device:** Desktop. **Purpose:** List stock with the numbers and a below-min filter.
-
-- Table columns: Item, On hand, On order, Committed, Available, Min, Max, Below min.
-- Filter: Below min only.
-
 #### Inventory Screen
 
 ![Inventory Screen](../docs/ui/images/14-Inventory.png)
 
 ### SCR-16.2 — Stock Item – History
-
-**Device:** Desktop. **Purpose:** Show one item's numbers, locations, and history.
-
-- Numbers as on the Stock list; quantity in each location.
-- History: Type, Location, Quantity, New quantity, Date and time, Employee, Reason or note, Order #.
-- Buttons (Manager, Warehouse Staff): Adjust, Count.
 
 #### Stock movements Screen
 
@@ -258,21 +247,11 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-16.3 — Adjust Stock
 
-**Device:** Desktop. **Purpose:** Add or take away units at a location with a reason.
-
-- Fields: Location, Quantity (+/-), Reason (Count Fix, Damaged, Lost, Found, Other), Note (required for Other).
-- Buttons: Save, Back.
-
 #### Adjust stock Screen
 
 ![Adjust stock Screen](../docs/ui/images/16-Adjust-stock.png)
 
 ### SCR-16.4 — Count Item
-
-**Device:** Desktop. **Purpose:** Enter the counted quantity for a location.
-
-- Fields: Location, Counted quantity; the system shows the difference.
-- Buttons: Save, Back.
 
 #### Transfers and cycle counts Screen
 

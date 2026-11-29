@@ -47,7 +47,7 @@
 - **FR-003:** A route has a list of **stops**. Each stop is a store from the same warehouse, numbered 1, 2, 3, … with no gaps.
 - **FR-004:** A store can be on **only one** route. Adding a store that is already on another route MUST give an error naming that route.
 - **FR-005:** Removing or moving a stop MUST renumber the other stops so there are no gaps.
-- **FR-006:** A used route code in the same warehouse MUST give a duplicate error. Missing or bad data MUST give a validation error.
+- **FR-006:** A used route code in the same warehouse MUST NOT be saved; the screen says it is already used. Missing or bad data MUST NOT be saved; the screen says what to fix.
 - **FR-007:** Manager and Office Staff MAY set up routes.
 
 ---
@@ -63,15 +63,15 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Usual driver from another warehouse, or not a Driver. | Validation error. | FR-002 |
-| EC-2 | Store from another warehouse as a stop. | Validation error. | FR-003 |
-| EC-3 | Store already on another route. | Error naming that route. | FR-004 |
+| EC-1 | Usual driver from another warehouse, or not a Driver. | Not saved; the screen says what to fix. | FR-002 |
+| EC-2 | Store from another warehouse as a stop. | Not saved; the screen says what to fix. | FR-003 |
+| EC-3 | Store already on another route. | Not saved; the screen names that route. | FR-004 |
 
 ---
 
 ## Success Criteria
 
-- **SC-1:** Every Gherkin scenario has at least one automated test before merge.
+- **SC-1:** Every scenario under Gherkin AC passes.
 - **SC-2:** Stop numbers are always 1, 2, 3, … with no gaps.
 
 ---
@@ -93,7 +93,7 @@
 | `routeCode` | STRING(10) | Required; unique within `warehouseId` |
 | `name` | STRING | Required |
 | `warehouseId` | INTEGER FK | Required, references `warehouses.id` |
-| `driverId` | INTEGER FK | Optional, references `users.id`; must be a `driver` from the same warehouse |
+| `driverId` | INTEGER FK | Optional, references `users.id` |
 | `deliveryDays` | STRING | Optional; any of Monday–Sunday |
 
 ### `route_stops` table
@@ -102,7 +102,7 @@
 |---|---|---|
 | `id` | INTEGER PK | Auto-increment |
 | `routeId` | INTEGER FK | Required, references `routes.id` |
-| `customerId` | INTEGER FK | Required, unique (a store is on only one route), references `customers.id`; same warehouse as the route |
+| `customerId` | INTEGER FK | Required, unique, references `customers.id`; same warehouse as the route |
 | `stopNumber` | INTEGER | Required; 1, 2, 3, … with no gaps; unique within `routeId` |
 
 ---
@@ -126,7 +126,7 @@
 
 - **Given** office staff is adding a route
 - **When** the employee leaves the name blank and saves
-- **Then** the system gives a validation error
+- **Then** the system does not save it and shows what to fix
 
 
 
@@ -134,7 +134,7 @@
 
 - **Given** driver "D9" works at "WH2"
 - **When** office staff from "WH1" adds a route with driver "D9"
-- **Then** the system gives a validation error
+- **Then** the system does not save it and shows what to fix
 
 
 
@@ -142,7 +142,7 @@
 
 - **Given** route "N1" exists in "WH1"
 - **When** the employee adds another route "N1" in "WH1"
-- **Then** the system gives a duplicate error
+- **Then** the system does not save it and says it is already used
 
 
 
@@ -209,23 +209,11 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-8.1 — Routes
 
-**Device:** Desktop. **Purpose:** List the routes of the warehouse.
-
-- Table columns: Code, Name, Usual driver, Delivery days.
-- Buttons: Add route, Edit.
-
 #### Routes Screen
 
 ![Routes Screen](../docs/ui/images/56-Routes.png)
 
 ### SCR-8.2 — Add or Edit Route and Stops
-
-**Device:** Desktop. **Purpose:** Enter a route and set its stops in driving order.
-
-- Fields: Code, Name, Usual driver, Delivery days (Mon–Sun toggles).
-- Stops list numbered 1..n: add, remove, reorder.
-- Error naming the other route when a store is already on one.
-- Buttons: Save, Cancel.
 
 #### Route R-01 Screen
 

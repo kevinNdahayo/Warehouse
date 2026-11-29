@@ -45,15 +45,15 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Receiving an order that is not Sent. | Wrong status error. | FR-001 |
-| EC-2 | Receiving the same order twice. | Wrong status error. | FR-005 |
-| EC-3 | Finishing with a line that has no location. | Validation error. | FR-003 |
+| EC-1 | Receiving an order that is not Sent. | Not allowed at the order's current status. | FR-001 |
+| EC-2 | Receiving the same order twice. | Not allowed at the order's current status. | FR-005 |
+| EC-3 | Finishing with a line that has no location. | Not saved; the screen says what to fix. | FR-003 |
 
 ---
 
 ## Success Criteria
 
-- **SC-1:** Every Gherkin scenario has at least one automated test before merge.
+- **SC-1:** Every scenario under Gherkin AC passes.
 - **SC-2:** After receiving, on hand went up by exactly what was received.
 
 ---
@@ -72,7 +72,7 @@
 | Field | Type | Rules |
 |---|---|---|
 | `id` | INTEGER PK | Existing order from Feature 10 |
-| `poNumber` | STRING | Used to find the order; must be `Sent` and for the worker's warehouse |
+| `poNumber` | STRING | Used to find the order |
 | `status` | STRING(20) | Set to `Received` once, in the same transaction as the on hand update |
 
 ### `supplier_order_lines` table
@@ -80,8 +80,8 @@
 | Field | Type | Rules |
 |---|---|---|
 | `id` | INTEGER PK | Existing line from Feature 10 |
-| `receivedCases` | INTEGER | 0 or more; default 0 for lines never scanned; set when receiving finishes |
-| `locationId` | INTEGER FK | Required to finish, references `locations.id`; where the received units are put |
+| `receivedCases` | INTEGER | 0 or more; default 0 for lines never scanned |
+| `locationId` | INTEGER FK | Required to finish, references `locations.id` |
 
 ---
 
@@ -131,7 +131,7 @@
 
 - **Given** "PO-000118" is Received
 - **When** a worker tries to receive it again
-- **Then** the system gives a wrong status error
+- **Then** the system does not allow it and says why
 
 
 
@@ -158,11 +158,6 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-11.1 — Receive – Enter PO Number
 
-**Device:** Desktop. **Purpose:** Find the Sent order from the delivery paperwork.
-
-- Field: PO number.
-- Only Sent orders for the worker's warehouse.
-
 #### Expected deliveries Screen
 
 ![Expected deliveries Screen](../docs/ui/images/02-Expected-deliveries.png)
@@ -181,12 +176,6 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-11.2 — Receive – Scan Items
 
-**Device:** Desktop. **Purpose:** Scan each item and enter cases.
-
-- Scan field; Cases (default 1, a repeat scan adds).
-- Message: "Not on this order".
-- Buttons: Done.
-
 #### Receiving scanner Screen
 
 ![Receiving scanner Screen](../docs/ui/images/05-Receiving-scanner.png)
@@ -200,12 +189,6 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 ![Putaway scanner Screen](../docs/ui/images/12-Putaway-scanner.png)
 
 ### SCR-11.3 — Receive – Review Differences
-
-**Device:** Desktop. **Purpose:** Check ordered against received, choose locations, and finish.
-
-- Lines: Ordered, Received, Difference, Location.
-- Fix a count before finishing.
-- Buttons: Finish, Back.
 
 #### Receiving summary Screen
 

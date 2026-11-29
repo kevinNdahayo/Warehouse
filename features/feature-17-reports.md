@@ -63,7 +63,7 @@
 
 ## Success Criteria
 
-- **SC-1:** Every Gherkin scenario has at least one automated test before merge.
+- **SC-1:** Every scenario under Gherkin AC passes.
 - **SC-2:** The stock status report for 10,000 items loads in under 5 seconds.
 
 ---
@@ -188,11 +188,6 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-17.1 — Report – Supplier Fill
 
-**Device:** Desktop. **Purpose:** Ordered against received for each supplier.
-
-- Filters: Warehouse, Date range.
-- Short lines and a summary per supplier: Orders, Lines short, Units ordered, Units received, % filled.
-
 #### Reports Screen
 
 ![Reports Screen](../docs/ui/images/70-Reports.png)
@@ -203,20 +198,11 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-17.2 — Report – Short Picks
 
-**Device:** Desktop. **Purpose:** Every line picked short, with a summary per item.
-
-- Lines: Order, Store, Item, Ordered, Picked, Short.
-- Summary per item: Times short, Units short, Min, Max.
-
 #### Short picks report Screen
 
 ![Short picks report Screen](../docs/ui/images/72-Short-picks-report.png)
 
 ### SCR-17.3 — Report – Sales by Store
-
-**Device:** Desktop. **Purpose:** Shipped orders, units, and sales for each store.
-
-- Columns: Store, Shipped orders, Units shipped, Sales total.
 
 #### Sales by store report Screen
 
@@ -224,31 +210,17 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-17.4 — Report – Delivery Problems
 
-**Device:** Desktop. **Purpose:** Lines delivered short, grouped by driver.
-
-- Lines: Order, Store, Driver, Item, Shipped, Delivered, Difference, Reason.
-- Summary per driver: Lines short, Units short, count per reason.
-
 #### Delivery problems report Screen
 
 ![Delivery problems report Screen](../docs/ui/images/74-Delivery-problems-report.png)
 
 ### SCR-17.5 — Report – Stock Status
 
-**Device:** Desktop. **Purpose:** Stock against min/max, with value.
-
-- Columns: Item, On hand, On order, Committed, Available, Min, Max, Below min, Value.
-- Filter: Below min only. Totals: Items, Below min, Total value.
-
 #### Stock status report Screen
 
 ![Stock status report Screen](../docs/ui/images/75-Stock-status-report.png)
 
 ### SCR-17.6 — Report – Sales by Item
-
-**Device:** Desktop. **Purpose:** Units shipped and sales for each item.
-
-- Columns: Item, Units shipped, Orders, Sales total.
 
 #### Sales by item report Screen
 

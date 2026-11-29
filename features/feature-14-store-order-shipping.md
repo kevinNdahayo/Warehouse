@@ -37,14 +37,14 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Shipping with 0 packages. | Validation error. | FR-002 |
-| EC-2 | Shipping with a driver from another warehouse. | Validation error. | FR-002 |
+| EC-1 | Shipping with 0 packages. | Not saved; the screen says what to fix. | FR-002 |
+| EC-2 | Shipping with a driver from another warehouse. | Not saved; the screen says what to fix. | FR-002 |
 
 ---
 
 ## Success Criteria
 
-- **SC-1:** Every Gherkin scenario has at least one automated test before merge.
+- **SC-1:** Every scenario under Gherkin AC passes.
 - **SC-2:** After shipping, on hand went down by exactly what shipped.
 
 ---
@@ -64,11 +64,11 @@
 |---|---|---|
 | `id` | INTEGER PK | Auto-increment |
 | `bolNumber` | STRING | Required, unique |
-| `customerOrderId` | INTEGER FK | Required, unique, references `customer_orders.id`; order must be `Picked` |
+| `customerOrderId` | INTEGER FK | Required, unique, references `customer_orders.id` |
 | `shipDate` | DATE | Required |
 | `deliveryDate` | DATE | Required; today or later |
 | `routeId` | INTEGER FK | Required, references `routes.id`; defaults to the store's route |
-| `driverId` | INTEGER FK | Required, references `users.id`; a driver from the order's warehouse; defaults to the route's driver |
+| `driverId` | INTEGER FK | Required, references `users.id`; defaults to the route's driver |
 | `packages` | INTEGER | Required, 1 or more |
 
 ---
@@ -139,13 +139,6 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-14.1 — Ship – Check and Package
 
-**Device:** Desktop. **Purpose:** Check the picked order, enter packages, route, driver, and date, then ship.
-
-- Lines: Ordered, Picked (fixable), Short.
-- Fields: Packages, Route and Driver (filled in from the store's route), Delivery date.
-- Error: not enough on hand, naming the item.
-- Buttons: Ship.
-
 #### Packing station Screen
 
 ![Packing station Screen](../docs/ui/images/40-Packing-station.png)
@@ -159,12 +152,6 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 ![Shipments Screen](../docs/ui/images/42-Shipments.png)
 
 ### SCR-14.2 — Bill of Lading
-
-**Device:** Printout. **Purpose:** The paper that goes on the truck.
-
-- BOL #, company and warehouse, store name and address, delivery instructions, order #, ship and delivery dates, route, driver, packages.
-- Lines: Ordered, Shipped, Short.
-- Signature lines for the driver and the store.
 
 #### Dispatch confirmed Screen
 

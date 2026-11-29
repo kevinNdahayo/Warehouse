@@ -45,7 +45,7 @@
 - **FR-001:** A supplier MUST have: supply number (unique, up to 10 letters/numbers), name, street, city, state, zip code, phone, and email.
 - **FR-002:** A supplier MAY have: contact name, fax, the supplier's own warehouse number (free text), and lead time in days.
 - **FR-003:** Email is required because orders are emailed. It must look like a real email address.
-- **FR-004:** A used supply number MUST give a duplicate error. Missing or bad data MUST give a validation error.
+- **FR-004:** A used supply number MUST NOT be saved; the screen says it is already used. Missing or bad data MUST NOT be saved; the screen says what to fix.
 - **FR-005:** The supply number MUST NOT change after it is saved.
 - **FR-006:** Manager and Office Staff MAY manage suppliers. Warehouse Staff MAY view suppliers.
 
@@ -59,7 +59,7 @@
 
 ## Success Criteria
 
-- **SC-1:** Every Gherkin scenario has at least one automated test before merge.
+- **SC-1:** Every scenario under Gherkin AC passes.
 
 ---
 
@@ -83,10 +83,10 @@
 | `state` | STRING | Required |
 | `zip` | STRING | Required |
 | `phone` | STRING | Required |
-| `email` | STRING | Required; valid email format (orders are emailed) |
+| `email` | STRING | Required; valid email format |
 | `contactName` | STRING | Optional |
 | `fax` | STRING | Optional |
-| `supplierWarehouseNumber` | STRING | Optional; free text |
+| `supplierWarehouseNumber` | STRING | Optional |
 | `leadTimeDays` | INTEGER | Optional |
 
 ---
@@ -119,7 +119,7 @@
 
 - **Given** supplier "S100" exists
 - **When** the employee adds another supplier with number "S100"
-- **Then** the system gives a duplicate error
+- **Then** the system does not save it and says it is already used
 
 
 
@@ -127,7 +127,7 @@
 
 - **Given** warehouse staff is logged in
 - **When** the employee tries to add a supplier
-- **Then** the system gives a not allowed error
+- **Then** the system says they are not allowed
 
 
 
@@ -147,7 +147,7 @@
 
 - **Given** supplier "S100" exists
 - **When** the employee clears the name and saves
-- **Then** the system gives a validation error
+- **Then** the system does not save it and shows what to fix
 - **And** "S100" keeps its old name
 
 
@@ -185,23 +185,11 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-5.1 — Suppliers
 
-**Device:** Desktop. **Purpose:** Search suppliers by number or name.
-
-- Search box: number or name.
-- Table columns: Supply #, Name, Phone, Email.
-- Buttons: Add supplier, Edit.
-
 #### Suppliers Screen
 
 ![Suppliers Screen](../docs/ui/images/49-Suppliers.png)
 
 ### SCR-5.2 — Add or Edit Supplier
-
-**Device:** Desktop. **Purpose:** Enter or change supplier information.
-
-- Fields: Supply # (locked), Name, Street, City, State, Zip, Phone, Email (required); Contact, Fax, Supplier's warehouse #, Lead time days (optional).
-- Error: "Email is required", duplicate supply number.
-- Buttons: Save, Cancel.
 
 #### Supplier Northline Screen
 

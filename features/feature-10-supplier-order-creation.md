@@ -83,16 +83,16 @@
 |---|---|---|---|
 | EC-1 | Available exactly equal to min. | No reorder (must be **less than** min). | FR-008 |
 | EC-2 | Need fewer units than one case. | Order 1 case. | FR-008 |
-| EC-3 | Adding an item that has no supplier item for this supplier. | Validation error. | FR-005 |
-| EC-4 | 0 cases on a line. | Validation error. | FR-004 |
-| EC-5 | Changing lines on a Sent order. | Wrong status error. | FR-006 |
+| EC-3 | Adding an item that has no supplier item for this supplier. | Not saved; the screen says what to fix. | FR-005 |
+| EC-4 | 0 cases on a line. | Not saved; the screen says what to fix. | FR-004 |
+| EC-5 | Changing lines on a Sent order. | Not allowed at the order's current status. | FR-006 |
 | EC-6 | Draft order with no lines at send time. | Not emailed, stays Draft. | FR-010 |
 
 ---
 
 ## Success Criteria
 
-- **SC-1:** Every Gherkin scenario has at least one automated test before merge.
+- **SC-1:** Every scenario under Gherkin AC passes.
 - **SC-2:** "On order" always equals the units on open orders.
 - **SC-3:** Each supplier gets at most one new order email per warehouse per day.
 
@@ -115,10 +115,10 @@
 | `id` | INTEGER PK | Auto-increment |
 | `poNumber` | STRING | Required, unique; system generated (`PO-000123`) |
 | `warehouseId` | INTEGER FK | Required, references `warehouses.id` |
-| `supplierId` | INTEGER FK | Required, references `suppliers.id`; only one `Draft` per supplier per warehouse |
+| `supplierId` | INTEGER FK | Required, references `suppliers.id` |
 | `status` | STRING(20) | Required, default `Draft`; one of `Draft`, `Sent`, `Received`, `Send Failed`, `Cancelled` |
 | `createdAt` | DATE | Required |
-| `createdBy` | INTEGER FK | References `users.id`; empty means "System" |
+| `createdBy` | INTEGER FK | References `users.id` |
 | `cancelReason` | STRING | Required when `status` is `Cancelled` |
 
 ### `supplier_order_lines` table
@@ -127,9 +127,9 @@
 |---|---|---|
 | `id` | INTEGER PK | Auto-increment |
 | `supplierOrderId` | INTEGER FK | Required, references `supplier_orders.id` |
-| `itemId` | INTEGER FK | Required, references `items.id`; the item's supplier must be the order's supplier and it must be stocked in the warehouse |
-| `cases` | INTEGER | Required, whole cases, 1 or more; changeable only while the order is `Draft` |
-| `caseCost` | DECIMAL(10,2) | Required; the supplier item's case cost when the line was added |
+| `itemId` | INTEGER FK | Required, references `items.id` |
+| `cases` | INTEGER | Required, whole cases, 1 or more |
+| `caseCost` | DECIMAL(10,2) | Required |
 
 ---
 
@@ -190,7 +190,7 @@
 
 - **Given** item "SH-2002" has a supplier item only for "S300"
 - **When** the employee adds "SH-2002" to an order for "S100"
-- **Then** the system gives a validation error
+- **Then** the system does not save it and shows what to fix
 
 
 
@@ -198,7 +198,7 @@
 
 - **Given** order "PO-000118" is Sent
 - **When** the employee changes a line
-- **Then** the system gives a wrong status error
+- **Then** the system does not allow it and says why
 
 
 
@@ -251,7 +251,7 @@
 
 - **Given** order "PO-000110" is Received
 - **When** the employee tries to cancel it
-- **Then** the system gives a wrong status error
+- **Then** the system does not allow it and says why
 
 
 
@@ -282,11 +282,6 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-10.1 — Supplier Orders
 
-**Device:** Desktop. **Purpose:** See supplier orders and their status.
-
-- Table columns: PO #, Supplier, Status (Draft, Sent, Received, Send Failed, Cancelled), Date, Created by (employee or System).
-- Warehouse Staff see the list without actions.
-
 #### Purchase orders Screen
 
 ![Purchase orders Screen](../docs/ui/images/24-Purchase-orders.png)
@@ -300,12 +295,6 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 ![Inbound next week Screen](../docs/ui/images/23-Inbound-next-week.png)
 
 ### SCR-10.2 — Supplier Order – Draft
-
-**Device:** Desktop. **Purpose:** Add, change, or remove lines while the order is Draft.
-
-- Lines: Item, Cases, Units, Case cost, Line cost; Total.
-- Only items with a supplier item for this supplier can be added.
-- Buttons: Save, Cancel order.
 
 #### Create purchase order Screen
 
@@ -325,22 +314,11 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-10.3 — Cancel Supplier Order
 
-**Device:** Desktop. **Purpose:** Cancel an order with a reason.
-
-- Field: Reason (required).
-- Not offered for Received orders.
-- Buttons: Cancel order, Back.
-
 #### Cancel purchase order Screen
 
 ![Cancel purchase order Screen](../docs/ui/images/30-Cancel-purchase-order.png)
 
 ### SCR-10.4 — Supplier Order Form
-
-**Device:** Printout and email. **Purpose:** The copy of the order sent to the supplier.
-
-- Company name and address, PO # and date, ship-to warehouse, supplier.
-- Lines: Supplier item #, SKU, Description, Cases, Case cost, Line cost; Total.
 
 #### Purchase order form Screen
 

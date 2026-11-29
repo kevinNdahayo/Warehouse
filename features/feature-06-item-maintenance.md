@@ -46,7 +46,7 @@
 - **FR-002:** An item MAY have a category: Grocery, Candy, Snacks, Beauty, Auto, or Other.
 - **FR-003:** Unit price, case price, and each supplier item's case cost MUST be more than 0.
 - **FR-004:** Each UPC MUST be digits only, 12 or 13 digits long, with a correct check digit (the last digit that proves the barcode is valid). Each UPC has a **type** (Unit or Case).
-- **FR-005:** A used SKU or UPC MUST give a duplicate error. Missing or bad data MUST give a validation error.
+- **FR-005:** A used SKU or UPC MUST NOT be saved; the screen says it is already used. Missing or bad data MUST NOT be saved; the screen says what to fix.
 - **FR-006:** A **supplier item** links the item to a saved supplier (Feature 5) and saves that supplier's **item number** and **case cost**. An item MAY have several supplier items, but only one per supplier. Exactly one supplier item is **primary**; automatic reorder uses it (Feature 10).
 - **FR-007:** The SKU MUST NOT change after it is saved. UPCs can be added or changed (for example, new packaging), as long as the item keeps at least two.
 - **FR-008:** Prices are kept with an **effective date**. Changing a price adds a new price and keeps the old ones. Orders typed in **after** the change use the new price; old order lines keep their price (Feature 12).
@@ -69,19 +69,19 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | UPC with a wrong check digit. | Validation error. | FR-004 |
-| EC-2 | Units per case = 0. | Validation error. | FR-001 |
-| EC-3 | Supplier that does not exist. | Validation error. | FR-006 |
-| EC-4 | Find with a UPC that is not in the system. | Not found error. | FR-010 |
+| EC-1 | UPC with a wrong check digit. | Not saved; the screen says what to fix. | FR-004 |
+| EC-2 | Units per case = 0. | Not saved; the screen says what to fix. | FR-001 |
+| EC-3 | Supplier that does not exist. | Not saved; the screen says what to fix. | FR-006 |
+| EC-4 | Find with a UPC that is not in the system. | Shown as not found. | FR-010 |
 | EC-5 | Search that matches more than 50 items. | Shown on more than one page. | FR-010 |
-| EC-6 | Item saved with fewer than two UPCs. | Validation error. | FR-001 |
-| EC-7 | Item saved with no supplier item, or with no primary supplier item. | Validation error. | FR-001, FR-006 |
+| EC-6 | Item saved with fewer than two UPCs. | Not saved; the screen says what to fix. | FR-001 |
+| EC-7 | Item saved with no supplier item, or with no primary supplier item. | Not saved; the screen says what to fix. | FR-001, FR-006 |
 
 ---
 
 ## Success Criteria
 
-- **SC-1:** Every Gherkin scenario has at least one automated test before merge.
+- **SC-1:** Every scenario under Gherkin AC passes.
 - **SC-2:** Finding an item by UPC or SKU takes under 1 second with 10,000 items.
 
 ---
@@ -104,9 +104,9 @@
 | `id` | INTEGER PK | Auto-increment |
 | `sku` | STRING(20) | Required, unique; letters/numbers only; cannot change after save |
 | `description` | STRING | Required |
-| `unitsPerCase` | INTEGER | Required, 1 or more; cannot change while on an open supplier order or unshipped store order |
-| `min` | INTEGER | Required, default 0; 0 or more, not more than `max`; set in Feature 9 |
-| `max` | INTEGER | Required, default 0; set in Feature 9 (at least 1 once stocked) |
+| `unitsPerCase` | INTEGER | Required, 1 or more |
+| `min` | INTEGER | Required, default 0; 0 or more, not more than `max` |
+| `max` | INTEGER | Required, default 0 |
 | `category` | STRING(20) | Optional; one of `Grocery`, `Candy`, `Snacks`, `Beauty`, `Auto`, `Other` |
 
 ### `item_upcs` table
@@ -114,7 +114,7 @@
 | Field | Type | Rules |
 |---|---|---|
 | `id` | INTEGER PK | Auto-increment |
-| `itemId` | INTEGER FK | Required, references `items.id`; each item has at least two |
+| `itemId` | INTEGER FK | Required, references `items.id` |
 | `upcCode` | STRING(13) | Required, unique; digits only, 12 or 13 long, valid check digit |
 | `type` | STRING(4) | Required; `Unit` or `Case` |
 
@@ -126,7 +126,7 @@
 | `itemId` | INTEGER FK | Required, references `items.id` |
 | `type` | STRING(4) | Required; `Unit` or `Case` |
 | `price` | DECIMAL(10,2) | Required, more than 0 |
-| `effectiveDate` | DATE | Required; the newest date on or before today is the current price; old rows are kept |
+| `effectiveDate` | DATE | Required |
 
 ### `supplier_items` table
 
@@ -134,10 +134,10 @@
 |---|---|---|
 | `id` | INTEGER PK | Auto-increment |
 | `supplierId` | INTEGER FK | Required, references `suppliers.id` |
-| `itemId` | INTEGER FK | Required, references `items.id`; `supplierId` + `itemId` is unique; each item has at least one |
-| `number` | STRING | Required; the supplier's item number |
-| `cost` | DECIMAL(10,2) | Required, more than 0; case cost from this supplier |
-| `isPrimary` | BOOLEAN | Required; exactly one primary supplier item per item |
+| `itemId` | INTEGER FK | Required, references `items.id`; `supplierId` + `itemId` is unique |
+| `number` | STRING | Required |
+| `cost` | DECIMAL(10,2) | Required, more than 0 |
+| `isPrimary` | BOOLEAN | Required |
 
 ---
 
@@ -169,7 +169,7 @@
 
 - **Given** office staff is adding an item
 - **When** the employee enters only the unit UPC "012345678905" and saves
-- **Then** the system gives a validation error
+- **Then** the system does not save it and shows what to fix
 - **And** no item is saved
 
 
@@ -178,7 +178,7 @@
 
 - **Given** office staff is adding an item
 - **When** the employee enters 0 units per case
-- **Then** the system gives a validation error
+- **Then** the system does not save it and shows what to fix
 
 
 
@@ -186,7 +186,7 @@
 
 - **Given** an item with UPC "012345678905" exists
 - **When** the employee adds another item with UPC "012345678905"
-- **Then** the system gives a duplicate error
+- **Then** the system does not save it and says it is already used
 
 
 
@@ -194,7 +194,7 @@
 
 - **Given** an item with SKU "CH-1001" exists
 - **When** the employee adds another item with SKU "CH-1001"
-- **Then** the system gives a duplicate error
+- **Then** the system does not save it and says it is already used
 
 
 
@@ -215,7 +215,7 @@
 
 - **Given** "CH-1001" is on a Sent supplier order
 - **When** the employee changes units per case from 24 to 12
-- **Then** the system gives a wrong status error
+- **Then** the system does not allow it and says why
 - **And** units per case stays 24
 
 
@@ -253,7 +253,7 @@
 
 - **Given** no item has SKU or UPC "999"
 - **When** the employee looks up "999"
-- **Then** the system gives a not found error
+- **Then** the system shows it as not found
 
 
 
@@ -288,38 +288,17 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-6.1 — Items
 
-**Device:** Desktop. **Purpose:** Find items by SKU, UPC, or description.
-
-- Search box: SKU, UPC, or description; 50 items per page.
-- Table columns: SKU, Description, Units per case, Unit price, Case price, Primary supplier.
-- Buttons: Add item, Edit.
-
 #### Products Screen
 
 ![Products Screen](../docs/ui/images/47-Products.png)
 
 ### SCR-6.2 — Add or Edit Item
 
-**Device:** Desktop. **Purpose:** Enter or change an item, its UPCs, prices, and suppliers.
-
-- Fields: SKU (locked), Description, Units per case, Category.
-- UPCs list (at least two): UPC, Type (Unit or Case).
-- Prices: Unit price, Case price, with price history and effective dates.
-- Supplier items list: Supplier, Supplier item #, Case cost, Primary.
-- Errors: "UPC is not valid", fewer than two UPCs, units per case locked while on an open order.
-- Buttons: Save, Cancel.
-
 #### Product EWH-001 Screen
 
 ![Product EWH-001 Screen](../docs/ui/images/48-Product-ewh-001.png)
 
 ### SCR-6.3 — Find Item
-
-**Device:** Desktop. **Purpose:** Scan or type a UPC or SKU and show the item.
-
-- Scan field: any UPC or SKU.
-- Result: SKU, Description, UPCs.
-- Not found state.
 
 #### Handheld look up Screen
 

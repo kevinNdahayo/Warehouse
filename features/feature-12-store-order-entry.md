@@ -67,16 +67,16 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Item not stocked in the warehouse. | Validation error. | FR-005 |
-| EC-2 | Quantity 0 or less. | Validation error. | FR-003 |
-| EC-3 | Changing lines on a Released order. | Wrong status error. | FR-007 |
-| EC-4 | Cancelling a Shipped order. | Wrong status error. | FR-002 |
+| EC-1 | Item not stocked in the warehouse. | Not saved; the screen says what to fix. | FR-005 |
+| EC-2 | Quantity 0 or less. | Not saved; the screen says what to fix. | FR-003 |
+| EC-3 | Changing lines on a Released order. | Not allowed at the order's current status. | FR-007 |
+| EC-4 | Cancelling a Shipped order. | Not allowed at the order's current status. | FR-002 |
 
 ---
 
 ## Success Criteria
 
-- **SC-1:** Every Gherkin scenario has at least one automated test before merge.
+- **SC-1:** Every scenario under Gherkin AC passes.
 - **SC-2:** A 30-line order sheet can be typed in using only the keyboard.
 - **SC-3:** Line prices never change after they are typed in.
 
@@ -98,7 +98,7 @@
 | `id` | INTEGER PK | Auto-increment |
 | `orderNumber` | STRING | Required, unique; system generated (`SO-000001`) |
 | `customerId` | INTEGER FK | Required, references `customers.id` |
-| `warehouseId` | INTEGER FK | Required, references `warehouses.id`; the store's warehouse |
+| `warehouseId` | INTEGER FK | Required, references `warehouses.id` |
 | `orderDate` | DATE | Required |
 | `enteredBy` | INTEGER FK | Required, references `users.id` |
 | `storeSheetNumber` | STRING | Optional |
@@ -112,10 +112,10 @@
 |---|---|---|
 | `id` | INTEGER PK | Auto-increment |
 | `customerOrderId` | INTEGER FK | Required, references `customer_orders.id` |
-| `itemId` | INTEGER FK | Required, references `items.id`; must be stocked in the order's warehouse |
+| `itemId` | INTEGER FK | Required, references `items.id` |
 | `unitType` | STRING(4) | Required; `Case` or `Each` |
-| `quantity` | INTEGER | Required, whole number, 1 or more; changeable only while the order is `Entered` |
-| `price` | DECIMAL(10,2) | Required; case price or unit price when the line was typed in; never changes |
+| `quantity` | INTEGER | Required, whole number, 1 or more |
+| `price` | DECIMAL(10,2) | Required; never changes |
 
 ---
 
@@ -148,7 +148,7 @@
 
 - **Given** item "AU-3003" is not stocked in "WH1"
 - **When** the employee adds "AU-3003" to an order for "C001"
-- **Then** the system gives a validation error
+- **Then** the system does not save it and shows what to fix
 
 
 
@@ -186,7 +186,7 @@
 
 - **Given** order "SO-000005" is Shipped
 - **When** the employee tries to cancel it
-- **Then** the system gives a wrong status error
+- **Then** the system does not allow it and says why
 
 
 
@@ -207,7 +207,7 @@
 
 - **Given** Entered order "SO-000012" has no lines
 - **When** the employee releases it
-- **Then** the system gives a validation error
+- **Then** the system does not save it and shows what to fix
 
 
 
@@ -237,22 +237,11 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-12.1 — Store Orders
 
-**Device:** Desktop. **Purpose:** See store orders and their status.
-
-- Table columns: SO #, Store, Order date, Requested delivery, Status (Entered, Released, Picked, Shipped, Delivered, Cancelled), Total.
-- Buttons: New order.
-
 #### Orders Screen
 
 ![Orders Screen](../docs/ui/images/31-Orders.png)
 
 ### SCR-12.2 — Store Order Entry
-
-**Device:** Desktop. **Purpose:** Type in the order sheet with the keyboard and release it.
-
-- Fields: Store, Sheet # (optional), Requested delivery date.
-- Lines: SKU or UPC, Case/Each, Quantity, Saved price, Line total; Order total.
-- Buttons: Save, Release, Cancel order.
 
 #### Create order Screen
 
@@ -264,11 +253,6 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-12.3 — Cancel Store Order
 
-**Device:** Desktop. **Purpose:** Cancel an order with a reason before it ships.
-
-- Field: Reason (required).
-- Buttons: Cancel order, Back.
-
 #### Order SO-10582 Screen
 
 ![Order SO-10582 Screen](../docs/ui/images/34-Order-so-10582.png)
@@ -278,10 +262,6 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 ![Cancel store order Screen](../docs/ui/images/35-Cancel-store-order.png)
 
 ### SCR-12.4 — Customer Order Form
-
-**Device:** Printout. **Purpose:** The printable copy of a store order.
-
-- Company, warehouse, order #, dates, store and delivery address, lines, total.
 
 #### Store order form Screen
 

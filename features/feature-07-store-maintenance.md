@@ -35,7 +35,7 @@
 
 - **FR-001:** A store MUST have: customer number (unique, up to 10 letters/numbers), store name, delivery street, city, state, zip code, phone, and the warehouse that serves it.
 - **FR-002:** A store MAY have: contact name, email, and delivery instructions (for example, "back door before 10am").
-- **FR-003:** A used customer number MUST give a duplicate error. Missing or bad data MUST give a validation error.
+- **FR-003:** A used customer number MUST NOT be saved; the screen says it is already used. Missing or bad data MUST NOT be saved; the screen says what to fix.
 - **FR-004:** The customer number MUST NOT change after it is saved. Only a manager MAY change which warehouse serves a store.
 - **FR-005:** Manager and Office Staff MAY manage stores. Non-managers only see their own warehouse.
 
@@ -49,7 +49,7 @@
 
 ## Success Criteria
 
-- **SC-1:** Every Gherkin scenario has at least one automated test before merge.
+- **SC-1:** Every scenario under Gherkin AC passes.
 
 ---
 
@@ -73,7 +73,7 @@
 | `state` | STRING | Required |
 | `zip` | STRING | Required |
 | `phone` | STRING | Required |
-| `warehouseId` | INTEGER FK | Required, references `warehouses.id`; only a manager may change it |
+| `warehouseId` | INTEGER FK | Required, references `warehouses.id` |
 | `contactName` | STRING | Optional |
 | `email` | STRING | Optional |
 | `deliveryInstructions` | STRING | Optional |
@@ -99,7 +99,7 @@
 
 - **Given** office staff is adding a store
 - **When** the employee leaves the street blank and saves
-- **Then** the system gives a validation error
+- **Then** the system does not save it and shows what to fix
 
 
 
@@ -107,7 +107,7 @@
 
 - **Given** store "C001" exists
 - **When** the employee adds another store with number "C001"
-- **Then** the system gives a duplicate error
+- **Then** the system does not save it and says it is already used
 
 
 
@@ -127,7 +127,7 @@
 
 - **Given** office staff from "WH1" is logged in
 - **When** the employee changes the warehouse of "C001" to "WH2"
-- **Then** the system gives a not allowed error
+- **Then** the system says they are not allowed
 
 
 
@@ -152,22 +152,11 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ### SCR-7.1 — Stores
 
-**Device:** Desktop. **Purpose:** List the stores of the warehouse.
-
-- Table columns: Customer #, Store name, City, Phone.
-- Buttons: Add store, Edit.
-
 #### Stores Screen
 
 ![Stores Screen](../docs/ui/images/51-Stores.png)
 
 ### SCR-7.2 — Add or Edit Store
-
-**Device:** Desktop. **Purpose:** Enter or change a store.
-
-- Fields: Customer # (locked), Store name, Street, City, State, Zip, Phone, Warehouse (manager-only change); Contact, Email, Delivery instructions.
-- Errors: missing address, duplicate customer number, warehouse change not allowed.
-- Buttons: Save, Cancel.
 
 #### Store C-2041 Screen
 
