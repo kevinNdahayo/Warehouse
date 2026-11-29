@@ -14,7 +14,7 @@
 ### US-8.1: Add a route
 
 **As an** office staff member
-**I want to** add a route with a code, name, delivery days, and usual driver
+**I want to** add a route with a code, name, delivery days, and the assigned driver
 **So that** shipped orders can be put on it\
 **Priority:** P1\
 **Independent test:** Add route "N1" with good data; it shows up in the route list\
