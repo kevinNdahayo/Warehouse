@@ -70,12 +70,12 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Adjustment of 0. | Not saved; the screen says what to fix. | FR-004 |
-| EC-2 | Adjustment that would make on hand negative. | Not saved; the screen says what to fix. | FR-005 |
-| EC-3 | Reason Other with no note. | Not saved; the screen says what to fix. | FR-004 |
+| EC-1 | Adjustment of 0. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-004 |
+| EC-2 | Adjustment that would make on hand negative. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-005 |
+| EC-3 | Reason Other with no note. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-004 |
 | EC-4 | Count that equals on hand. | No adjustment is posted. | FR-006 |
-| EC-5 | Office staff tries to adjust. | Not allowed for this role. | FR-008 |
-| EC-6 | Warehouse staff opens another warehouse's stock. | Shown as not found. | FR-008 |
+| EC-5 | Office staff tries to adjust. | Access denied (403 Forbidden). | FR-008 |
+| EC-6 | Warehouse staff opens another warehouse's stock. | Returns 404 Not Found. | FR-008 |
 
 ---
 

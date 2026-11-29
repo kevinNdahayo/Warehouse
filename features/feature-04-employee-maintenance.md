@@ -67,9 +67,9 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Office staff, warehouse staff, or driver without a home warehouse. | Not saved; the screen says what to fix. | FR-002 |
-| EC-2 | Username already used with different capital letters. | Not saved; the screen says it is already used. | FR-005 |
-| EC-3 | Manager changes their own role. | Not allowed for this role. | FR-008 |
+| EC-1 | Office staff, warehouse staff, or driver without a home warehouse. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-002 |
+| EC-2 | Username already used with different capital letters. | Rejected as a duplicate (409 Conflict); nothing is saved. | FR-005 |
+| EC-3 | Manager changes their own role. | Access denied (403 Forbidden). | FR-008 |
 
 ---
 

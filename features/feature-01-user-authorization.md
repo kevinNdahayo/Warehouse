@@ -76,12 +76,12 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Empty username or password. | Not signed in; the screen asks for both. | FR-001 |
-| EC-2 | Unknown username, wrong password, or inactive employee. | Not signed in; the screen shows "Invalid username or password". | FR-002, FR-003, FR-010 |
-| EC-3 | Log out when nobody is signed in. | Nothing happens; the Sign in screen is shown. | FR-005 |
-| EC-4 | Opening a screen the role is not allowed to use. | Not allowed for this role. | FR-006 |
-| EC-5 | Non-manager opening a record from another warehouse. | Shown as not found. | FR-008 |
-| EC-6 | Employee is deactivated while signed in. | Their next action sends them back to Sign in. | FR-010 |
+| EC-1 | Empty username or password. | Login rejected with a validation error (400 Bad Request). | FR-001 |
+| EC-2 | Unknown username, wrong password, or inactive employee. | Authentication fails (401 Unauthorized) with the generic message "Invalid username or password". | FR-002, FR-003, FR-010 |
+| EC-3 | Log out when nobody is signed in. | No-op; the user is redirected to Sign in. | FR-005 |
+| EC-4 | Opening a screen the role is not allowed to use. | Access denied (403 Forbidden). | FR-006 |
+| EC-5 | Non-manager opening a record from another warehouse. | Returns 404 Not Found. | FR-008 |
+| EC-6 | Employee is deactivated while signed in. | Session is invalidated; the next request returns 401 Unauthorized and redirects to Sign in. | FR-010 |
 
 ---
 

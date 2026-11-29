@@ -75,11 +75,11 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Duplicate warehouse number. | Not saved; the screen says it is already used. | FR-003 |
-| EC-2 | Max days of stock not more than min days. | Not saved; the screen says what to fix. | FR-002, FR-004 |
-| EC-3 | Order send time is not a real time. | Not saved; the screen says what to fix. | FR-002, FR-004 |
-| EC-4 | Trying to change the warehouse number. | Not saved; the screen says what to fix. | FR-005 |
-| EC-5 | Location with the same aisle, slot, and bin in the same warehouse. | Not saved; the screen says it is already used. | FR-006 |
+| EC-1 | Duplicate warehouse number. | Rejected as a duplicate (409 Conflict); nothing is saved. | FR-003 |
+| EC-2 | Max days of stock not more than min days. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-002, FR-004 |
+| EC-3 | Order send time is not a real time. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-002, FR-004 |
+| EC-4 | Trying to change the warehouse number. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-005 |
+| EC-5 | Location with the same aisle, slot, and bin in the same warehouse. | Rejected as a duplicate (409 Conflict); nothing is saved. | FR-006 |
 
 ---
 

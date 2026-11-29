@@ -45,9 +45,9 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Receiving an order that is not Sent. | Not allowed at the order's current status. | FR-001 |
-| EC-2 | Receiving the same order twice. | Not allowed at the order's current status. | FR-005 |
-| EC-3 | Finishing with a line that has no location. | Not saved; the screen says what to fix. | FR-003 |
+| EC-1 | Receiving an order that is not Sent. | Rejected as an invalid status transition (409 Conflict). | FR-001 |
+| EC-2 | Receiving the same order twice. | Rejected as an invalid status transition (409 Conflict). | FR-005 |
+| EC-3 | Finishing with a line that has no location. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-003 |
 
 ---
 

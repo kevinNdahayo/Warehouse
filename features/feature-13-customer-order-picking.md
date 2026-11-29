@@ -43,8 +43,8 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Picked more than ordered. | Not saved; the screen says what to fix. | FR-003 |
-| EC-2 | A second worker starts a pick that is already in progress. | Not allowed; the screen names the worker already picking it. | FR-002 |
+| EC-1 | Picked more than ordered. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-003 |
+| EC-2 | A second worker starts a pick that is already in progress. | Rejected as a conflict (409 Conflict); the message names the worker holding the pick. | FR-002 |
 
 ---
 

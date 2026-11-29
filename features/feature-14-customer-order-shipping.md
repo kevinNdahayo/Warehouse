@@ -37,8 +37,8 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | Shipping with 0 packages. | Not saved; the screen says what to fix. | FR-002 |
-| EC-2 | Shipping with a driver from another warehouse. | Not saved; the screen says what to fix. | FR-002 |
+| EC-1 | Shipping with 0 packages. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-002 |
+| EC-2 | Shipping with a driver from another warehouse. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-002 |
 
 ---
 

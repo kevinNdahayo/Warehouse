@@ -63,9 +63,9 @@
 
 | ID | Situation | Expected behavior | Related |
 |---|---|---|---|
-| EC-1 | assigned driver from another warehouse, or not a Driver. | Not saved; the screen says what to fix. | FR-002 |
-| EC-2 | Customer from another warehouse as a stop. | Not saved; the screen says what to fix. | FR-003 |
-| EC-3 | Customer already on another route. | Not saved; the screen names that route. | FR-004 |
+| EC-1 | assigned driver from another warehouse, or not a Driver. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-002 |
+| EC-2 | Customer from another warehouse as a stop. | Rejected with a validation error (400 Bad Request); nothing is saved. | FR-003 |
+| EC-3 | Customer already on another route. | Rejected as a conflict (409 Conflict); the message names the current route. | FR-004 |
 
 ---
 
