@@ -1,15 +1,10 @@
 # Feature: Company Maintenance
 
-**Feature ID:** 2
-
-**Branch pattern:** `feature/02-company-maintenance`
-
-**Status:** Ready
-
-**Created:** 2026-09-28
-
-**Input:** Keep up the one company profile (Eagle Wholesale). Its name, address, and contact info show up on supplier orders, bills of lading, and reports.
-
+**Feature ID:** 2\
+**Branch pattern:** `feature/02-company-maintenance`\
+**Status:** Ready\
+**Created:** 2026-09-28\
+**Input:** Keep up the one company profile (Eagle Wholesale). Its name, address, and contact info show up on supplier orders, bills of lading, and reports.\
 **Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md)
 
 ---

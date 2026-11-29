@@ -1,15 +1,10 @@
 # Feature: Store Maintenance
 
-**Feature ID:** 7
-
-**Branch pattern:** `feature/07-store-maintenance`
-
-**Status:** Draft
-
-**Created:** 2026-09-28
-
-**Input:** Keep a list of the stores (customers) we sell to.
-
+**Feature ID:** 7\
+**Branch pattern:** `feature/07-store-maintenance`\
+**Status:** Draft\
+**Created:** 2026-09-28\
+**Input:** Keep a list of the stores (customers) we sell to.\
 **Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md)
 
 ---

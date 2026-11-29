@@ -1,15 +1,10 @@
 # Feature: Employee Maintenance
 
-**Feature ID:** 4
-
-**Branch pattern:** `feature/04-employee-maintenance`
-
-**Status:** Draft
-
-**Created:** 2026-09-28
-
-**Input:** Add and edit employees: managers, office staff, warehouse staff, and truck driver including their log-in, role, and home warehouse.
-
+**Feature ID:** 4\
+**Branch pattern:** `feature/04-employee-maintenance`\
+**Status:** Draft\
+**Created:** 2026-09-28\
+**Input:** Add and edit employees: managers, office staff, warehouse staff, and truck driver including their log-in, role, and home warehouse.\
 **Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md)
 
 ---
