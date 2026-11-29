@@ -53,11 +53,11 @@
 - **FR-001:** The system MUST let employees log in with a username and password.
 - **FR-002:** The system MUST only let them in if the username and password match what we have stored.
 - **FR-003:** If login fails, the system MUST show a generic error. It should not say whether the username or the password was the problem.
-- **FR-004:** When someone logs out, the system MUST end the session so they are not still authorized on that client.
+- **FR-004:** When someone logs out, the system MUST sign them out fully, so nobody can keep using the system as them on that computer or handheld without logging in again.
 - **FR-005:** The system MUST reject log out if nobody is logged in.
-- **FR-006:** Each employee MUST have exactly one role: `MANAGER`, `OFFICE STAFF`, `WAREHOUSE STAFF`, or `DRIVER`.
+- **FR-006:** Each employee MUST have exactly one role: Manager, Office Staff, Warehouse Staff, or Driver.
 - **FR-007:** Each office, warehouse, and driver employee MUST have a home warehouse. A manager MAY have one, but they are not limited by it.
-- **FR-008:** For non-manager roles, actions on warehouse records (inventory, customers, routes, supplier orders, customer orders, deliveries) MUST stay in that employee’s home warehouse. If they try something outside that, the system MUST report `NotFoundError`.
+- **FR-008:** For non-manager roles, actions on warehouse records (inventory, customers, routes, supplier orders, customer orders, deliveries) MUST stay in that employee’s home warehouse. If they try to open a record from another warehouse, the system MUST act as if it does not exist.
 - **FR-009:** There MUST be an initial manager account so the company can log in before other employees exist.
 - **FR-010:** If an employee is deactivated, they MUST not be able to log in anymore.
 

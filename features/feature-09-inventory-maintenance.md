@@ -46,7 +46,7 @@
 - **FR-002:** Stocking the same item twice in one location MUST give a duplicate error. The same item MAY be stocked in more than one location.
 - **FR-003:** Min and max MUST be whole numbers where 0 ≤ min ≤ max and max is at least 1.
 - **FR-004:** Stocking an item MUST save the starting quantity (0 or more) as the first history entry.
-- **FR-005:** Any change to min or max MUST trigger the reorder check in Feature 10.
+- **FR-005:** Any change to min or max MUST make the system check right away whether the item needs to be reordered (Feature 10 FR-008).
 - **FR-006:** **Demand** = units ordered by stores for that item and warehouse in the last 60 days. Orders cancelled by office staff do not count. Orders cancelled because "Nothing picked" DO count (that was real demand we could not fill).
 - **FR-007:** **Per day** = demand ÷ 60. **Suggested min** = per day × min days of stock (Feature 3), rounded up. **Suggested max** = per day × max days of stock, rounded up (and always at least suggested min + 1).
 - **FR-008:** Items with no demand show "No recent demand" and no suggestion.
