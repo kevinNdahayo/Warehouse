@@ -13,8 +13,8 @@
 
 ### US-10.1: Reorder automatically when stock gets low
 
-**As the** system\
-**I want to** check an item every time its stock changes, and order more from its supplier when available drops below min\
+**As the** system
+**I want to** check an item every time its stock changes, and order more from its supplier when available drops below min
 **So that** the warehouse does not run out of things stores want\
 **Priority:** P1\
 **Independent test:** An item with available 10, min 15, max 50, and 24 per case gets 2 cases added to its supplier's draft order\
@@ -22,8 +22,8 @@
 
 ### US-10.2: Create or change a supplier order
 
-**As an** office staff member\
-**I want to** start a supplier order and add, change, or remove items (in cases) before it is sent\
+**As an** office staff member
+**I want to** start a supplier order and add, change, or remove items (in cases) before it is sent
 **So that** I can order extra when I know something big is coming\
 **Priority:** P1\
 **Independent test:** Add 4 cases of a 24-per-case item to a draft order; "on order" for that item goes up by 96\
@@ -31,8 +31,8 @@
 
 ### US-10.3: Email supplier orders
 
-**As an** office staff member\
-**I want** all draft orders emailed to their suppliers at the warehouse's order send time\
+**As an** office staff member
+**I want** all draft orders emailed to their suppliers at the warehouse's order send time
 **So that** each supplier gets one order a day without us faxing it\
 **Priority:** P1\
 **Independent test:** At 4:00 PM, every draft order with at least one line is emailed and marked Sent\
@@ -40,8 +40,8 @@
 
 ### US-10.4: Cancel a supplier order
 
-**As an** office staff member\
-**I want to** cancel a supplier order that should not be filled\
+**As an** office staff member
+**I want to** cancel a supplier order that should not be filled
 **So that** "on order" numbers stay correct\
 **Priority:** P2\
 **Independent test:** Cancel a Sent order; its status is Cancelled and "on order" goes down\

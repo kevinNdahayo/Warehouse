@@ -13,8 +13,8 @@
 
 ### US-15.1: See my route for the day
 
-**As a** driver\
-**I want to** see today's orders for me, in stop order, with each store's address and number of packages\
+**As a** driver
+**I want to** see today's orders for me, in stop order, with each store's address and number of packages
 **So that** I know where to go and in what order\
 **Priority:** P1\
 **Independent test:** Driver "D7" opens My Route and sees only his shipped orders for today, in stop order\
@@ -22,8 +22,8 @@
 
 ### US-15.2: Load the truck
 
-**As a** driver\
-**I want to** check off each order as I load it onto the truck\
+**As a** driver
+**I want to** check off each order as I load it onto the truck
 **So that** I don't leave the warehouse missing an order\
 **Priority:** P2\
 **Independent test:** Load 1 of 2 orders; the system warns that 1 order is not loaded\
@@ -31,8 +31,8 @@
 
 ### US-15.3: Confirm a delivery
 
-**As a** driver\
-**I want to** enter how much of each line the store actually got, a reason for anything missing, and who signed for it\
+**As a** driver
+**I want to** enter how much of each line the store actually got, a reason for anything missing, and who signed for it
 **So that** the office knows the store got its order\
 **Priority:** P1\
 **Independent test:** Confirm a delivery with every line in full; the order becomes Delivered\

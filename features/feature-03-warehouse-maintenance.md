@@ -13,8 +13,8 @@
 
 ### US-3.1: Add a warehouse
 
-**As a** manager\
-**I want to** add a warehouse with its number, name, and address\
+**As a** manager
+**I want to** add a warehouse with its number, name, and address
 **So that** stock, stores, and orders can be tracked per warehouse\
 **Priority:** P1\
 **Independent test:** Add warehouse "WH2" with good data; it shows up in the warehouse list\
@@ -22,8 +22,8 @@
 
 ### US-3.2: Edit a warehouse
 
-**As a** manager\
-**I want to** edit a warehouse's details and settings\
+**As a** manager
+**I want to** edit a warehouse's details and settings
 **So that** its address and settings stay correct\
 **Priority:** P1\
 **Independent test:** Change the order send time; the new time is shown\
@@ -31,8 +31,8 @@
 
 ### US-3.3: See the list of warehouses
 
-**As a** manager\
-**I want to** see all warehouses in one list\
+**As a** manager
+**I want to** see all warehouses in one list
 **So that** I can find and open the one I need\
 **Priority:** P2\
 **Independent test:** With two warehouses saved, the list shows both sorted by number\
@@ -40,8 +40,8 @@
 
 ### US-3.4: Set up storage locations
 
-**As a** manager\
-**I want to** add a warehouse's storage locations by aisle, slot, and bin, with a location type\
+**As a** manager
+**I want to** add a warehouse's storage locations by aisle, slot, and bin, with a location type
 **So that** stock can be tracked where it sits and found quickly\
 **Priority:** P1\
 **Independent test:** Add location "A1-03-B" to "WH1"; it shows in the location list for "WH1"\

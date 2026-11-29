@@ -12,8 +12,8 @@
 
 ### US-1.1: Log in
 
-**As an** employee (manager, warehouse staff, or driver)\
-**I want to** log in with my username and password\
+**As an** employee (manager, warehouse staff, or driver)
+**I want to** log in with my username and password
 **So that** I can use the parts of the system that my role is allowed to use\
 **Priority:** P1\
 **Independent test:** Call `login` with a good username and password; the session should have that employee’s role and warehouse\
@@ -21,8 +21,8 @@
 
 ### US-1.2: Log out
 
-**As an** employee who is logged in\
-**I want to** log out\
+**As an** employee who is logged in
+**I want to** log out
 **So that** nobody else can keep using the system as me\
 **Priority:** P1\
 **Independent test:** Log in, log out, then try a protected action and get an unauthorization error\
@@ -30,8 +30,8 @@
 
 ### US-1.3: Role-based access control
 
-**As a** manager\
-**I want** management and report functions to only be for managers\
+**As a** manager
+**I want** management and report functions to only be for managers
 **So that** other employees can only do the work they are responsible for\
 **Priority:** P1\
 **Independent test:** A `DRIVER` session trying a manager-only action gets a Not Authorized Error; a `MANAGER` session is allowed\
@@ -39,8 +39,8 @@
 
 ### US-1.4: Warehouse scope
 
-**As a** manager\
-**I want** warehouse staff and drivers limited to their home warehouse\
+**As a** manager
+**I want** warehouse staff and drivers limited to their home warehouse
 **So that** people from one warehouse cannot change another warehouse’s stock or orders\
 **Priority:** P1\
 **Independent test:** A warehouse staff user from warehouse 1 asking for a warehouse 2 record gets `NotFoundError`; a manager can access both\

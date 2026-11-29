@@ -13,8 +13,8 @@
 
 ### US-12.1: Type in a store order
 
-**As an** office staff member\
-**I want to** start an order for a store and add items by SKU or UPC with a number of cases or units\
+**As an** office staff member
+**I want to** start an order for a store and add items by SKU or UPC with a number of cases or units
 **So that** the store's paper order sheet is in the system with the right prices\
 **Priority:** P1\
 **Independent test:** Add 3 cases and 6 units of an item; the totals use the case price and the unit price\
@@ -22,8 +22,8 @@
 
 ### US-12.2: Change or cancel a store order
 
-**As an** office staff member\
-**I want to** change lines before the order goes to the warehouse, and cancel an order any time before it ships\
+**As an** office staff member
+**I want to** change lines before the order goes to the warehouse, and cancel an order any time before it ships
 **So that** I can fix typing mistakes and store changes\
 **Priority:** P1\
 **Independent test:** Change a line from 3 cases to 2; the total and "committed" both go down\
@@ -31,8 +31,8 @@
 
 ### US-12.3: Send an order to the warehouse
 
-**As an** office staff member\
-**I want to** release a finished order to the warehouse floor\
+**As an** office staff member
+**I want to** release a finished order to the warehouse floor
 **So that** it shows up on the pick list\
 **Priority:** P1\
 **Independent test:** Release an order; it is Released and appears on the warehouse's Pick screen\
