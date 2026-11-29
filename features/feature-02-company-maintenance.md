@@ -4,7 +4,7 @@
 **Branch pattern:** `feature/02-company-maintenance`\
 **Status:** Draft\
 **Created:** 2026-09-28\
-**Input:** Keep up the one company profile (Eagle Wholesale). Its name, address, and contact info show up on supplier orders, bills of lading, and reports.\
+**Input:** Keep the company's name, address, and contact details, which print on supplier orders and bills of lading.\
 **Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md)
 
 ---

@@ -4,7 +4,7 @@
 **Branch pattern:** `feature/16-inventory-adjustment`\
 **Status:** Draft\
 **Created:** 2026-09-28\
-**Input:** Track how many units of each item are in each location, fix counts, and keep a history of every change.\
+**Input:** Fix stock counts and keep a history of every change.\
 **Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 9 — Inventory Maintenance](feature-09-inventory-maintenance.md)
 
 ---
