@@ -227,8 +227,8 @@
 #### Scenario: Office user is limited to their warehouse
 
 - **Given** an employee with role "Office Staff" and home warehouse "WH1" is logged in
-- **And** store "C200" belongs to warehouse "WH2"
-- **When** the employee looks up store "C200"
+- **And** customer "C200" belongs to warehouse "WH2"
+- **When** the employee looks up customer "C200"
 - **Then** the system shows it as not found
 
 
@@ -236,9 +236,9 @@
 #### Scenario: Manager can access every warehouse
 
 - **Given** an employee with role "Manager" is logged in
-- **And** stores exist in warehouses "WH1" and "WH2"
-- **When** the manager opens the store list for all warehouses
-- **Then** stores from both warehouses are listed
+- **And** customers exist in warehouses "WH1" and "WH2"
+- **When** the manager opens the customer list for all warehouses
+- **Then** customers from both warehouses are listed
 
 
 

@@ -1,29 +1,29 @@
-# Feature: Store Maintenance
+# Feature: Customer Maintenance
 
 **Feature ID:** 7\
-**Branch pattern:** `feature/07-store-maintenance`\
+**Branch pattern:** `feature/07-customer-maintenance`\
 **Status:** Draft\
 **Created:** 2026-09-28\
-**Input:** Keep a list of the stores Eagle Wholesale sells to.\
+**Input:** Keep a list of the customers Eagle Wholesale sells to.\
 **Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md)
 
 ---
 
 ## User Stories
 
-### US-7.1: Add a store
+### US-7.1: Add a customer
 
 **As an** office staff member
-**I want to** add a store with its delivery address and contact
+**I want to** add a customer with its delivery address and contact
 **So that** we can take and deliver its orders\
 **Priority:** P1\
-**Independent test:** Add a store with good data; it shows up in the store list for its warehouse\
+**Independent test:** Add a customer with good data; it shows up in the customer list for its warehouse\
 **Acceptance Scenarios:** see ### US-7.1 under Gherkin AC
 
-### US-7.2: Edit a store
+### US-7.2: Edit a customer
 
 **As an** office staff member
-**I want to** edit a store's details
+**I want to** edit a customer's details
 **So that** deliveries and paperwork use current information\
 **Priority:** P1\
 **Independent test:** Change the delivery instructions; the new text is shown\
@@ -33,17 +33,17 @@
 
 ## Functional Requirements
 
-- **FR-001:** A store MUST have: customer number (unique, up to 10 letters/numbers), store name, delivery street, city, state, zip code, phone, and the warehouse that serves it.
-- **FR-002:** A store MAY have: contact name, email, and delivery instructions (for example, "back door before 10am").
+- **FR-001:** A customer MUST have: customer number (unique, up to 10 letters/numbers), customer name, delivery street, city, state, zip code, phone, and the warehouse that serves it.
+- **FR-002:** A customer MAY have: contact name, email, and delivery instructions (for example, "back door before 10am").
 - **FR-003:** A used customer number MUST NOT be saved; the screen says it is already used. Missing or bad data MUST NOT be saved; the screen says what to fix.
-- **FR-004:** The customer number MUST NOT change after it is saved. Only a manager MAY change which warehouse serves a store.
-- **FR-005:** Manager and Office Staff MAY manage stores. Non-managers only see their own warehouse.
+- **FR-004:** The customer number MUST NOT change after it is saved. Only a manager MAY change which warehouse serves a customer.
+- **FR-005:** Manager and Office Staff MAY manage customers. Non-managers only see their own warehouse.
 
 ---
 
 ## Assumptions
 
-- **A-1:** Stores are never deleted, because past orders and deliveries point to them.
+- **A-1:** Customers are never deleted, because past orders and deliveries point to them.
 
 ---
 
@@ -55,7 +55,7 @@
 
 ## Key Entities
 
-- **Customer (Store)** — A convenience store that buys from us. Served by one warehouse.
+- **Customer** — A convenience store that buys from us. Served by one warehouse.
 
 ---
 
@@ -67,7 +67,7 @@
 |---|---|---|
 | `id` | INTEGER PK | Auto-increment |
 | `customerNumber` | STRING(10) | Required, unique; letters/numbers only; cannot change after save |
-| `storeName` | STRING | Required |
+| `customerName` | STRING | Required |
 | `street` | STRING | Required |
 | `city` | STRING | Required |
 | `state` | STRING | Required |
@@ -82,22 +82,22 @@
 
 ## Gherkin AC
 
-### US-7.1 — Add a store
+### US-7.1 — Add a customer
 
 
 
-#### Scenario: Office staff adds a store with good data
+#### Scenario: Office staff adds a customer with good data
 
 - **Given** office staff from warehouse "WH1" is logged in
-- **When** the employee adds store "C001" "Quick Stop #4" with delivery address and phone
-- **Then** the store is saved with warehouse "WH1"
-- **And** "C001" shows up in the store list
+- **When** the employee adds customer "C001" "Quick Stop #4" with delivery address and phone
+- **Then** the customer is saved with warehouse "WH1"
+- **And** "C001" shows up in the customer list
 
 
 
-#### Scenario: Store is not saved without a delivery address
+#### Scenario: Customer is not saved without a delivery address
 
-- **Given** office staff is adding a store
+- **Given** office staff is adding a customer
 - **When** the employee leaves the street blank and saves
 - **Then** the system does not save it and shows what to fix
 
@@ -105,25 +105,25 @@
 
 #### Scenario: Duplicate customer number is rejected
 
-- **Given** store "C001" exists
-- **When** the employee adds another store with number "C001"
+- **Given** customer "C001" exists
+- **When** the employee adds another customer with number "C001"
 - **Then** the system does not save it and says it is already used
 
 
 
-### US-7.2 — Edit a store
+### US-7.2 — Edit a customer
 
 
 
 #### Scenario: Office staff edits delivery instructions
 
-- **Given** store "C001" exists
+- **Given** customer "C001" exists
 - **When** the employee sets delivery instructions to "Back door before 10am" and saves
 - **Then** "C001" shows the new instructions
 
 
 
-#### Scenario: Office staff cannot move a store to another warehouse
+#### Scenario: Office staff cannot move a customer to another warehouse
 
 - **Given** office staff from "WH1" is logged in
 - **When** the employee changes the warehouse of "C001" to "WH2"
@@ -137,7 +137,7 @@
 
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
-| Customer (Store) | This feature (Feature 7) | Owns | Stores belong to one warehouse. Non-managers only see their own warehouse. |
+| Customer | This feature (Feature 7) | Owns | Customers belong to one warehouse. Non-managers only see their own warehouse. |
 
 ---
 
@@ -147,20 +147,20 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-7.1 | Stores | Desktop | List the stores of the warehouse. | [Q3 Stores](../docs/ui/images/51-Stores.png) | US-7.1 |
-| SCR-7.2 | Add or Edit Store | Desktop | Enter or change a store. | [Q4 Store C-2041](../docs/ui/images/52-Store-c-2041.png)<br>[E5 Customer Harbor Point](../docs/ui/images/53-Customer-harbor-point.png) | US-7.1, US-7.2 |
+| SCR-7.1 | Customers | Desktop | List the customers of the warehouse. | [Q3 Customers](../docs/ui/images/51-Stores.png) | US-7.1 |
+| SCR-7.2 | Add or Edit Customer | Desktop | Enter or change a customer. | [Q4 Customer C-2041](../docs/ui/images/52-Store-c-2041.png)<br>[E5 Customer Harbor Point](../docs/ui/images/53-Customer-harbor-point.png) | US-7.1, US-7.2 |
 
-### SCR-7.1 — Stores
+### SCR-7.1 — Customers
 
-#### Stores Screen
+#### Customers Screen
 
-![Stores Screen](../docs/ui/images/51-Stores.png)
+![Customers Screen](../docs/ui/images/51-Stores.png)
 
-### SCR-7.2 — Add or Edit Store
+### SCR-7.2 — Add or Edit Customer
 
-#### Store C-2041 Screen
+#### Customer C-2041 Screen
 
-![Store C-2041 Screen](../docs/ui/images/52-Store-c-2041.png)
+![Customer C-2041 Screen](../docs/ui/images/52-Store-c-2041.png)
 
 #### Customer Harbor Point Screen
 

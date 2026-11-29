@@ -1,11 +1,11 @@
-# Feature: Store Order Delivery
+# Feature: Customer Order Delivery
 
 **Feature ID:** 15\
-**Branch pattern:** `feature/15-store-order-delivery`\
+**Branch pattern:** `feature/15-customer-order-delivery`\
 **Status:** Draft\
 **Created:** 2026-09-28\
-**Input:** Let drivers see their route for the day, load the truck, and confirm each delivery at the store.\
-**Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 8 — Route Maintenance](feature-08-route-maintenance.md); [Feature 14 — Store Order Shipping](feature-14-store-order-shipping.md)
+**Input:** Let drivers see their route for the day, load the truck, and confirm each delivery at the customer.\
+**Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 8 — Route Maintenance](feature-08-route-maintenance.md); [Feature 14 — Customer Order Shipping](feature-14-customer-order-shipping.md)
 
 ---
 
@@ -14,7 +14,7 @@
 ### US-15.1: See my route for the day
 
 **As a** driver
-**I want to** see today's orders for me, in stop order, with each store's address and number of packages
+**I want to** see today's orders for me, in stop order, with each customer's address and number of packages
 **So that** I know where to go and in what order\
 **Priority:** P1\
 **Independent test:** Driver "D7" opens My Route and sees only their shipped orders for today, in stop order\
@@ -32,8 +32,8 @@
 ### US-15.3: Confirm a delivery
 
 **As a** driver
-**I want to** enter how much of each line the store actually got, a reason for anything missing, and who signed for it
-**So that** the office knows the store got its order\
+**I want to** enter how much of each line the customer actually got, a reason for anything missing, and who signed for it
+**So that** the office knows the customer got its order\
 **Priority:** P1\
 **Independent test:** Confirm a delivery with every line in full; the order becomes Delivered\
 **Acceptance Scenarios:** see ### US-15.3 under Gherkin AC
@@ -42,14 +42,14 @@
 
 ## Functional Requirements
 
-- **FR-001:** **My Route** MUST show the logged-in driver's Shipped orders for the chosen day (default today), sorted by stop number. Each shows the order number, bill of lading number, store, address, delivery instructions, and packages.
+- **FR-001:** **My Route** MUST show the logged-in driver's Shipped orders for the chosen day (default today), sorted by stop number. Each shows the order number, bill of lading number, customer, address, delivery instructions, and packages.
 - **FR-002:** **Load** MUST let the driver mark each order as loaded. If the driver marks the truck "ready to leave" while some orders are not loaded, the system MUST warn and list them.
 - **FR-003:** For each order, the driver MUST enter a delivered quantity for each line (filled in with the shipped quantity to start), from 0 up to the shipped quantity.
 - **FR-004:** If delivered is less than shipped, the driver MUST pick a reason: **Damaged**, **Refused**, **Missing**, or **Other** (Other needs a note).
-- **FR-005:** The driver MUST enter the name of the store person who signed. The system saves the date and time.
+- **FR-005:** The driver MUST enter the name of the person at the customer who signed. The system saves the date and time.
 - **FR-006:** Confirming sets the order to **Delivered**. It happens once and cannot be changed after.
 - **FR-007:** Delivery problems do NOT change stock. If goods come back to the warehouse, they are added back with an inventory adjustment (Feature 16).
-- **FR-008:** If the store is closed, the driver does not confirm. Office staff moves the order to another day or driver.
+- **FR-008:** If the customer is closed, the driver does not confirm. Office staff moves the order to another day or driver.
 - **FR-009:** Manager and Office Staff MAY move orders between days/drivers. Drivers MAY only see, load, and confirm their own orders. Managers MAY confirm any delivery (for example, from a signed paper copy).
 
 ---
@@ -83,7 +83,7 @@
 
 ## Key Entities
 
-- **Delivery** — What the store got, why anything is missing, and who signed
+- **Delivery** — What the customer got, why anything is missing, and who signed
 
 ---
 
@@ -203,7 +203,7 @@
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Delivery | This feature (Feature 15) | Owns | Drivers only see their own orders. |
-| Customer Order | [Feature 12 — Store Order Entry](feature-12-store-order-entry.md) | Updates | Sets status Delivered. |
+| Customer Order | [Feature 12 — Customer Order Entry](feature-12-customer-order-entry.md) | Updates | Sets status Delivered. |
 | Route, Route Stop | [Feature 8 — Route Maintenance](feature-08-route-maintenance.md) | Reads | Stop order for My Route. |
 
 ---
@@ -216,7 +216,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 |---|---|---|---|---|---|
 | SCR-15.1 | My Route | Phone | Show the driver's orders for the day in stop order. | [N1 My route](../docs/ui/images/45-My-route.png) | US-15.1 |
 | SCR-15.2 | Load Truck | Phone | Check off each order as it is loaded. | [H2 Shipment SHP-20931](../docs/ui/images/43-Shipment-shp-20931.png) | US-15.2 |
-| SCR-15.3 | Confirm Delivery | Phone | Enter what the store got and who signed. | [N2 Confirm delivery](../docs/ui/images/46-Confirm-delivery.png) | US-15.3 |
+| SCR-15.3 | Confirm Delivery | Phone | Enter what the customer got and who signed. | [N2 Confirm delivery](../docs/ui/images/46-Confirm-delivery.png) | US-15.3 |
 
 ### SCR-15.1 — My Route
 

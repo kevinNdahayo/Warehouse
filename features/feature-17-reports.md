@@ -5,7 +5,7 @@
 **Status:** Draft\
 **Created:** 2026-09-28\
 **Input:** Show the six management reports.\
-**Depends on:** [Feature 10 — Supplier Order Creation](feature-10-supplier-order-creation.md); [Feature 11 — Supplier Order Receiving](feature-11-supplier-order-receiving.md); [Feature 12 — Store Order Entry](feature-12-store-order-entry.md); [Feature 13 — Store Order Picking](feature-13-store-order-picking.md); [Feature 14 — Store Order Shipping](feature-14-store-order-shipping.md); [Feature 15 — Store Order Delivery](feature-15-store-order-delivery.md); [Feature 16 — Inventory Adjustment](feature-16-inventory-adjustment.md)
+**Depends on:** [Feature 10 — Supplier Order Creation](feature-10-supplier-order-creation.md); [Feature 11 — Supplier Order Receiving](feature-11-supplier-order-receiving.md); [Feature 12 — Customer Order Entry](feature-12-customer-order-entry.md); [Feature 13 — Customer Order Picking](feature-13-customer-order-picking.md); [Feature 14 — Customer Order Shipping](feature-14-customer-order-shipping.md); [Feature 15 — Customer Order Delivery](feature-15-customer-order-delivery.md); [Feature 16 — Inventory Adjustment](feature-16-inventory-adjustment.md)
 
 ---
 
@@ -20,13 +20,13 @@
 **Independent test:** A supplier that sent 120 of 156 units shows 76.9% filled\
 **Acceptance Scenarios:** see ### US-17.1 under Gherkin AC
 
-### US-17.2: See what we ran out of and what stores bought
+### US-17.2: See what we ran out of and what customers bought
 
 **As a** manager
-**I want** a report of every line we picked short, and a report of sales by store
-**So that** I can fix min/max on items we keep running out of and see which stores buy the most\
+**I want** a report of every line we picked short, and a report of sales by customer
+**So that** I can fix min/max on items we keep running out of and see which customers buy the most\
 **Priority:** P2\
-**Independent test:** An item short on 3 orders shows "short 3 times"; a store with 2 shipped orders shows both in its total\
+**Independent test:** An item short on 3 orders shows "short 3 times"; a customer with 2 shipped orders shows both in its total\
 **Acceptance Scenarios:** see ### US-17.2 under Gherkin AC
 
 ### US-17.3: See delivery problems by driver
@@ -52,11 +52,11 @@
 ## Functional Requirements
 
 - **FR-001:** The supplier report MUST show, for a warehouse and date range, every received order line where received ≠ ordered, plus a summary per supplier: orders, lines short, units ordered, units received, and **% filled = received ÷ ordered**.
-- **FR-002:** The **short picks report** MUST list, for a warehouse and date range, every order line picked short (order, store, item, ordered, picked, short), plus a summary per item: times short, units short, and the item's current min and max.
-- **FR-003:** The **sales by store report** MUST show, for a warehouse and date range, each store's number of shipped orders, units shipped, and sales total (shipped quantity × line price).
-- **FR-004:** The **delivery problems report** MUST list, for a warehouse and date range, every line delivered short (order, store, driver, item, shipped, delivered, difference, reason), plus a summary per driver: lines short, units short, and a count for each reason.
+- **FR-002:** The **short picks report** MUST list, for a warehouse and date range, every order line picked short (order, customer, item, ordered, picked, short), plus a summary per item: times short, units short, and the item's current min and max.
+- **FR-003:** The **sales by customer report** MUST show, for a warehouse and date range, each customer's number of shipped orders, units shipped, and sales total (shipped quantity × line price).
+- **FR-004:** The **delivery problems report** MUST list, for a warehouse and date range, every line delivered short (order, customer, driver, item, shipped, delivered, difference, reason), plus a summary per driver: lines short, units short, and a count for each reason.
 - **FR-005:** The **stock status report** MUST list each stocked item in a warehouse with on hand, on order, committed, available, min, max, below min, and **value = on hand × (primary supplier's case cost ÷ units per case)**. It can show only below-min items. Totals: item count, below-min count, total value.
-- **FR-006:** The **sales by item report** MUST show, for a warehouse and date range, each item's units shipped, number of orders, and sales total (from shipped store orders, Feature 14).
+- **FR-006:** The **sales by item report** MUST show, for a warehouse and date range, each item's units shipped, number of orders, and sales total (from shipped customer orders, Feature 14).
 - **FR-007:** All six reports are for Manager and Office Staff. Non-managers only see their own warehouse.
 
 ---
@@ -79,12 +79,12 @@
 
 ## Data Model Requirements
 
-This feature stores no data. Reports are read-only and use these tables:
+This feature customers no data. Reports are read-only and use these tables:
 
 | Table | Owner | Used for |
 |---|---|---|
 | `supplier_orders, supplier_order_lines` | Feature 10, Feature 11 | Supplier report |
-| `customer_orders, customer_order_lines` | Feature 12, Feature 13, Feature 14 | Short picks, sales by store, sales by item |
+| `customer_orders, customer_order_lines` | Feature 12, Feature 13, Feature 14 | Short picks, sales by customer, sales by item |
 | `deliveries, customer_order_lines` | Feature 15 | Delivery problems |
 | `inventory, items, supplier_items` | Feature 9, Feature 6 | Stock status |
 
@@ -105,7 +105,7 @@ This feature stores no data. Reports are read-only and use these tables:
 
 
 
-### US-17.2 — See what we ran out of and what stores bought
+### US-17.2 — See what we ran out of and what customers bought
 
 
 
@@ -119,10 +119,10 @@ This feature stores no data. Reports are read-only and use these tables:
 
 
 
-#### Scenario: Sales by store adds up shipped orders
+#### Scenario: Sales by customer adds up shipped orders
 
-- **Given** this month store "C001" had shipped orders of 19.99 and 45.32
-- **When** the manager runs sales by store for "WH1"
+- **Given** this month customer "C001" had shipped orders of 19.99 and 45.32
+- **When** the manager runs sales by customer for "WH1"
 - **Then** "C001" shows 2 orders and a total of 65.31
 
 
@@ -167,8 +167,8 @@ This feature stores no data. Reports are read-only and use these tables:
 | Data | Owner | This feature | Notes |
 |---|---|---|---|
 | Supplier Order, Supplier Order Line | [Feature 10 — Supplier Order Creation](feature-10-supplier-order-creation.md) | Reads | Received lines for the supplier report. |
-| Customer Order, Customer Order Line | [Feature 12 — Store Order Entry](feature-12-store-order-entry.md) | Reads | Short picks, sales by store, and sales by item. |
-| Delivery | [Feature 15 — Store Order Delivery](feature-15-store-order-delivery.md) | Reads | Delivery problems report. |
+| Customer Order, Customer Order Line | [Feature 12 — Customer Order Entry](feature-12-customer-order-entry.md) | Reads | Short picks, sales by customer, and sales by item. |
+| Delivery | [Feature 15 — Customer Order Delivery](feature-15-customer-order-delivery.md) | Reads | Delivery problems report. |
 | Inventory Record | [Feature 9 — Inventory Maintenance](feature-09-inventory-maintenance.md) | Reads | Stock status report. |
 
 ---
@@ -181,7 +181,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 |---|---|---|---|---|---|
 | SCR-17.1 | Report – Supplier Fill | Desktop | Ordered against received for each supplier. | [K1 Reports](../docs/ui/images/70-Reports.png)<br>[U1 Supplier fill report](../docs/ui/images/71-Supplier-fill-report.png) | US-17.1 |
 | SCR-17.2 | Report – Short Picks | Desktop | Every line picked short, with a summary per item. | [U2 Short picks report](../docs/ui/images/72-Short-picks-report.png) | US-17.2 |
-| SCR-17.3 | Report – Sales by Store | Desktop | Shipped orders, units, and sales for each store. | [U3 Sales by store report](../docs/ui/images/73-Sales-by-store-report.png) | US-17.2 |
+| SCR-17.3 | Report – Sales by Customer | Desktop | Shipped orders, units, and sales for each customer. | [U3 Sales by customer report](../docs/ui/images/73-Sales-by-store-report.png) | US-17.2 |
 | SCR-17.4 | Report – Delivery Problems | Desktop | Lines delivered short, grouped by driver. | [U4 Delivery problems report](../docs/ui/images/74-Delivery-problems-report.png) | US-17.3 |
 | SCR-17.5 | Report – Stock Status | Desktop | Stock against min/max, with value. | [U5 Stock status report](../docs/ui/images/75-Stock-status-report.png) | US-17.4 |
 | SCR-17.6 | Report – Sales by Item | Desktop | Units shipped and sales for each item. | [U6 Sales by item report](../docs/ui/images/76-Sales-by-item-report.png) | US-17.4 |
@@ -202,11 +202,11 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 ![Short picks report Screen](../docs/ui/images/72-Short-picks-report.png)
 
-### SCR-17.3 — Report – Sales by Store
+### SCR-17.3 — Report – Sales by Customer
 
-#### Sales by store report Screen
+#### Sales by customer report Screen
 
-![Sales by store report Screen](../docs/ui/images/73-Sales-by-store-report.png)
+![Sales by customer report Screen](../docs/ui/images/73-Sales-by-store-report.png)
 
 ### SCR-17.4 — Report – Delivery Problems
 
