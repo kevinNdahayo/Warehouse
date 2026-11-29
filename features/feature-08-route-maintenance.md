@@ -204,8 +204,8 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-8.1 | Routes | Desktop | List the routes of the warehouse. | [P3 Routes](../docs/ui/images/p3-routes.png) | US-8.1 |
-| SCR-8.2 | Add or Edit Route and Stops | Desktop | Enter a route and set its stops in driving order. | [P4 Route R-01](../docs/ui/images/p4-route-r-01.png) | US-8.1, US-8.2, US-8.3 |
+| SCR-8.1 | Routes | Desktop | List the routes of the warehouse. | [P3 Routes](../docs/ui/images/Routes.png) | US-8.1 |
+| SCR-8.2 | Add or Edit Route and Stops | Desktop | Enter a route and set its stops in driving order. | [P4 Route R-01](../docs/ui/images/Route-r-01.png) | US-8.1, US-8.2, US-8.3 |
 
 ### SCR-8.1 — Routes
 
@@ -216,7 +216,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Routes Screen
 
-![Routes Screen](../docs/ui/images/p3-routes.png)
+![Routes Screen](../docs/ui/images/Routes.png)
 
 ### SCR-8.2 — Add or Edit Route and Stops
 
@@ -229,4 +229,4 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Route R-01 Screen
 
-![Route R-01 Screen](../docs/ui/images/p4-route-r-01.png)
+![Route R-01 Screen](../docs/ui/images/Route-r-01.png)

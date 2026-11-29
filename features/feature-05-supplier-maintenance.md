@@ -180,8 +180,8 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-5.1 | Suppliers | Desktop | Search suppliers by number or name. | [D3 Suppliers](../docs/ui/images/d3-suppliers.png) | US-5.3 |
-| SCR-5.2 | Add or Edit Supplier | Desktop | Enter or change supplier information. | [D4 Supplier Northline](../docs/ui/images/d4-supplier-northline.png) | US-5.1, US-5.2 |
+| SCR-5.1 | Suppliers | Desktop | Search suppliers by number or name. | [D3 Suppliers](../docs/ui/images/Suppliers.png) | US-5.3 |
+| SCR-5.2 | Add or Edit Supplier | Desktop | Enter or change supplier information. | [D4 Supplier Northline](../docs/ui/images/Supplier-northline.png) | US-5.1, US-5.2 |
 
 ### SCR-5.1 — Suppliers
 
@@ -193,7 +193,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Suppliers Screen
 
-![Suppliers Screen](../docs/ui/images/d3-suppliers.png)
+![Suppliers Screen](../docs/ui/images/Suppliers.png)
 
 ### SCR-5.2 — Add or Edit Supplier
 
@@ -205,4 +205,4 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Supplier Northline Screen
 
-![Supplier Northline Screen](../docs/ui/images/d4-supplier-northline.png)
+![Supplier Northline Screen](../docs/ui/images/Supplier-northline.png)

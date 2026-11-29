@@ -241,9 +241,9 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-3.1 | Warehouses | Desktop | List warehouses sorted by number. | [Q1 Warehouses](../docs/ui/images/q1-warehouses.png) | US-3.3 |
-| SCR-3.2 | Add or Edit Warehouse | Desktop | Enter or change a warehouse and its settings. | [Q2 Warehouse WH-02](../docs/ui/images/q2-warehouse-wh-02.png) | US-3.1, US-3.2 |
-| SCR-3.3 | Warehouse Locations | Desktop | Add and list the storage locations of a warehouse. | [F3 Locations](../docs/ui/images/f3-locations.png) | US-3.4 |
+| SCR-3.1 | Warehouses | Desktop | List warehouses sorted by number. | [Q1 Warehouses](../docs/ui/images/Warehouses.png) | US-3.3 |
+| SCR-3.2 | Add or Edit Warehouse | Desktop | Enter or change a warehouse and its settings. | [Q2 Warehouse WH-02](../docs/ui/images/Warehouse-wh-02.png) | US-3.1, US-3.2 |
+| SCR-3.3 | Warehouse Locations | Desktop | Add and list the storage locations of a warehouse. | [F3 Locations](../docs/ui/images/Locations.png) | US-3.4 |
 
 ### SCR-3.1 — Warehouses
 
@@ -254,7 +254,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Warehouses Screen
 
-![Warehouses Screen](../docs/ui/images/q1-warehouses.png)
+![Warehouses Screen](../docs/ui/images/Warehouses.png)
 
 ### SCR-3.2 — Add or Edit Warehouse
 
@@ -267,7 +267,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Warehouse WH-02 Screen
 
-![Warehouse WH-02 Screen](../docs/ui/images/q2-warehouse-wh-02.png)
+![Warehouse WH-02 Screen](../docs/ui/images/Warehouse-wh-02.png)
 
 ### SCR-3.3 — Warehouse Locations
 
@@ -279,4 +279,4 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Locations Screen
 
-![Locations Screen](../docs/ui/images/f3-locations.png)
+![Locations Screen](../docs/ui/images/Locations.png)

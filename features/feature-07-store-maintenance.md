@@ -147,8 +147,8 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-7.1 | Stores | Desktop | List the stores of the warehouse. | [Q3 Stores](../docs/ui/images/q3-stores.png) | US-7.1 |
-| SCR-7.2 | Add or Edit Store | Desktop | Enter or change a store. | [Q4 Store C-2041](../docs/ui/images/q4-store-c-2041.png)<br>[E5 Customer Harbor Point](../docs/ui/images/e5-customer-harbor-point.png) | US-7.1, US-7.2 |
+| SCR-7.1 | Stores | Desktop | List the stores of the warehouse. | [Q3 Stores](../docs/ui/images/Stores.png) | US-7.1 |
+| SCR-7.2 | Add or Edit Store | Desktop | Enter or change a store. | [Q4 Store C-2041](../docs/ui/images/Store-c-2041.png)<br>[E5 Customer Harbor Point](../docs/ui/images/Customer-harbor-point.png) | US-7.1, US-7.2 |
 
 ### SCR-7.1 — Stores
 
@@ -159,7 +159,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Stores Screen
 
-![Stores Screen](../docs/ui/images/q3-stores.png)
+![Stores Screen](../docs/ui/images/Stores.png)
 
 ### SCR-7.2 — Add or Edit Store
 
@@ -171,8 +171,8 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Store C-2041 Screen
 
-![Store C-2041 Screen](../docs/ui/images/q4-store-c-2041.png)
+![Store C-2041 Screen](../docs/ui/images/Store-c-2041.png)
 
 #### Customer Harbor Point Screen
 
-![Customer Harbor Point Screen](../docs/ui/images/e5-customer-harbor-point.png)
+![Customer Harbor Point Screen](../docs/ui/images/Customer-harbor-point.png)
