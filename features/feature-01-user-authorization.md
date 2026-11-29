@@ -67,7 +67,7 @@
 
 - **A-1:** One password per employee.
 - **A-2:** Username uniquely identifies a user.
-- **A-3:** The first manager is created by a seed/script, not a sign-up screen.
+- **A-3:** The first manager account is set up when the system is installed. There is no sign-up screen.
 - **A-4:** Employee accounts are created in Feature 4. This feature only logs people in and checks what they are allowed to do.
 
 ---

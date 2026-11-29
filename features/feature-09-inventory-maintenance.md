@@ -59,7 +59,7 @@
 
 - **A-1:** Min and max are set on the item, so the same min and max apply in every warehouse that stocks it. Suggestions use the demand and settings of the warehouse being viewed.
 - **A-2:** The 60-day window matches "we keep about 2 months of inventory".
-- **A-3:** Removing an item from a warehouse is not in this version.
+- **A-3:** Once an item is stocked in a warehouse, it stays there, because its stock history points to it.
 
 ---
 

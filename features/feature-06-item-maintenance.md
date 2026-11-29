@@ -61,7 +61,7 @@
 - **A-1:** The same case size is used for buying from the supplier and selling by the case.
 - **A-2:** The case price is set by hand (it can include a small discount); it is not calculated from the unit price.
 - **A-3:** A barcode scanner types the UPC like a keyboard, so no special hardware code is needed.
-- **A-4:** Removing an item is not in this version.
+- **A-4:** Items are never deleted, because past orders and stock history point to them.
 
 ---
 

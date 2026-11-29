@@ -62,7 +62,7 @@
 
 - **A-1:** Stock is tracked by location (aisle, slot, bin).
 - **A-2:** Products do not expire, so no lot numbers or FIFO/LIFO.
-- **A-3:** Until Feature 10 and Feature 12 are built, on order and committed are 0 (tests can fake them).
+- **A-3:** Until Features 10 and 12 are built, on order and committed are always 0.
 
 ---
 

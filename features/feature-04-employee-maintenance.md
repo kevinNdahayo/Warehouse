@@ -60,7 +60,7 @@
 
 - **A-1:** One employee = one log-in.
 - **A-2:** No payroll or time clock.
-- **A-3:** Removing an employee is not in this version.
+- **A-3:** Employees are never deleted, because past orders and stock history point to them. To stop someone from logging in, mark them inactive.
 
 ---
 

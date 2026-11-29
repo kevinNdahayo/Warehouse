@@ -53,7 +53,7 @@
 
 ## Assumptions
 
-- **A-1:** Removing a supplier is not in this version.
+- **A-1:** Suppliers are never deleted, because past supplier orders point to them.
 
 ---
 

@@ -55,7 +55,7 @@
 ## Assumptions
 
 - **A-1:** Routes are fixed. We do not use maps or GPS.
-- **A-2:** Removing a route is not in this version.
+- **A-2:** Routes are never deleted, because past deliveries point to them.
 
 ---
 
