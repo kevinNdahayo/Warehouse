@@ -275,10 +275,10 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-10.1 | Supplier Orders | Desktop | See supplier orders and their status. | [B1 Purchase orders](../docs/ui/images/Purchase-orders.png)<br>[G1 Replenishment](../docs/ui/images/Replenishment.png)<br>[G5 Inbound next week](../docs/ui/images/Inbound-next-week.png) | US-10.2, US-10.3, US-10.4 |
-| SCR-10.2 | Supplier Order – Draft | Desktop | Add, change, or remove lines while the order is Draft. | [B2 Create purchase order](../docs/ui/images/Create-purchase-order.png)<br>[B2b Purchase order PO-2026-0418](../docs/ui/images/Purchase-order-po-2026-0418.png)<br>[G3 PO approval](../docs/ui/images/Po-approval.png)<br>[G4 Check after dispatch](../docs/ui/images/Check-after-dispatch.png) | US-10.1, US-10.2 |
-| SCR-10.3 | Cancel Supplier Order | Desktop | Cancel an order with a reason. | [T1 Cancel purchase order](../docs/ui/images/Cancel-purchase-order.png) | US-10.4 |
-| SCR-10.4 | Supplier Order Form | Printout and email | The copy of the order sent to the supplier. | [T3 Purchase order form](../docs/ui/images/Purchase-order-form.png) | US-10.3 |
+| SCR-10.1 | Supplier Orders | Desktop | See supplier orders and their status. | [B1 Purchase orders](../docs/ui/images/24-Purchase-orders.png)<br>[G1 Replenishment](../docs/ui/images/20-Replenishment.png)<br>[G5 Inbound next week](../docs/ui/images/23-Inbound-next-week.png) | US-10.2, US-10.3, US-10.4 |
+| SCR-10.2 | Supplier Order – Draft | Desktop | Add, change, or remove lines while the order is Draft. | [B2 Create purchase order](../docs/ui/images/25-Create-purchase-order.png)<br>[B2b Purchase order PO-2026-0418](../docs/ui/images/26-Purchase-order-po-2026-0418.png)<br>[G3 PO approval](../docs/ui/images/27-Po-approval.png)<br>[G4 Check after dispatch](../docs/ui/images/28-Check-after-dispatch.png) | US-10.1, US-10.2 |
+| SCR-10.3 | Cancel Supplier Order | Desktop | Cancel an order with a reason. | [T1 Cancel purchase order](../docs/ui/images/30-Cancel-purchase-order.png) | US-10.4 |
+| SCR-10.4 | Supplier Order Form | Printout and email | The copy of the order sent to the supplier. | [T3 Purchase order form](../docs/ui/images/29-Purchase-order-form.png) | US-10.3 |
 
 ### SCR-10.1 — Supplier Orders
 
@@ -289,15 +289,15 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Purchase orders Screen
 
-![Purchase orders Screen](../docs/ui/images/Purchase-orders.png)
+![Purchase orders Screen](../docs/ui/images/24-Purchase-orders.png)
 
 #### Replenishment Screen
 
-![Replenishment Screen](../docs/ui/images/Replenishment.png)
+![Replenishment Screen](../docs/ui/images/20-Replenishment.png)
 
 #### Inbound next week Screen
 
-![Inbound next week Screen](../docs/ui/images/Inbound-next-week.png)
+![Inbound next week Screen](../docs/ui/images/23-Inbound-next-week.png)
 
 ### SCR-10.2 — Supplier Order – Draft
 
@@ -309,19 +309,19 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Create purchase order Screen
 
-![Create purchase order Screen](../docs/ui/images/Create-purchase-order.png)
+![Create purchase order Screen](../docs/ui/images/25-Create-purchase-order.png)
 
 #### Purchase order PO-2026-0418 Screen
 
-![Purchase order PO-2026-0418 Screen](../docs/ui/images/Purchase-order-po-2026-0418.png)
+![Purchase order PO-2026-0418 Screen](../docs/ui/images/26-Purchase-order-po-2026-0418.png)
 
 #### PO approval Screen
 
-![PO approval Screen](../docs/ui/images/Po-approval.png)
+![PO approval Screen](../docs/ui/images/27-Po-approval.png)
 
 #### Check after dispatch Screen
 
-![Check after dispatch Screen](../docs/ui/images/Check-after-dispatch.png)
+![Check after dispatch Screen](../docs/ui/images/28-Check-after-dispatch.png)
 
 ### SCR-10.3 — Cancel Supplier Order
 
@@ -333,7 +333,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Cancel purchase order Screen
 
-![Cancel purchase order Screen](../docs/ui/images/Cancel-purchase-order.png)
+![Cancel purchase order Screen](../docs/ui/images/30-Cancel-purchase-order.png)
 
 ### SCR-10.4 — Supplier Order Form
 
@@ -344,4 +344,4 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Purchase order form Screen
 
-![Purchase order form Screen](../docs/ui/images/Purchase-order-form.png)
+![Purchase order form Screen](../docs/ui/images/29-Purchase-order-form.png)

@@ -214,9 +214,9 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-15.1 | My Route | Phone | Show the driver's orders for the day in stop order. | [N1 My route](../docs/ui/images/My-route.png) | US-15.1 |
-| SCR-15.2 | Load Truck | Phone | Check off each order as it is loaded. | [H2 Shipment SHP-20931](../docs/ui/images/Shipment-shp-20931.png) | US-15.2 |
-| SCR-15.3 | Confirm Delivery | Phone | Enter what the store got and who signed. | [N2 Confirm delivery](../docs/ui/images/Confirm-delivery.png) | US-15.3 |
+| SCR-15.1 | My Route | Phone | Show the driver's orders for the day in stop order. | [N1 My route](../docs/ui/images/45-My-route.png) | US-15.1 |
+| SCR-15.2 | Load Truck | Phone | Check off each order as it is loaded. | [H2 Shipment SHP-20931](../docs/ui/images/43-Shipment-shp-20931.png) | US-15.2 |
+| SCR-15.3 | Confirm Delivery | Phone | Enter what the store got and who signed. | [N2 Confirm delivery](../docs/ui/images/46-Confirm-delivery.png) | US-15.3 |
 
 ### SCR-15.1 — My Route
 
@@ -227,7 +227,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### My route Screen
 
-![My route Screen](../docs/ui/images/My-route.png)
+![My route Screen](../docs/ui/images/45-My-route.png)
 
 ### SCR-15.2 — Load Truck
 
@@ -238,7 +238,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Shipment SHP-20931 Screen
 
-![Shipment SHP-20931 Screen](../docs/ui/images/Shipment-shp-20931.png)
+![Shipment SHP-20931 Screen](../docs/ui/images/43-Shipment-shp-20931.png)
 
 ### SCR-15.3 — Confirm Delivery
 
@@ -250,4 +250,4 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Confirm delivery Screen
 
-![Confirm delivery Screen](../docs/ui/images/Confirm-delivery.png)
+![Confirm delivery Screen](../docs/ui/images/46-Confirm-delivery.png)

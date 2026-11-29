@@ -179,12 +179,12 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-17.1 | Report – Supplier Fill | Desktop | Ordered against received for each supplier. | [K1 Reports](../docs/ui/images/Reports.png)<br>[U1 Supplier fill report](../docs/ui/images/Supplier-fill-report.png) | US-17.1 |
-| SCR-17.2 | Report – Short Picks | Desktop | Every line picked short, with a summary per item. | [U2 Short picks report](../docs/ui/images/Short-picks-report.png) | US-17.2 |
-| SCR-17.3 | Report – Sales by Store | Desktop | Shipped orders, units, and sales for each store. | [U3 Sales by store report](../docs/ui/images/Sales-by-store-report.png) | US-17.2 |
-| SCR-17.4 | Report – Delivery Problems | Desktop | Lines delivered short, grouped by driver. | [U4 Delivery problems report](../docs/ui/images/Delivery-problems-report.png) | US-17.3 |
-| SCR-17.5 | Report – Stock Status | Desktop | Stock against min/max, with value. | [U5 Stock status report](../docs/ui/images/Stock-status-report.png) | US-17.4 |
-| SCR-17.6 | Report – Sales by Item | Desktop | Units shipped and sales for each item. | [U6 Sales by item report](../docs/ui/images/Sales-by-item-report.png) | US-17.4 |
+| SCR-17.1 | Report – Supplier Fill | Desktop | Ordered against received for each supplier. | [K1 Reports](../docs/ui/images/70-Reports.png)<br>[U1 Supplier fill report](../docs/ui/images/71-Supplier-fill-report.png) | US-17.1 |
+| SCR-17.2 | Report – Short Picks | Desktop | Every line picked short, with a summary per item. | [U2 Short picks report](../docs/ui/images/72-Short-picks-report.png) | US-17.2 |
+| SCR-17.3 | Report – Sales by Store | Desktop | Shipped orders, units, and sales for each store. | [U3 Sales by store report](../docs/ui/images/73-Sales-by-store-report.png) | US-17.2 |
+| SCR-17.4 | Report – Delivery Problems | Desktop | Lines delivered short, grouped by driver. | [U4 Delivery problems report](../docs/ui/images/74-Delivery-problems-report.png) | US-17.3 |
+| SCR-17.5 | Report – Stock Status | Desktop | Stock against min/max, with value. | [U5 Stock status report](../docs/ui/images/75-Stock-status-report.png) | US-17.4 |
+| SCR-17.6 | Report – Sales by Item | Desktop | Units shipped and sales for each item. | [U6 Sales by item report](../docs/ui/images/76-Sales-by-item-report.png) | US-17.4 |
 
 ### SCR-17.1 — Report – Supplier Fill
 
@@ -195,11 +195,11 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Reports Screen
 
-![Reports Screen](../docs/ui/images/Reports.png)
+![Reports Screen](../docs/ui/images/70-Reports.png)
 
 #### Supplier fill report Screen
 
-![Supplier fill report Screen](../docs/ui/images/Supplier-fill-report.png)
+![Supplier fill report Screen](../docs/ui/images/71-Supplier-fill-report.png)
 
 ### SCR-17.2 — Report – Short Picks
 
@@ -210,7 +210,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Short picks report Screen
 
-![Short picks report Screen](../docs/ui/images/Short-picks-report.png)
+![Short picks report Screen](../docs/ui/images/72-Short-picks-report.png)
 
 ### SCR-17.3 — Report – Sales by Store
 
@@ -220,7 +220,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Sales by store report Screen
 
-![Sales by store report Screen](../docs/ui/images/Sales-by-store-report.png)
+![Sales by store report Screen](../docs/ui/images/73-Sales-by-store-report.png)
 
 ### SCR-17.4 — Report – Delivery Problems
 
@@ -231,7 +231,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Delivery problems report Screen
 
-![Delivery problems report Screen](../docs/ui/images/Delivery-problems-report.png)
+![Delivery problems report Screen](../docs/ui/images/74-Delivery-problems-report.png)
 
 ### SCR-17.5 — Report – Stock Status
 
@@ -242,7 +242,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Stock status report Screen
 
-![Stock status report Screen](../docs/ui/images/Stock-status-report.png)
+![Stock status report Screen](../docs/ui/images/75-Stock-status-report.png)
 
 ### SCR-17.6 — Report – Sales by Item
 
@@ -252,4 +252,4 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Sales by item report Screen
 
-![Sales by item report Screen](../docs/ui/images/Sales-by-item-report.png)
+![Sales by item report Screen](../docs/ui/images/76-Sales-by-item-report.png)

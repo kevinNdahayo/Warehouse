@@ -163,7 +163,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-2.1 | Company Profile | Desktop | View and edit the one company profile. | [S2 Company profile](../docs/ui/images/Company-profile.png)<br>[S2b Company profile editing](../docs/ui/images/Company-profile-editing.png)<br>[S2c Company profile errors](../docs/ui/images/Company-profile-errors.png)<br>[S2d Company profile saved](../docs/ui/images/Company-profile-saved.png) | US-2.1, US-2.2 |
+| SCR-2.1 | Company Profile | Desktop | View and edit the one company profile. | [S2 Company profile](../docs/ui/images/60-Company-profile.png)<br>[S2b Company profile editing](../docs/ui/images/61-Company-profile-editing.png)<br>[S2c Company profile errors](../docs/ui/images/62-Company-profile-errors.png)<br>[S2d Company profile saved](../docs/ui/images/63-Company-profile-saved.png) | US-2.1, US-2.2 |
 
 ### SCR-2.1 — Company Profile
 
@@ -176,16 +176,16 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Company profile Screen
 
-![Company profile Screen](../docs/ui/images/Company-profile.png)
+![Company profile Screen](../docs/ui/images/60-Company-profile.png)
 
 #### Company profile editing Screen
 
-![Company profile editing Screen](../docs/ui/images/Company-profile-editing.png)
+![Company profile editing Screen](../docs/ui/images/61-Company-profile-editing.png)
 
 #### Company profile errors Screen
 
-![Company profile errors Screen](../docs/ui/images/Company-profile-errors.png)
+![Company profile errors Screen](../docs/ui/images/62-Company-profile-errors.png)
 
 #### Company profile saved Screen
 
-![Company profile saved Screen](../docs/ui/images/Company-profile-saved.png)
+![Company profile saved Screen](../docs/ui/images/63-Company-profile-saved.png)

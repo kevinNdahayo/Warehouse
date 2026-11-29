@@ -208,8 +208,8 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-4.1 | Employees | Desktop | Find employees, filtered by role and warehouse. | [P1 Employees](../docs/ui/images/Employees.png) | US-4.3 |
-| SCR-4.2 | Add or Edit Employee | Desktop | Enter or change an employee and their log-in. | [P2 Employee EMP-1014](../docs/ui/images/Employee-emp-1014.png) | US-4.1, US-4.2 |
+| SCR-4.1 | Employees | Desktop | Find employees, filtered by role and warehouse. | [P1 Employees](../docs/ui/images/54-Employees.png) | US-4.3 |
+| SCR-4.2 | Add or Edit Employee | Desktop | Enter or change an employee and their log-in. | [P2 Employee EMP-1014](../docs/ui/images/55-Employee-emp-1014.png) | US-4.1, US-4.2 |
 
 ### SCR-4.1 — Employees
 
@@ -221,7 +221,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Employees Screen
 
-![Employees Screen](../docs/ui/images/Employees.png)
+![Employees Screen](../docs/ui/images/54-Employees.png)
 
 ### SCR-4.2 — Add or Edit Employee
 
@@ -234,4 +234,4 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Employee EMP-1014 Screen
 
-![Employee EMP-1014 Screen](../docs/ui/images/Employee-emp-1014.png)
+![Employee EMP-1014 Screen](../docs/ui/images/55-Employee-emp-1014.png)

@@ -228,10 +228,10 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-16.1 | Stock | Desktop | List stock with the numbers and a below-min filter. | [F1 Inventory](../docs/ui/images/Inventory.png) | US-16.3 |
-| SCR-16.2 | Stock Item – History | Desktop | Show one item's numbers, locations, and history. | [F2 Stock movements](../docs/ui/images/Stock-movements.png) | US-16.3 |
-| SCR-16.3 | Adjust Stock | Desktop | Add or take away units at a location with a reason. | [Q6 Adjust stock](../docs/ui/images/Adjust-stock.png) | US-16.1 |
-| SCR-16.4 | Count Item | Desktop | Enter the counted quantity for a location. | [F4 Transfers and cycle counts](../docs/ui/images/Transfers-and-cycle-counts.png) | US-16.2 |
+| SCR-16.1 | Stock | Desktop | List stock with the numbers and a below-min filter. | [F1 Inventory](../docs/ui/images/14-Inventory.png) | US-16.3 |
+| SCR-16.2 | Stock Item – History | Desktop | Show one item's numbers, locations, and history. | [F2 Stock movements](../docs/ui/images/15-Stock-movements.png) | US-16.3 |
+| SCR-16.3 | Adjust Stock | Desktop | Add or take away units at a location with a reason. | [Q6 Adjust stock](../docs/ui/images/16-Adjust-stock.png) | US-16.1 |
+| SCR-16.4 | Count Item | Desktop | Enter the counted quantity for a location. | [F4 Transfers and cycle counts](../docs/ui/images/17-Transfers-and-cycle-counts.png) | US-16.2 |
 
 ### SCR-16.1 — Stock
 
@@ -242,7 +242,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Inventory Screen
 
-![Inventory Screen](../docs/ui/images/Inventory.png)
+![Inventory Screen](../docs/ui/images/14-Inventory.png)
 
 ### SCR-16.2 — Stock Item – History
 
@@ -254,7 +254,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Stock movements Screen
 
-![Stock movements Screen](../docs/ui/images/Stock-movements.png)
+![Stock movements Screen](../docs/ui/images/15-Stock-movements.png)
 
 ### SCR-16.3 — Adjust Stock
 
@@ -265,7 +265,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Adjust stock Screen
 
-![Adjust stock Screen](../docs/ui/images/Adjust-stock.png)
+![Adjust stock Screen](../docs/ui/images/16-Adjust-stock.png)
 
 ### SCR-16.4 — Count Item
 
@@ -276,4 +276,4 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Transfers and cycle counts Screen
 
-![Transfers and cycle counts Screen](../docs/ui/images/Transfers-and-cycle-counts.png)
+![Transfers and cycle counts Screen](../docs/ui/images/17-Transfers-and-cycle-counts.png)

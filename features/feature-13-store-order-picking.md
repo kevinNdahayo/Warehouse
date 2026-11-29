@@ -137,8 +137,8 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-13.1 | Pick List | Desktop | Choose the next Released order to pick. | [E6 Fulfillment](../docs/ui/images/Fulfillment.png) | US-13.1 |
-| SCR-13.2 | Pick Order | Desktop | Walk the aisles in location order and record what was picked. | [E7 Picking scanner](../docs/ui/images/Picking-scanner.png)<br>[E8 Picking complete](../docs/ui/images/Picking-complete.png) | US-13.1 |
+| SCR-13.1 | Pick List | Desktop | Choose the next Released order to pick. | [E6 Fulfillment](../docs/ui/images/37-Fulfillment.png) | US-13.1 |
+| SCR-13.2 | Pick Order | Desktop | Walk the aisles in location order and record what was picked. | [E7 Picking scanner](../docs/ui/images/38-Picking-scanner.png)<br>[E8 Picking complete](../docs/ui/images/39-Picking-complete.png) | US-13.1 |
 
 ### SCR-13.1 — Pick List
 
@@ -149,7 +149,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Fulfillment Screen
 
-![Fulfillment Screen](../docs/ui/images/Fulfillment.png)
+![Fulfillment Screen](../docs/ui/images/37-Fulfillment.png)
 
 ### SCR-13.2 — Pick Order
 
@@ -160,8 +160,8 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Picking scanner Screen
 
-![Picking scanner Screen](../docs/ui/images/Picking-scanner.png)
+![Picking scanner Screen](../docs/ui/images/38-Picking-scanner.png)
 
 #### Picking complete Screen
 
-![Picking complete Screen](../docs/ui/images/Picking-complete.png)
+![Picking complete Screen](../docs/ui/images/39-Picking-complete.png)
