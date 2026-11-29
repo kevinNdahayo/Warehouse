@@ -68,7 +68,6 @@
 
 - **A-1:** Eagle Wholesale starts with one warehouse, but the system allows more.
 - **A-2:** We do not move stock between warehouses.
-- **A-3:** Removing a warehouse is not in this version.
 
 ---
 
