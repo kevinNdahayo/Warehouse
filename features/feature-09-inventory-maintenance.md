@@ -1,10 +1,15 @@
 # Feature: Inventory Maintenance
 
 **Feature ID:** 9
+
 **Branch pattern:** `feature/09-inventory-maintenance`
+
 **Status:** Draft
+
 **Created:** 2026-09-28
+
 **Input:** Stock each item in warehouse locations and keep its min and max right (with suggestions based on how fast it sells).
+
 **Depends on:** [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md); [Feature 6 — Item Maintenance](feature-06-item-maintenance.md)
 
 ---

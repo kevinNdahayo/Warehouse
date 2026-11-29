@@ -1,10 +1,15 @@
 # Feature: Store Order Shipping
 
 **Feature ID:** 14
+
 **Branch pattern:** `feature/14-store-order-shipping`
+
 **Status:** Draft
+
 **Created:** 2026-09-28
+
 **Input:** Check, package, and ship picked store orders with a bill of lading.
+
 **Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 8 — Route Maintenance](feature-08-route-maintenance.md); [Feature 13 — Store Order Picking](feature-13-store-order-picking.md); [Feature 16 — Inventory Adjustment](feature-16-inventory-adjustment.md)
 
 ---

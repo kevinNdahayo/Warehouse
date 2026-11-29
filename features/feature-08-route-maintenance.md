@@ -1,10 +1,15 @@
 # Feature: Route Maintenance
 
 **Feature ID:** 8
+
 **Branch pattern:** `feature/08-route-maintenance`
+
 **Status:** Draft
+
 **Created:** 2026-09-28
+
 **Input:** Set up delivery routes (a list of stores in driving order with a usual driver).
+
 **Depends on:** [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md); [Feature 4 — Employee Maintenance](feature-04-employee-maintenance.md); [Feature 7 — Store Maintenance](feature-07-store-maintenance.md)
 
 ---

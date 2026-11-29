@@ -1,10 +1,15 @@
 # Feature: Store Order Entry
 
 **Feature ID:** 12
+
 **Branch pattern:** `feature/12-store-order-entry`
+
 **Status:** Draft
+
 **Created:** 2026-09-28
+
 **Input:** Type in stores' orders, change or cancel them, and release them to the warehouse floor.
+
 **Depends on:** [Feature 1 — User Authorization](feature-01-user-authorization.md); [Feature 3 — Warehouse Maintenance](feature-03-warehouse-maintenance.md); [Feature 6 — Item Maintenance](feature-06-item-maintenance.md); [Feature 7 — Store Maintenance](feature-07-store-maintenance.md); [Feature 9 — Inventory Maintenance](feature-09-inventory-maintenance.md)
 
 ---
