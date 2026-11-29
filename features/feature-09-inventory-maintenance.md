@@ -217,9 +217,9 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-9.1 | Stock an Item | Desktop | Stock an item in a location with its starting quantity and min/max. | [Q5 Stock an item](../docs/ui/images/q5-stock-an-item.png) | US-9.1 |
-| SCR-9.2 | Change Min/Max | Desktop | Change an item's min and max. | [G6 Replenishment rule EWH-001](../docs/ui/images/g6-replenishment-rule-ewh-001.png) | US-9.2 |
-| SCR-9.3 | Min/Max Suggestions | Desktop | Review suggested min and max and accept them. | [G2 Replenishment EWH-001](../docs/ui/images/g2-replenishment-ewh-001.png) | US-9.3 |
+| SCR-9.1 | Stock an Item | Desktop | Stock an item in a location with its starting quantity and min/max. | [Q5 Stock an item](../docs/ui/images/19-Stock-an-item.png) | US-9.1 |
+| SCR-9.2 | Change Min/Max | Desktop | Change an item's min and max. | [G6 Replenishment rule EWH-001](../docs/ui/images/22-Replenishment-rule-ewh-001.png) | US-9.2 |
+| SCR-9.3 | Min/Max Suggestions | Desktop | Review suggested min and max and accept them. | [G2 Replenishment EWH-001](../docs/ui/images/21-Replenishment-ewh-001.png) | US-9.3 |
 
 ### SCR-9.1 — Stock an Item
 
@@ -231,7 +231,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Stock an item Screen
 
-![Stock an item Screen](../docs/ui/images/q5-stock-an-item.png)
+![Stock an item Screen](../docs/ui/images/19-Stock-an-item.png)
 
 ### SCR-9.2 — Change Min/Max
 
@@ -242,7 +242,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Replenishment rule EWH-001 Screen
 
-![Replenishment rule EWH-001 Screen](../docs/ui/images/g6-replenishment-rule-ewh-001.png)
+![Replenishment rule EWH-001 Screen](../docs/ui/images/22-Replenishment-rule-ewh-001.png)
 
 ### SCR-9.3 — Min/Max Suggestions
 
@@ -254,4 +254,4 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Replenishment EWH-001 Screen
 
-![Replenishment EWH-001 Screen](../docs/ui/images/g2-replenishment-ewh-001.png)
+![Replenishment EWH-001 Screen](../docs/ui/images/21-Replenishment-ewh-001.png)

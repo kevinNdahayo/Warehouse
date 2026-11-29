@@ -230,10 +230,10 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-12.1 | Store Orders | Desktop | See store orders and their status. | [E1 Orders](../docs/ui/images/e1-orders.png) | US-12.1, US-12.2, US-12.3 |
-| SCR-12.2 | Store Order Entry | Desktop | Type in the order sheet with the keyboard and release it. | [E2 Create order](../docs/ui/images/e2-create-order.png)<br>[E3 Allocation review](../docs/ui/images/e3-allocation-review.png) | US-12.1, US-12.2, US-12.3 |
-| SCR-12.3 | Cancel Store Order | Desktop | Cancel an order with a reason before it ships. | [E4 Order SO-10582](../docs/ui/images/e4-order-so-10582.png)<br>[T2 Cancel store order](../docs/ui/images/t2-cancel-store-order.png) | US-12.2 |
-| SCR-12.4 | Customer Order Form | Printout | The printable copy of a store order. | [T4 Store order form](../docs/ui/images/t4-store-order-form.png) | US-12.1 |
+| SCR-12.1 | Store Orders | Desktop | See store orders and their status. | [E1 Orders](../docs/ui/images/31-Orders.png) | US-12.1, US-12.2, US-12.3 |
+| SCR-12.2 | Store Order Entry | Desktop | Type in the order sheet with the keyboard and release it. | [E2 Create order](../docs/ui/images/32-Create-order.png)<br>[E3 Allocation review](../docs/ui/images/33-Allocation-review.png) | US-12.1, US-12.2, US-12.3 |
+| SCR-12.3 | Cancel Store Order | Desktop | Cancel an order with a reason before it ships. | [E4 Order SO-10582](../docs/ui/images/34-Order-so-10582.png)<br>[T2 Cancel store order](../docs/ui/images/35-Cancel-store-order.png) | US-12.2 |
+| SCR-12.4 | Customer Order Form | Printout | The printable copy of a store order. | [T4 Store order form](../docs/ui/images/36-Store-order-form.png) | US-12.1 |
 
 ### SCR-12.1 — Store Orders
 
@@ -244,7 +244,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Orders Screen
 
-![Orders Screen](../docs/ui/images/e1-orders.png)
+![Orders Screen](../docs/ui/images/31-Orders.png)
 
 ### SCR-12.2 — Store Order Entry
 
@@ -256,11 +256,11 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Create order Screen
 
-![Create order Screen](../docs/ui/images/e2-create-order.png)
+![Create order Screen](../docs/ui/images/32-Create-order.png)
 
 #### Allocation review Screen
 
-![Allocation review Screen](../docs/ui/images/e3-allocation-review.png)
+![Allocation review Screen](../docs/ui/images/33-Allocation-review.png)
 
 ### SCR-12.3 — Cancel Store Order
 
@@ -271,11 +271,11 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Order SO-10582 Screen
 
-![Order SO-10582 Screen](../docs/ui/images/e4-order-so-10582.png)
+![Order SO-10582 Screen](../docs/ui/images/34-Order-so-10582.png)
 
 #### Cancel store order Screen
 
-![Cancel store order Screen](../docs/ui/images/t2-cancel-store-order.png)
+![Cancel store order Screen](../docs/ui/images/35-Cancel-store-order.png)
 
 ### SCR-12.4 — Customer Order Form
 
@@ -285,4 +285,4 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Store order form Screen
 
-![Store order form Screen](../docs/ui/images/t4-store-order-form.png)
+![Store order form Screen](../docs/ui/images/36-Store-order-form.png)

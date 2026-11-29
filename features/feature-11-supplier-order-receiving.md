@@ -152,9 +152,9 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-11.1 | Receive – Enter PO Number | Desktop | Find the Sent order from the delivery paperwork. | [B3 Expected deliveries](../docs/ui/images/b3-expected-deliveries.png)<br>[B4 Truck check-in](../docs/ui/images/b4-truck-check-in.png)<br>[B5 Bill of lading](../docs/ui/images/b5-bill-of-lading.png)<br>[B5b PO matching](../docs/ui/images/b5b-po-matching.png) | US-11.1 |
-| SCR-11.2 | Receive – Scan Items | Desktop | Scan each item and enter cases. | [B6 Receiving scanner](../docs/ui/images/b6-receiving-scanner.png)<br>[B6b Receiving scanner complete](../docs/ui/images/b6b-receiving-scanner-complete.png)<br>[C4 Putaway scanner](../docs/ui/images/c4-putaway-scanner.png) | US-11.1 |
-| SCR-11.3 | Receive – Review Differences | Desktop | Check ordered against received, choose locations, and finish. | [B7 Receiving summary](../docs/ui/images/b7-receiving-summary.png)<br>[B8 Goods receipt posted](../docs/ui/images/b8-goods-receipt-posted.png)<br>[C1 Inspection and discrepancies](../docs/ui/images/c1-inspection-and-discrepancies.png)<br>[C2 Discrepancy detail](../docs/ui/images/c2-discrepancy-detail.png)<br>[C3 Putaway queue](../docs/ui/images/c3-putaway-queue.png)<br>[C5 Putaway complete](../docs/ui/images/c5-putaway-complete.png) | US-11.1 |
+| SCR-11.1 | Receive – Enter PO Number | Desktop | Find the Sent order from the delivery paperwork. | [B3 Expected deliveries](../docs/ui/images/02-Expected-deliveries.png)<br>[B4 Truck check-in](../docs/ui/images/03-Truck-check-in.png)<br>[B5 Bill of lading](../docs/ui/images/01-Bill-of-lading.png)<br>[B5b PO matching](../docs/ui/images/04-Po-matching.png) | US-11.1 |
+| SCR-11.2 | Receive – Scan Items | Desktop | Scan each item and enter cases. | [B6 Receiving scanner](../docs/ui/images/05-Receiving-scanner.png)<br>[B6b Receiving scanner complete](../docs/ui/images/06-Receiving-scanner-complete.png)<br>[C4 Putaway scanner](../docs/ui/images/12-Putaway-scanner.png) | US-11.1 |
+| SCR-11.3 | Receive – Review Differences | Desktop | Check ordered against received, choose locations, and finish. | [B7 Receiving summary](../docs/ui/images/07-Receiving-summary.png)<br>[B8 Goods receipt posted](../docs/ui/images/08-Goods-receipt-posted.png)<br>[C1 Inspection and discrepancies](../docs/ui/images/09-Inspection-and-discrepancies.png)<br>[C2 Discrepancy detail](../docs/ui/images/10-Discrepancy-detail.png)<br>[C3 Putaway queue](../docs/ui/images/11-Putaway-queue.png)<br>[C5 Putaway complete](../docs/ui/images/13-Putaway-complete.png) | US-11.1 |
 
 ### SCR-11.1 — Receive – Enter PO Number
 
@@ -165,19 +165,19 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Expected deliveries Screen
 
-![Expected deliveries Screen](../docs/ui/images/b3-expected-deliveries.png)
+![Expected deliveries Screen](../docs/ui/images/02-Expected-deliveries.png)
 
 #### Truck check-in Screen
 
-![Truck check-in Screen](../docs/ui/images/b4-truck-check-in.png)
+![Truck check-in Screen](../docs/ui/images/03-Truck-check-in.png)
 
 #### Bill of lading Screen
 
-![Bill of lading Screen](../docs/ui/images/b5-bill-of-lading.png)
+![Bill of lading Screen](../docs/ui/images/01-Bill-of-lading.png)
 
 #### PO matching Screen
 
-![PO matching Screen](../docs/ui/images/b5b-po-matching.png)
+![PO matching Screen](../docs/ui/images/04-Po-matching.png)
 
 ### SCR-11.2 — Receive – Scan Items
 
@@ -189,15 +189,15 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Receiving scanner Screen
 
-![Receiving scanner Screen](../docs/ui/images/b6-receiving-scanner.png)
+![Receiving scanner Screen](../docs/ui/images/05-Receiving-scanner.png)
 
 #### Receiving scanner complete Screen
 
-![Receiving scanner complete Screen](../docs/ui/images/b6b-receiving-scanner-complete.png)
+![Receiving scanner complete Screen](../docs/ui/images/06-Receiving-scanner-complete.png)
 
 #### Putaway scanner Screen
 
-![Putaway scanner Screen](../docs/ui/images/c4-putaway-scanner.png)
+![Putaway scanner Screen](../docs/ui/images/12-Putaway-scanner.png)
 
 ### SCR-11.3 — Receive – Review Differences
 
@@ -209,24 +209,24 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Receiving summary Screen
 
-![Receiving summary Screen](../docs/ui/images/b7-receiving-summary.png)
+![Receiving summary Screen](../docs/ui/images/07-Receiving-summary.png)
 
 #### Goods receipt posted Screen
 
-![Goods receipt posted Screen](../docs/ui/images/b8-goods-receipt-posted.png)
+![Goods receipt posted Screen](../docs/ui/images/08-Goods-receipt-posted.png)
 
 #### Inspection and discrepancies Screen
 
-![Inspection and discrepancies Screen](../docs/ui/images/c1-inspection-and-discrepancies.png)
+![Inspection and discrepancies Screen](../docs/ui/images/09-Inspection-and-discrepancies.png)
 
 #### Discrepancy detail Screen
 
-![Discrepancy detail Screen](../docs/ui/images/c2-discrepancy-detail.png)
+![Discrepancy detail Screen](../docs/ui/images/10-Discrepancy-detail.png)
 
 #### Putaway queue Screen
 
-![Putaway queue Screen](../docs/ui/images/c3-putaway-queue.png)
+![Putaway queue Screen](../docs/ui/images/11-Putaway-queue.png)
 
 #### Putaway complete Screen
 
-![Putaway complete Screen](../docs/ui/images/c5-putaway-complete.png)
+![Putaway complete Screen](../docs/ui/images/13-Putaway-complete.png)

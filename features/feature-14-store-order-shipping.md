@@ -134,8 +134,8 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-14.1 | Ship – Check and Package | Desktop | Check the picked order, enter packages, route, driver, and date, then ship. | [E9 Packing station](../docs/ui/images/e9-packing-station.png)<br>[E10 Packing complete](../docs/ui/images/e10-packing-complete.png)<br>[H1 Shipments](../docs/ui/images/h1-shipments.png) | US-14.1 |
-| SCR-14.2 | Bill of Lading | Printout | The paper that goes on the truck. | [H3 Dispatch confirmed](../docs/ui/images/h3-dispatch-confirmed.png) | US-14.1 |
+| SCR-14.1 | Ship – Check and Package | Desktop | Check the picked order, enter packages, route, driver, and date, then ship. | [E9 Packing station](../docs/ui/images/40-Packing-station.png)<br>[E10 Packing complete](../docs/ui/images/41-Packing-complete.png)<br>[H1 Shipments](../docs/ui/images/42-Shipments.png) | US-14.1 |
+| SCR-14.2 | Bill of Lading | Printout | The paper that goes on the truck. | [H3 Dispatch confirmed](../docs/ui/images/44-Dispatch-confirmed.png) | US-14.1 |
 
 ### SCR-14.1 — Ship – Check and Package
 
@@ -148,15 +148,15 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Packing station Screen
 
-![Packing station Screen](../docs/ui/images/e9-packing-station.png)
+![Packing station Screen](../docs/ui/images/40-Packing-station.png)
 
 #### Packing complete Screen
 
-![Packing complete Screen](../docs/ui/images/e10-packing-complete.png)
+![Packing complete Screen](../docs/ui/images/41-Packing-complete.png)
 
 #### Shipments Screen
 
-![Shipments Screen](../docs/ui/images/h1-shipments.png)
+![Shipments Screen](../docs/ui/images/42-Shipments.png)
 
 ### SCR-14.2 — Bill of Lading
 
@@ -168,4 +168,4 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Dispatch confirmed Screen
 
-![Dispatch confirmed Screen](../docs/ui/images/h3-dispatch-confirmed.png)
+![Dispatch confirmed Screen](../docs/ui/images/44-Dispatch-confirmed.png)

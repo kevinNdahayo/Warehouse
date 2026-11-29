@@ -261,8 +261,8 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 | Screen | Name | Device | Purpose | Screens | Stories |
 |---|---|---|---|---|---|
-| SCR-1.1 | Log in | Desktop and phone | Sign in with username and password. | [A1 Sign in](../docs/ui/images/a1-sign-in.png) | US-1.1 |
-| SCR-1.2 | Home by role | Desktop | Show only the functions the role may use, plus the role and home warehouse. | [A2 Overview](../docs/ui/images/a2-overview.png)<br>[A3 My tasks](../docs/ui/images/a3-my-tasks.png)<br>[S1 Settings](../docs/ui/images/s1-settings.png) | US-1.2, US-1.3, US-1.4 |
+| SCR-1.1 | Log in | Desktop and phone | Sign in with username and password. | [A1 Sign in](../docs/ui/images/65-Sign-in.png) | US-1.1 |
+| SCR-1.2 | Home by role | Desktop | Show only the functions the role may use, plus the role and home warehouse. | [A2 Overview](../docs/ui/images/66-Overview.png)<br>[A3 My tasks](../docs/ui/images/67-My-tasks.png)<br>[S1 Settings](../docs/ui/images/64-Settings.png) | US-1.2, US-1.3, US-1.4 |
 
 ### SCR-1.1 — Log in
 
@@ -274,7 +274,7 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Sign in Screen
 
-![Sign in Screen](../docs/ui/images/a1-sign-in.png)
+![Sign in Screen](../docs/ui/images/65-Sign-in.png)
 
 ### SCR-1.2 — Home by role
 
@@ -286,12 +286,12 @@ The screens come from the Figma Warehouse – Screens page. Each screen is shown
 
 #### Overview Screen
 
-![Overview Screen](../docs/ui/images/a2-overview.png)
+![Overview Screen](../docs/ui/images/66-Overview.png)
 
 #### My tasks Screen
 
-![My tasks Screen](../docs/ui/images/a3-my-tasks.png)
+![My tasks Screen](../docs/ui/images/67-My-tasks.png)
 
 #### Settings Screen
 
-![Settings Screen](../docs/ui/images/s1-settings.png)
+![Settings Screen](../docs/ui/images/64-Settings.png)
