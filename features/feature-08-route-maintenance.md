@@ -13,8 +13,8 @@
 
 ### US-8.1: Add a route
 
-**As an** office staff member\
-**I want to** add a route with a code, name, delivery days, and usual driver\
+**As an** office staff member
+**I want to** add a route with a code, name, delivery days, and usual driver
 **So that** shipped orders can be put on it\
 **Priority:** P1\
 **Independent test:** Add route "N1" with good data; it shows up in the route list\
@@ -22,8 +22,8 @@
 
 ### US-8.2: Set the stores on a route
 
-**As an** office staff member\
-**I want to** add, remove, and reorder the stores on a route\
+**As an** office staff member
+**I want to** add, remove, and reorder the stores on a route
 **So that** the driver visits them in driving order\
 **Priority:** P1\
 **Independent test:** Add three stores, move the third to first; the stops show in the new order\
@@ -31,8 +31,8 @@
 
 ### US-8.3: Edit a route
 
-**As an** office staff member\
-**I want to** change a route's name, delivery days, or usual driver\
+**As an** office staff member
+**I want to** change a route's name, delivery days, or usual driver
 **So that** the route matches how we actually deliver\
 **Priority:** P1\
 **Independent test:** Change the driver from "D7" to "D8"; the route shows "D8"\

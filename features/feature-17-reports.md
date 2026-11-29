@@ -13,8 +13,8 @@
 
 ### US-17.1: See which suppliers short us
 
-**As a** manager\
-**I want** a report of ordered vs. received for each supplier\
+**As a** manager
+**I want** a report of ordered vs. received for each supplier
 **So that** I can decide if we should change suppliers\
 **Priority:** P2\
 **Independent test:** A supplier that sent 120 of 156 units shows 76.9% filled\
@@ -22,8 +22,8 @@
 
 ### US-17.2: See what we ran out of and what stores bought
 
-**As a** manager\
-**I want** a report of every line we picked short, and a report of sales by store\
+**As a** manager
+**I want** a report of every line we picked short, and a report of sales by store
 **So that** I can fix min/max on items we keep running out of and see which stores buy the most\
 **Priority:** P2\
 **Independent test:** An item short on 3 orders shows "short 3 times"; a store with 2 shipped orders shows both in its total\
@@ -31,8 +31,8 @@
 
 ### US-17.3: See delivery problems by driver
 
-**As a** manager\
-**I want** a report of every line delivered short, grouped by driver\
+**As a** manager
+**I want** a report of every line delivered short, grouped by driver
 **So that** I can follow up on damaged or missing goods\
 **Priority:** P2\
 **Independent test:** Driver "D7" with 2 short lines shows "2 lines short" and the reasons\
@@ -40,8 +40,8 @@
 
 ### US-17.4: Stock and sales reports
 
-**As a** manager\
-**I want** a stock status report (what we have vs. min/max, and what it is worth) and a sales by item report\
+**As a** manager
+**I want** a stock status report (what we have vs. min/max, and what it is worth) and a sales by item report
 **So that** I know where each warehouse stands and what sells\
 **Priority:** P2\
 **Independent test:** The stock report flags items below min; sales by item adds up shipped lines\

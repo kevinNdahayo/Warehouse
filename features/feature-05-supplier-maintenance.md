@@ -13,8 +13,8 @@
 
 ### US-5.1: Add a supplier
 
-**As an** office staff member\
-**I want to** add a supplier with their contact details\
+**As an** office staff member
+**I want to** add a supplier with their contact details
 **So that** we can buy items from it and email orders to it\
 **Priority:** P1\
 **Independent test:** Add a supplier with good data; it shows up in the supplier list\
@@ -22,8 +22,8 @@
 
 ### US-5.2: Edit a supplier
 
-**As an** office staff member\
-**I want to** edit a supplier's details\
+**As an** office staff member
+**I want to** edit a supplier's details
 **So that** orders go to the right address and email\
 **Priority:** P1\
 **Independent test:** Change a supplier's email; the new email is shown\
@@ -31,8 +31,8 @@
 
 ### US-5.3: Find a supplier
 
-**As an** office staff member\
-**I want to** search suppliers by number or name\
+**As an** office staff member
+**I want to** search suppliers by number or name
 **So that** I can quickly open the one I need\
 **Priority:** P2\
 **Independent test:** Search "fri"; "Frito Distributors" is listed\

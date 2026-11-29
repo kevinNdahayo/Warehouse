@@ -13,8 +13,8 @@
 
 ### US-14.1: Check, package, and ship an order
 
-**As a** warehouse staff member (shipping)\
-**I want to** check the picked order, enter the number of packages, pick the route, driver, and delivery date, and print the bill of lading\
+**As a** warehouse staff member (shipping)
+**I want to** check the picked order, enter the number of packages, pick the route, driver, and delivery date, and print the bill of lading
 **So that** the order goes on the right truck and stock goes down\
 **Priority:** P1\
 **Independent test:** Ship an order; it is Shipped, on hand goes down, and a bill of lading prints\

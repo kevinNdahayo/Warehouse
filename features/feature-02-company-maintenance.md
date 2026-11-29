@@ -13,8 +13,8 @@
 
 ### US-2.1: View company profile
 
-**As a** manager\
-**I want to** see the company’s name, address, and contact details\
+**As a** manager
+**I want to** see the company’s name, address, and contact details
 **So that** I can check what will print on supplier orders and bills of lading\
 **Priority:** P1\
 **Independent test:** Call `getCompany` after bootstrap; the seeded company profile comes back\
@@ -22,8 +22,8 @@
 
 ### US-2.2: Edit company profile
 
-**As a** manager\
-**I want to** edit the company profile\
+**As a** manager
+**I want to** edit the company profile
 **So that** documents and emails always show the current company information\
 **Priority:** P1\
 **Independent test:** Call `updateCompany` with valid data; `getCompany` returns the new values\
