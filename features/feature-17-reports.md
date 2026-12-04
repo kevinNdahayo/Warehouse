@@ -173,6 +173,30 @@ This feature customers no data. Reports are read-only and use these tables:
 
 ---
 
+## API Requirements
+
+Base path: `/api/v1`. All endpoints follow [ADR-003](../docs/adr/0003-rest-api-conventions.md) (JSON, error codes). Roles are checked on the server for every call ([NFR-S2](../docs/nfr/nfr.md)).
+
+| # | Method and path | Purpose | Allowed roles | Success | Errors | Supports |
+|---|---|---|---|---|---|---|
+| 1 | `GET /reports/supplier-fill` | Supplier fill report. Query: `warehouseId`, `from`, `to`. | Manager, Office Staff | 200 | 400 VALIDATION_FAILED | US-17.1 |
+| 2 | `GET /reports/short-picks` | Short picks report. Query: `warehouseId`, `from`, `to`. | Manager, Office Staff | 200 | 400 VALIDATION_FAILED | US-17.2 |
+| 3 | `GET /reports/sales-by-customer` | Sales by customer report. Query: `warehouseId`, `from`, `to`. | Manager, Office Staff | 200 | 400 VALIDATION_FAILED | US-17.2 |
+| 4 | `GET /reports/delivery-problems` | Delivery problems report. Query: `warehouseId`, `from`, `to`. | Manager, Office Staff | 200 | 400 VALIDATION_FAILED | US-17.3 |
+| 5 | `GET /reports/stock-status` | Stock status report. Query: `warehouseId`, `belowMinOnly`. | Manager, Office Staff | 200 | 400 VALIDATION_FAILED | US-17.4 |
+| 6 | `GET /reports/sales-by-item` | Sales by item report. Query: `warehouseId`, `from`, `to`. | Manager, Office Staff | 200 | 400 VALIDATION_FAILED | US-17.4 |
+
+**Request and response notes**
+
+- Each report returns its rows and totals as JSON. The UI shows it as a printable document.
+- Reports are read-only ([ADR-011](../docs/adr/0011-read-only-reports.md)). Non-managers only get their home warehouse.
+
+**Calls to other features (internal service calls, not public endpoints)**
+
+- Reads through Features 9, 10, 12 and 15 (see Data Ownership).
+
+---
+
 ## Screen Requirements
 
 The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.

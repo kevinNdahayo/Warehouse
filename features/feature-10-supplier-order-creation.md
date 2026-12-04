@@ -268,6 +268,35 @@
 
 ---
 
+## API Requirements
+
+Base path: `/api/v1`. All endpoints follow [ADR-003](../docs/adr/0003-rest-api-conventions.md) (JSON, error codes). Roles are checked on the server for every call ([NFR-S2](../docs/nfr/nfr.md)).
+
+| # | Method and path | Purpose | Allowed roles | Success | Errors | Supports |
+|---|---|---|---|---|---|---|
+| 1 | `GET /supplier-orders` | List supplier orders. Query: `warehouseId`, `supplierId`, `status`, `search` (PO number). | Manager, Office Staff, Warehouse Staff | 200 | — | US-10.2 |
+| 2 | `POST /supplier-orders/lines` | Add cases of an item to the Draft order for that supplier and warehouse. Creates the Draft if there isn't one. | Manager, Office Staff | 201 | 400 VALIDATION_FAILED (item has no supplier item for that supplier, or is not stocked in the warehouse) | US-10.2 |
+| 3 | `GET /supplier-orders/{orderId}` | Get one order with its lines and total. | Manager, Office Staff, Warehouse Staff | 200 | 404 NOT_FOUND | US-10.2 |
+| 4 | `PUT /supplier-orders/{orderId}/lines/{lineId}` | Change the cases on a line. | Manager, Office Staff | 200 | 400 VALIDATION_FAILED, 404 NOT_FOUND, 409 WRONG_STATUS (not Draft) | US-10.2 |
+| 5 | `DELETE /supplier-orders/{orderId}/lines/{lineId}` | Remove a line from a Draft order. | Manager, Office Staff | 204 | 404 NOT_FOUND, 409 WRONG_STATUS (not Draft) | US-10.2 |
+| 6 | `GET /supplier-orders/{orderId}/form` | Get the supplier order form (the document that is emailed). | Manager, Office Staff, Warehouse Staff | 200 | 404 NOT_FOUND | US-10.3 |
+| 7 | `POST /supplier-orders/{orderId}/cancel` | Cancel a Draft, Sent or Send Failed order with a `reason`. | Manager, Office Staff | 200 | 400 VALIDATION_FAILED, 404 NOT_FOUND, 409 WRONG_STATUS (Received or already Cancelled) | US-10.4 |
+
+**Request and response notes**
+
+- Body for adding a line: `warehouseId`, `supplierId`, `itemId`, `cases` (1 or more). The case cost is saved on the line.
+- Removing a line is not a record delete: it only changes a Draft order before it is sent.
+- Automatic reorder (US-10.1) and emailing (US-10.3) are not public endpoints. They run inside the API: `checkReorder` after each stock change ([ADR-008](../docs/adr/0008-reorder-check.md)), and a scheduled job at each warehouse's send time ([ADR-009](../docs/adr/0009-scheduled-supplier-order-email.md)).
+
+**Calls to other features (internal service calls, not public endpoints)**
+
+- Feature 6 — Item Maintenance: `getSupplierItem(itemId, supplierId)` and the primary supplier.
+- Feature 9 — Inventory Maintenance: `isStocked(itemId, warehouseId)` and min and max.
+- Feature 2 — Company Maintenance: `getCompany()` for the order form.
+- Feature 3 — Warehouse Maintenance: the order send time.
+
+---
+
 ## Screen Requirements
 
 The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.

@@ -224,6 +224,34 @@
 
 ---
 
+## API Requirements
+
+Base path: `/api/v1`. All endpoints follow [ADR-003](../docs/adr/0003-rest-api-conventions.md) (JSON, error codes). Roles are checked on the server for every call ([NFR-S2](../docs/nfr/nfr.md)).
+
+| # | Method and path | Purpose | Allowed roles | Success | Errors | Supports |
+|---|---|---|---|---|---|---|
+| 1 | `GET /customer-orders` | List customer orders. Query: `warehouseId`, `customerId`, `status`, `search` (order number). | Manager, Office Staff | 200 | — | US-12.2 |
+| 2 | `POST /customer-orders` | Create an order for a customer with its lines. | Manager, Office Staff | 201 + Location | 400 VALIDATION_FAILED (item not stocked in the warehouse) | US-12.1 |
+| 3 | `GET /customer-orders/{orderId}` | Get one order with its lines and total. | Manager, Office Staff | 200 | 404 NOT_FOUND | US-12.2 |
+| 4 | `PUT /customer-orders/{orderId}` | Change an Entered order: requested date, sheet number and lines. | Manager, Office Staff | 200 | 400 VALIDATION_FAILED, 404 NOT_FOUND, 409 WRONG_STATUS (not Entered) | US-12.2 |
+| 5 | `POST /customer-orders/{orderId}/release` | Send the order to the warehouse (Entered → Released). | Manager, Office Staff | 200 | 400 VALIDATION_FAILED (no lines), 404 NOT_FOUND, 409 WRONG_STATUS | US-12.3 |
+| 6 | `POST /customer-orders/{orderId}/cancel` | Cancel the order with a `reason`. | Manager, Office Staff | 200 | 400 VALIDATION_FAILED, 404 NOT_FOUND, 409 WRONG_STATUS (Shipped or later) | US-12.2 |
+| 7 | `GET /customer-orders/{orderId}/form` | Get the printable customer order form. | Manager, Office Staff | 200 | 404 NOT_FOUND | US-12.1 |
+
+**Request and response notes**
+
+- Body for POST and PUT: `customerId` (POST only), `customerSheetNumber`, `requestedDeliveryDate`, `lines` (list of `itemId`, `unit` = `Case` or `Each`, `quantity`). The server saves the price on each line ([ADR-010](../docs/adr/0010-prices-saved-on-order-lines.md)).
+- Orders are accepted even if there is not enough stock (FR-006).
+
+**Calls to other features (internal service calls, not public endpoints)**
+
+- Feature 7 — Customer Maintenance: `getCustomer(customerId)`.
+- Feature 6 — Item Maintenance: `currentPrices(itemId)`.
+- Feature 9 — Inventory Maintenance: `isStocked(itemId, warehouseId)`.
+- Feature 10 — Supplier Order Creation: `checkReorder(itemId, warehouseId)` when committed changes.
+
+---
+
 ## Screen Requirements
 
 The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.

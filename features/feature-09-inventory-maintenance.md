@@ -211,6 +211,34 @@ Min/max suggestions are calculated when the screen opens and are not stored.
 
 ---
 
+## API Requirements
+
+Base path: `/api/v1`. All endpoints follow [ADR-003](../docs/adr/0003-rest-api-conventions.md) (JSON, error codes). Roles are checked on the server for every call ([NFR-S2](../docs/nfr/nfr.md)).
+
+| # | Method and path | Purpose | Allowed roles | Success | Errors | Supports |
+|---|---|---|---|---|---|---|
+| 1 | `GET /inventory-records` | List stocked items in a warehouse. Query: `warehouseId`, `itemId`, `belowMin`. | Manager, Office Staff, Warehouse Staff | 200 | — | US-9.1 |
+| 2 | `POST /inventory-records` | Stock an item in a location with a starting quantity. | Manager | 201 + Location | 400 VALIDATION_FAILED, 409 DUPLICATE (item already in that location) | US-9.1 |
+| 3 | `PUT /items/{itemId}/min-max` | Change an item's min and max. Runs the reorder check. | Manager | 200 | 400 VALIDATION_FAILED, 404 NOT_FOUND | US-9.2 |
+| 4 | `GET /warehouses/{warehouseId}/min-max-suggestions` | Get suggested min and max for each item, from the last 60 days of demand. | Manager | 200 | 404 NOT_FOUND | US-9.3 |
+| 5 | `POST /warehouses/{warehouseId}/min-max-suggestions/accept` | Accept the suggestions for a list of items. | Manager | 200 | 400 VALIDATION_FAILED, 404 NOT_FOUND | US-9.3 |
+
+**Request and response notes**
+
+- Body for POST: `itemId`, `locationId`, `quantity` (0 or more).
+- Body for min-max: `min`, `max`. Body for accept: `itemIds`.
+- Items with no demand come back with `suggestion: null` and the text "No recent demand".
+
+**Calls to other features (internal service calls, not public endpoints)**
+
+- Feature 3 — Warehouse Maintenance: `getLocation(locationId)` and the min and max days of stock.
+- Feature 6 — Item Maintenance: `setMinMax(itemId, min, max)`.
+- Feature 12 — Customer Order Entry: `demandForItem(itemId, warehouseId, days)`.
+- Feature 16 — Inventory Adjustment: `postStartingEntry(...)` for the starting quantity.
+- Feature 10 — Supplier Order Creation: `checkReorder(itemId, warehouseId)` after min or max changes.
+
+---
+
 ## Screen Requirements
 
 The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.

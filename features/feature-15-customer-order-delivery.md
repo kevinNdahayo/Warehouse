@@ -208,6 +208,31 @@
 
 ---
 
+## API Requirements
+
+Base path: `/api/v1`. All endpoints follow [ADR-003](../docs/adr/0003-rest-api-conventions.md) (JSON, error codes). Roles are checked on the server for every call ([NFR-S2](../docs/nfr/nfr.md)).
+
+| # | Method and path | Purpose | Allowed roles | Success | Errors | Supports |
+|---|---|---|---|---|---|---|
+| 1 | `GET /my-route?date=` | Get the logged-in driver's Shipped orders for the day (default today), sorted by stop number. | Driver | 200 | — | US-15.1 |
+| 2 | `PUT /deliveries/{deliveryId}/loaded` | Mark an order as loaded or not loaded. | Manager, Driver | 200 | 404 NOT_FOUND, 409 WRONG_STATUS (already Delivered) | US-15.2 |
+| 3 | `POST /my-route/ready` | Mark the truck ready to leave. Returns the orders that are not loaded, if any. | Driver | 200 | — | US-15.2 |
+| 4 | `POST /deliveries/{deliveryId}/confirm` | Confirm a delivery: delivered quantity and reason for each line, and who signed. | Manager, Driver | 200 | 400 VALIDATION_FAILED, 404 NOT_FOUND, 409 WRONG_STATUS (already Delivered) | US-15.3 |
+| 5 | `PUT /deliveries/{deliveryId}` | Move an order to another day or driver. | Manager, Office Staff | 200 | 400 VALIDATION_FAILED, 404 NOT_FOUND, 409 WRONG_STATUS | US-15.1 |
+
+**Request and response notes**
+
+- Body for confirm: `lines` (list of `lineId`, `deliveredQuantity`, `shortReason`, `shortNote`), `signedBy`. The server saves the date and time.
+- Drivers only get their own deliveries; another driver's delivery returns `404 NOT_FOUND`.
+- Confirming does not change stock (FR-007).
+
+**Calls to other features (internal service calls, not public endpoints)**
+
+- Feature 12 — Customer Order Entry: `markDelivered(orderId)`.
+- Feature 8 — Route Maintenance: stop numbers for My Route.
+
+---
+
 ## Screen Requirements
 
 The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.

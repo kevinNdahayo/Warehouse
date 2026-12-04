@@ -222,6 +222,30 @@
 
 ---
 
+## API Requirements
+
+Base path: `/api/v1`. All endpoints follow [ADR-003](../docs/adr/0003-rest-api-conventions.md) (JSON, error codes). Roles are checked on the server for every call ([NFR-S2](../docs/nfr/nfr.md)).
+
+| # | Method and path | Purpose | Allowed roles | Success | Errors | Supports |
+|---|---|---|---|---|---|---|
+| 1 | `GET /stock` | List stock for a warehouse: on hand, on order, committed, available and below min. Query: `warehouseId`, `itemId`, `search`. | Manager, Office Staff, Warehouse Staff | 200 | — | US-16.3 |
+| 2 | `GET /inventory-records/{recordId}/history` | Get the history entries for one record, newest first. | Manager, Office Staff, Warehouse Staff | 200 | 404 NOT_FOUND | US-16.3 |
+| 3 | `POST /inventory-records/{recordId}/adjustments` | Post an adjustment: quantity (plus or minus, not 0), reason and note. | Manager, Warehouse Staff | 201 | 400 VALIDATION_FAILED, 404 NOT_FOUND, 409 NOT_ENOUGH_STOCK (below 0) | US-16.1 |
+| 4 | `POST /inventory-records/{recordId}/counts` | Enter a counted quantity. Posts a Count Fix for the difference, or nothing if it matches. | Manager, Warehouse Staff | 200 | 400 VALIDATION_FAILED, 404 NOT_FOUND | US-16.2 |
+
+**Request and response notes**
+
+- Body for an adjustment: `quantity`, `reason` (`Count Fix`, `Damaged`, `Lost`, `Found`, `Other`), `note` (required for Other). Body for a count: `countedQuantity`.
+- History entries cannot be changed or deleted, so there is no PUT or DELETE ([ADR-005](../docs/adr/0005-stock-history-entries.md)).
+
+**Calls to other features (internal service calls, not public endpoints)**
+
+- Feature 10 — Supplier Order Creation: `onOrder(itemId, warehouseId)` and `checkReorder(itemId, warehouseId)` after each change.
+- Feature 12 — Customer Order Entry: `committed(itemId, warehouseId)`.
+- Other features post Starting, Received and Shipped entries through this feature's stock service.
+
+---
+
 ## Screen Requirements
 
 The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.

@@ -276,6 +276,30 @@
 
 ---
 
+## API Requirements
+
+Base path: `/api/v1`. All endpoints follow [ADR-003](../docs/adr/0003-rest-api-conventions.md) (JSON, error codes). Roles are checked on the server for every call ([NFR-S2](../docs/nfr/nfr.md)).
+
+| # | Method and path | Purpose | Allowed roles | Success | Errors | Supports |
+|---|---|---|---|---|---|---|
+| 1 | `GET /items` | Find items. Query: `code` (exact SKU or UPC), `search` (part of the description), `category`, `page` (50 per page). | Manager, Office Staff, Warehouse Staff | 200 | — | US-6.3 |
+| 2 | `POST /items` | Add an item with its UPCs, prices and supplier items. | Manager, Office Staff | 201 + Location | 400 VALIDATION_FAILED, 409 DUPLICATE (SKU or UPC) | US-6.1 |
+| 3 | `GET /items/{itemId}` | Get one item with its UPCs, current prices, price history and supplier items. | Manager, Office Staff, Warehouse Staff | 200 | 404 NOT_FOUND | US-6.2 |
+| 4 | `PUT /items/{itemId}` | Change an item, its UPCs and its supplier items. The SKU cannot change. | Manager, Office Staff | 200 | 400 VALIDATION_FAILED, 404 NOT_FOUND, 409 DUPLICATE, 409 IN_USE (units per case while on an open order) | US-6.2 |
+| 5 | `POST /items/{itemId}/prices` | Add a new unit price and case price with an effective date. | Manager, Office Staff | 201 | 400 VALIDATION_FAILED, 404 NOT_FOUND | US-6.2 |
+
+**Request and response notes**
+
+- Body for POST and PUT: `sku` (POST only), `description`, `category`, `unitsPerCase`, `upcs` (list of `upc` and `type`), `supplierItems` (list of `supplierId`, `supplierItemNumber`, `caseCost`, `isPrimary`), and on POST the first `unitPrice` and `casePrice`.
+- Changing a price adds a new price row and keeps the old ones ([ADR-010](../docs/adr/0010-prices-saved-on-order-lines.md)).
+
+**Calls to other features (internal service calls, not public endpoints)**
+
+- Feature 5 — Supplier Maintenance: `getSupplier(supplierId)` for each supplier item.
+- Features 10 and 12: `hasOpenOrderLines(itemId)` before units per case changes.
+
+---
+
 ## Screen Requirements
 
 The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.
