@@ -234,6 +234,27 @@
 
 ---
 
+## API Requirements
+
+Base path: `/api/v1`. All endpoints follow [ADR-003](../docs/adr/0003-rest-api-conventions.md) (JSON, error codes). Roles are checked on the server for every call ([NFR-S2](../docs/nfr/nfr.md)).
+
+| # | Method and path | Purpose | Allowed roles | Success | Errors | Supports |
+|---|---|---|---|---|---|---|
+| 1 | `GET /warehouses` | List warehouses. Non-managers get only their home warehouse (number and name). | Manager, Office Staff, Warehouse Staff, Driver | 200 | — | US-3.3 |
+| 2 | `POST /warehouses` | Add a warehouse. Blank settings get the defaults. | Manager | 201 + Location | 400 VALIDATION_FAILED, 409 DUPLICATE | US-3.1 |
+| 3 | `GET /warehouses/{warehouseId}` | Get one warehouse with its settings. | Manager, Office Staff, Warehouse Staff, Driver | 200 | 404 NOT_FOUND | US-3.2 |
+| 4 | `PUT /warehouses/{warehouseId}` | Change a warehouse and its settings. The warehouse number cannot change. | Manager | 200 | 400 VALIDATION_FAILED, 404 NOT_FOUND | US-3.2 |
+| 5 | `GET /warehouses/{warehouseId}/locations` | List the storage locations of a warehouse. | Manager, Office Staff, Warehouse Staff, Driver | 200 | 404 NOT_FOUND | US-3.4 |
+| 6 | `POST /warehouses/{warehouseId}/locations` | Add a location. | Manager | 201 + Location | 400 VALIDATION_FAILED, 404 NOT_FOUND, 409 DUPLICATE (aisle + slot + bin) | US-3.4 |
+| 7 | `PUT /warehouses/{warehouseId}/locations/{locationId}` | Change a location. | Manager | 200 | 400 VALIDATION_FAILED, 404 NOT_FOUND, 409 DUPLICATE | US-3.4 |
+
+**Request and response notes**
+
+- Body for a warehouse: `warehouseNumber` (POST only), `name`, `street`, `city`, `state`, `zip`, `phone`, `orderSendTime`, `minDaysOfStock`, `maxDaysOfStock`.
+- Body for a location: `aisle`, `slot`, `bin`, `type`.
+
+---
+
 ## Screen Requirements
 
 The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.

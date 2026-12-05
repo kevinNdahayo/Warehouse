@@ -174,6 +174,23 @@
 
 ---
 
+## API Requirements
+
+Base path: `/api/v1`. All endpoints follow [ADR-003](../docs/adr/0003-rest-api-conventions.md) (JSON, error codes). Roles are checked on the server for every call ([NFR-S2](../docs/nfr/nfr.md)).
+
+| # | Method and path | Purpose | Allowed roles | Success | Errors | Supports |
+|---|---|---|---|---|---|---|
+| 1 | `GET /suppliers` | Find suppliers. Query: `search` (supply number or name). | Manager, Office Staff, Warehouse Staff | 200 | — | US-5.3 |
+| 2 | `POST /suppliers` | Add a supplier. | Manager, Office Staff | 201 + Location | 400 VALIDATION_FAILED, 409 DUPLICATE (supply number) | US-5.1 |
+| 3 | `GET /suppliers/{supplierId}` | Get one supplier. | Manager, Office Staff, Warehouse Staff | 200 | 404 NOT_FOUND | US-5.3 |
+| 4 | `PUT /suppliers/{supplierId}` | Change a supplier. The supply number cannot change. | Manager, Office Staff | 200 | 400 VALIDATION_FAILED, 404 NOT_FOUND | US-5.2 |
+
+**Request and response notes**
+
+- Body for POST and PUT: `supplyNumber` (POST only), `name`, `street`, `city`, `state`, `zip`, `phone`, `email`, and optional `contactName`, `fax`, `supplierWarehouseNumber`, `leadTimeDays`.
+
+---
+
 ## Screen Requirements
 
 The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.

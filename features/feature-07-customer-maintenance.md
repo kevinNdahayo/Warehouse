@@ -141,6 +141,27 @@
 
 ---
 
+## API Requirements
+
+Base path: `/api/v1`. All endpoints follow [ADR-003](../docs/adr/0003-rest-api-conventions.md) (JSON, error codes). Roles are checked on the server for every call ([NFR-S2](../docs/nfr/nfr.md)).
+
+| # | Method and path | Purpose | Allowed roles | Success | Errors | Supports |
+|---|---|---|---|---|---|---|
+| 1 | `GET /customers` | Find customers. Query: `search` (customer number or name), `warehouseId`. | Manager, Office Staff | 200 | — | US-7.2 |
+| 2 | `POST /customers` | Add a customer. | Manager, Office Staff | 201 + Location | 400 VALIDATION_FAILED, 409 DUPLICATE (customer number) | US-7.1 |
+| 3 | `GET /customers/{customerId}` | Get one customer. | Manager, Office Staff | 200 | 404 NOT_FOUND | US-7.2 |
+| 4 | `PUT /customers/{customerId}` | Change a customer. The customer number cannot change. Only a Manager may change `warehouseId`. | Manager, Office Staff | 200 | 400 VALIDATION_FAILED, 404 NOT_FOUND, 403 FORBIDDEN_ROLE (Office Staff changes the warehouse) | US-7.2 |
+
+**Request and response notes**
+
+- Body for POST and PUT: `customerNumber` (POST only), `name`, `street`, `city`, `state`, `zip`, `phone`, `warehouseId`, and optional `contactName`, `email`, `deliveryInstructions`.
+
+**Calls to other features (internal service calls, not public endpoints)**
+
+- Feature 3 — Warehouse Maintenance: `getWarehouse(warehouseId)`.
+
+---
+
 ## Screen Requirements
 
 The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.

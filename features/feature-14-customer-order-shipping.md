@@ -128,6 +128,31 @@
 
 ---
 
+## API Requirements
+
+Base path: `/api/v1`. All endpoints follow [ADR-003](../docs/adr/0003-rest-api-conventions.md) (JSON, error codes). Roles are checked on the server for every call ([NFR-S2](../docs/nfr/nfr.md)).
+
+| # | Method and path | Purpose | Allowed roles | Success | Errors | Supports |
+|---|---|---|---|---|---|---|
+| 1 | `GET /shipping/orders` | List Picked orders for the worker's warehouse. | Manager, Warehouse Staff | 200 | — | US-14.1 |
+| 2 | `GET /customer-orders/{orderId}/ship` | Get the order to check, with the customer's route and that route's driver filled in. | Manager, Warehouse Staff | 200 | 404 NOT_FOUND, 409 WRONG_STATUS (not Picked) | US-14.1 |
+| 3 | `POST /customer-orders/{orderId}/ship` | Ship the order: fixed picked quantities, packages, route, driver and delivery date. Takes stock off and creates the bill of lading. | Manager, Warehouse Staff | 200 | 400 VALIDATION_FAILED, 404 NOT_FOUND, 409 WRONG_STATUS, 409 NOT_ENOUGH_STOCK (the message names the item) | US-14.1 |
+| 4 | `GET /bills-of-lading/{bolId}` | Get the printable bill of lading. | Manager, Office Staff, Warehouse Staff | 200 | 404 NOT_FOUND | US-14.1 |
+
+**Request and response notes**
+
+- Body for ship: `lines` (list of `lineId`, `pickedQuantity`), `packages` (1 or more), `routeId`, `driverId`, `deliveryDate` (today or later).
+- Shipping runs in one transaction ([NFR-D1](../docs/nfr/nfr.md)).
+
+**Calls to other features (internal service calls, not public endpoints)**
+
+- Feature 12 — Customer Order Entry: `markShipped(orderId)`.
+- Feature 8 — Route Maintenance: `routeForCustomer(customerId)`.
+- Feature 16 — Inventory Adjustment: `postShippedEntry(...)` for each line.
+- Feature 2 — Company Maintenance: `getCompany()` for the bill of lading.
+
+---
+
 ## Screen Requirements
 
 The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.

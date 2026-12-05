@@ -254,6 +254,28 @@
 
 ---
 
+## API Requirements
+
+Base path: `/api/v1`. All endpoints follow [ADR-003](../docs/adr/0003-rest-api-conventions.md) (JSON, error codes). Roles are checked on the server for every call ([NFR-S2](../docs/nfr/nfr.md)).
+
+| # | Method and path | Purpose | Allowed roles | Success | Errors | Supports |
+|---|---|---|---|---|---|---|
+| 1 | `POST /auth/login` | Log in with `username` and `password`. Starts a session and returns the employee, role and home warehouse. | Anyone | 200 | 400 VALIDATION_FAILED, 401 NOT_AUTHENTICATED | US-1.1 |
+| 2 | `POST /auth/logout` | Log out and end the session. | Manager, Office Staff, Warehouse Staff, Driver | 204 | 401 NOT_AUTHENTICATED (nobody is logged in) | US-1.2 |
+| 3 | `GET /auth/me` | Get the logged-in employee, role, home warehouse and allowed menus. | Manager, Office Staff, Warehouse Staff, Driver | 200 | 401 NOT_AUTHENTICATED | US-1.3, US-1.4 |
+
+**Request and response notes**
+
+- The session is a secure, HTTP-only cookie ([ADR-006](../docs/adr/0006-sign-in-roles-and-warehouse-scope.md)). Passwords are never returned.
+- A wrong username, wrong password and inactive employee all get the same `401` message "Invalid username or password" (FR-003).
+- Every other endpoint in the system returns `401 NOT_AUTHENTICATED` without a session, `403 FORBIDDEN_ROLE` for a role that is not allowed, and `404 NOT_FOUND` for a record outside a non-manager's home warehouse (FR-008).
+
+**Calls to other features (internal service calls, not public endpoints)**
+
+- Feature 4 — Employee Maintenance: `findByUsername(username)` and `getEmployee(employeeId)` to check the password, role, home warehouse and active flag on log in and on every request.
+
+---
+
 ## Screen Requirements
 
 The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.

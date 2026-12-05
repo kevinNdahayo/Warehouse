@@ -131,6 +131,28 @@
 
 ---
 
+## API Requirements
+
+Base path: `/api/v1`. All endpoints follow [ADR-003](../docs/adr/0003-rest-api-conventions.md) (JSON, error codes). Roles are checked on the server for every call ([NFR-S2](../docs/nfr/nfr.md)).
+
+| # | Method and path | Purpose | Allowed roles | Success | Errors | Supports |
+|---|---|---|---|---|---|---|
+| 1 | `GET /pick-list` | List Released orders for the worker's warehouse, oldest requested date first. | Manager, Warehouse Staff | 200 | — | US-13.1 |
+| 2 | `POST /customer-orders/{orderId}/pick/start` | Start picking. Marks the order as being picked by this worker. | Manager, Warehouse Staff | 200 | 404 NOT_FOUND, 409 WRONG_STATUS (not Released), 409 IN_USE (another worker is picking it; the message names them) | US-13.1 |
+| 3 | `GET /customer-orders/{orderId}/pick` | Get the pick lines sorted by aisle, slot and bin. | Manager, Warehouse Staff | 200 | 404 NOT_FOUND | US-13.1 |
+| 4 | `POST /customer-orders/{orderId}/pick/finish` | Finish with a picked quantity for every line. Sets Picked, or Cancelled with reason "Nothing picked". | Manager, Warehouse Staff | 200 | 400 VALIDATION_FAILED, 404 NOT_FOUND, 409 WRONG_STATUS | US-13.1 |
+
+**Request and response notes**
+
+- Body for finish: `lines` (list of `lineId`, `pickedQuantity` from 0 to the ordered quantity, `locationId`).
+
+**Calls to other features (internal service calls, not public endpoints)**
+
+- Feature 12 — Customer Order Entry: `getOrder(orderId)` and `savePick(orderId, lines)`.
+- Feature 9 — Inventory Maintenance: `locationsForItem(itemId, warehouseId)`.
+
+---
+
 ## Screen Requirements
 
 The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.

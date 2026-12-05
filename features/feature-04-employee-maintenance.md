@@ -190,6 +190,29 @@
 
 ---
 
+## API Requirements
+
+Base path: `/api/v1`. All endpoints follow [ADR-003](../docs/adr/0003-rest-api-conventions.md) (JSON, error codes). Roles are checked on the server for every call ([NFR-S2](../docs/nfr/nfr.md)).
+
+| # | Method and path | Purpose | Allowed roles | Success | Errors | Supports |
+|---|---|---|---|---|---|---|
+| 1 | `GET /employees` | Find employees. Query: `search` (number, name or username), `role`, `warehouseId`, `active`. Office Staff may only list Drivers of their warehouse (FR-010). | Manager, Office Staff | 200 | — | US-4.3 |
+| 2 | `POST /employees` | Add an employee with a starting password. | Manager | 201 + Location | 400 VALIDATION_FAILED, 409 DUPLICATE (employee number or username) | US-4.1 |
+| 3 | `GET /employees/{employeeId}` | Get one employee. | Manager | 200 | 404 NOT_FOUND | US-4.2 |
+| 4 | `PUT /employees/{employeeId}` | Change an employee, including the role, home warehouse and active flag. The employee number cannot change. | Manager | 200 | 400 VALIDATION_FAILED, 404 NOT_FOUND, 409 DUPLICATE, 409 IN_USE (a manager removes their own Manager role) | US-4.2 |
+| 5 | `PUT /employees/{employeeId}/password` | Set a new password (8 or more characters). | Manager | 204 | 400 VALIDATION_FAILED, 404 NOT_FOUND | US-4.2 |
+
+**Request and response notes**
+
+- Body for POST and PUT: `employeeNumber` (POST only), `firstName`, `lastName`, `phone`, `email` (optional), `role`, `homeWarehouseId`, `username`, `isActive`, and `password` (POST only).
+- Usernames are compared without letter case. Passwords are never returned ([NFR-S4](../docs/nfr/nfr.md)).
+
+**Calls to other features (internal service calls, not public endpoints)**
+
+- Feature 3 — Warehouse Maintenance: `getWarehouse(warehouseId)` to check the home warehouse.
+
+---
+
 ## Screen Requirements
 
 The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.

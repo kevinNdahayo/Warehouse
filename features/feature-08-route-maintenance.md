@@ -198,6 +198,30 @@
 
 ---
 
+## API Requirements
+
+Base path: `/api/v1`. All endpoints follow [ADR-003](../docs/adr/0003-rest-api-conventions.md) (JSON, error codes). Roles are checked on the server for every call ([NFR-S2](../docs/nfr/nfr.md)).
+
+| # | Method and path | Purpose | Allowed roles | Success | Errors | Supports |
+|---|---|---|---|---|---|---|
+| 1 | `GET /routes` | List routes. Query: `warehouseId`. | Manager, Office Staff | 200 | — | US-8.3 |
+| 2 | `POST /routes` | Add a route. | Manager, Office Staff | 201 + Location | 400 VALIDATION_FAILED, 409 DUPLICATE (route code in the warehouse) | US-8.1 |
+| 3 | `GET /routes/{routeId}` | Get one route with its stops in order. | Manager, Office Staff | 200 | 404 NOT_FOUND | US-8.3 |
+| 4 | `PUT /routes/{routeId}` | Change a route: name, driver and delivery days. | Manager, Office Staff | 200 | 400 VALIDATION_FAILED, 404 NOT_FOUND | US-8.3 |
+| 5 | `PUT /routes/{routeId}/stops` | Replace the list of stops in order. Stops are numbered 1, 2, 3, … by the server. | Manager, Office Staff | 200 | 400 VALIDATION_FAILED, 404 NOT_FOUND, 409 IN_USE (a customer is on another route; the message names it) | US-8.2 |
+
+**Request and response notes**
+
+- Body for a route: `routeCode` (POST only), `name`, `warehouseId`, `driverId` (optional), `deliveryDays` (list of days).
+- Body for stops: `customerIds` in stop order. The whole list is saved in one transaction.
+
+**Calls to other features (internal service calls, not public endpoints)**
+
+- Feature 4 — Employee Maintenance: `getEmployee(driverId)` to check the driver is a Driver of the same warehouse.
+- Feature 7 — Customer Maintenance: `getCustomer(customerId)` to check each stop is in the same warehouse.
+
+---
+
 ## Screen Requirements
 
 The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.

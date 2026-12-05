@@ -157,6 +157,22 @@
 
 ---
 
+## API Requirements
+
+Base path: `/api/v1`. All endpoints follow [ADR-003](../docs/adr/0003-rest-api-conventions.md) (JSON, error codes). Roles are checked on the server for every call ([NFR-S2](../docs/nfr/nfr.md)).
+
+| # | Method and path | Purpose | Allowed roles | Success | Errors | Supports |
+|---|---|---|---|---|---|---|
+| 1 | `GET /company` | Get the company. Non-managers get the name only. | Manager, Office Staff, Warehouse Staff, Driver | 200 | — | US-2.1 |
+| 2 | `PUT /company` | Change the company. | Manager | 200 | 400 VALIDATION_FAILED | US-2.2 |
+
+**Request and response notes**
+
+- Body for PUT: `name`, `street`, `city`, `state`, `postalCode`, `phone`, `email`, and optional `fax` and `logoRef`.
+- There is no POST or DELETE: the company is created when the system is installed and cannot be deleted (FR-006).
+
+---
+
 ## Screen Requirements
 
 The screens come from the Figma Warehouse – Screens page. Each screen is shown full size in its section below the table.
